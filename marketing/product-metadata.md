@@ -3,7 +3,7 @@
 - **Brand:** DigiNest
 - **Product Name:** The Wedding Photographer's Difficult Conversations Kit
 - **Subtitle:** 53 Ready-to-Send Client Communication Templates
-- **Launch Price:** $4.99 USD (one-time payment)
+- **Launch Price:** [Launch Price] *(Internal unapproved recommendation: $4.99 USD)*
 - **Delivery:** Instant digital download via Gumroad
 - **Files Included for Buyer:**
   1. `Wedding-Photographers-Difficult-Conversations-Kit.pdf`

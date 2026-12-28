@@ -62,7 +62,7 @@ CATEGORIES_PART2 = [
                     "While I always work to capture as much of the day as possible, live wedding timelines move quickly and I can't guarantee "
                     "every individual moment. I truly understand how disappointing it is when a favorite memory isn't pictured.\n\n"
                     "Please let me know if there's anything else I can check for you.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Kind regards,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -83,7 +83,7 @@ CATEGORIES_PART2 = [
                     "curated list of your most flattering portraits from the day so you can focus on those favorites first.\n\n"
                     "If you'd still like specialized retouching on a select few images, I can refer you to a professional retoucher "
                     "or quote [Rate per image] for up to [Max Number] photos. Let me know what feels best to you.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "All the best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -104,19 +104,18 @@ CATEGORIES_PART2 = [
                 "subject": "Re: Cancellation of your [Wedding Date] wedding coverage",
                 "body": (
                     "Hi [Client Name],\n\n"
-                    "I'm so sorry to hear you're having to cancel your plans — I know this can't be an easy decision.\n\n"
-                    "Per [Contract Clause] of our signed agreement dated [Contract Date], your booking retainer of [Retainer Amount] "
-                    "is non-refundable as it reserves your date exclusively and compensates for turning away other inquiries. "
-                    "[If applicable: Any additional balance paid beyond the retainer / upcoming unpaid invoices will be handled as follows: "
-                    "state exact terms from your contract].\n\n"
+                    "I'm sorry to hear you're having to cancel your plans — I know this can't be an easy decision.\n\n"
+                    "Under [Contract Clause] of our signed agreement dated [Contract Date], your booking payment/retainer of "
+                    "[Retainer Amount] is treated according to our agreed cancellation terms [insert exact wording from your signed "
+                    "agreement regarding retainers, deposits, and any remaining balance, subject to applicable local consumer law].\n\n"
                     "To finalize the cancellation for our records, please reply confirming that you'd like to formally release [Wedding Date]. "
-                    "I'll then send a brief cancellation confirmation email once everything is updated.\n\n"
-                    "Wishing you both all the very best moving forward.\n\n"
+                    "I'll then send a brief written confirmation summarizing next steps.\n\n"
+                    "Wishing you both all the best moving forward.\n\n"
                     "Sincerely,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Do NOT state that a retainer is non-refundable unless your signed contract clearly says so and complies with local law."
+                "note": "Check your signed agreement, actual payment terms, and applicable local consumer laws before sending. Do not state that a retainer or deposit is automatically non-refundable unless your contract and local law support it."
             },
             {
                 "num": "26",
@@ -153,7 +152,7 @@ CATEGORIES_PART2 = [
                     "Otherwise, per [Contract Clause] of our agreement, we would treat this as a date cancellation [state exact contract "
                     "terms regarding retainers/refunds]. I'm also happy to share a short list of trusted wedding photographers whose "
                     "style is similar to mine if that would help make your search easier.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -197,17 +196,17 @@ CATEGORIES_PART2 = [
                 "body": (
                     "Hi [Client Name],\n\n"
                     "I understand how frustrating it is to face unexpected changes and expenses, and I appreciate you reaching out.\n\n"
-                    "Because a wedding date can only be booked once, the [Retainer Amount] retainer serves to reserve [Wedding Date] "
-                    "exclusively and cover the inquiries turned away during that time. As outlined in [Contract Clause] of our agreement "
-                    "signed on [Contract Date], this retainer is non-refundable.\n\n"
-                    "For that reason, I'm not able to issue a refund of the retainer. [Optional, only if you wish to offer it: If your plans "
-                    "change in the future, I'm happy to discuss applying a credit of [Amount] toward a portrait or family session within "
-                    "[Timeframe].]\n\n"
+                    "When [Wedding Date] was booked, the [Retainer Amount] booking payment was set aside to reserve that date on my calendar. "
+                    "How cancellations and refunds are handled depends on [Contract Clause] of our agreement signed on [Contract Date] "
+                    "[insert your exact contractual terms here] and any applicable local consumer requirements.\n\n"
+                    "Based on those terms, I'm not able to refund [Retainer Amount] in this situation. "
+                    "[Optional — only if you choose to offer it: If your plans change in the future, I'm happy to discuss applying a credit "
+                    "of [Amount] toward a portrait or family session within [Timeframe].]\n\n"
                     "Sincerely,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Never cite a 'non-refundable' rule if you haven't checked your exact contract wording and local consumer protection laws."
+                "note": "Verify your exact signed agreement, payment terms, and local consumer protection laws before declining a refund. Avoid presenting non-refundable terms as automatically enforceable everywhere."
             },
             {
                 "num": "30",
@@ -218,18 +217,17 @@ CATEGORIES_PART2 = [
                 "body": (
                     "Hi [Client Name],\n\n"
                     "Thank you for sharing your concerns regarding your delivered gallery. I take the quality of my work and your "
-                    "experience seriously, and I've carefully reviewed our agreement alongside the images you mentioned.\n\n"
-                    "The contracted services — [Hours] of coverage on [Wedding Date] and delivery of [Number] edited images — were "
-                    "completed in accordance with [Contract Clause]. Because the service has been fulfilled, I'm not able to offer a "
-                    "refund based on subjective preference alone.\n\n"
-                    "However, I would still like to address your specific notes constructively. As a next step, I'm happy to "
-                    "[offer a concrete practical remedy, e.g., review up to X specific edits / offer a complimentary print credit of Amount]. "
-                    "Please let me know how you'd like to proceed.\n\n"
+                    "experience seriously, and I've reviewed both our signed agreement and the specific details you raised.\n\n"
+                    "The contracted scope — [Hours] of coverage on [Wedding Date] and delivery of [Number] edited images — was "
+                    "delivered in line with [Contract Clause]. Based on the circumstances and our agreement, I'm not able to offer "
+                    "a partial refund at this stage, though I do want to look closely at any practical way to address your feedback.\n\n"
+                    "As a next step, I'm happy to [offer a concrete remedy, e.g., review up to X specific edits / walk through your "
+                    "feedback on a brief call]. Please let me know which option you'd prefer.\n\n"
                     "Sincerely,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Avoid admitting negligence or offering a refund out of panic. If a lawyer is mentioned, pause and consult an attorney before replying."
+                "note": "Review your signed agreement, the specific circumstances, and local consumer laws before responding. Refund obligations vary by jurisdiction; if a formal legal claim is raised, consult a qualified attorney."
             },
             {
                 "num": "31",
@@ -242,14 +240,14 @@ CATEGORIES_PART2 = [
                     "Thank you for your patience while I looked closely into [brief factual description of issue]. "
                     "I take full responsibility for falling short of my usual standard on this specific point, and I'm truly sorry "
                     "for the frustration it caused.\n\n"
-                    "As a goodwill resolution, I would like to issue a [partial refund of Amount / studio credit of Amount] back to "
-                    "your original payment method within [Timeframe, e.g., 5–7 business days].\n\n"
-                    "Please reply confirming you're comfortable with this resolution so I can process it right away.\n\n"
+                    "I have initiated a [partial refund of Amount / studio credit of Amount] back to your original payment method. "
+                    "Depending on your bank or card issuer, it should appear within [Timeframe, e.g., 5–7 business days].\n\n"
+                    "Please let me know if you have any questions once it comes through or if there's anything else I can assist with.\n\n"
                     "Sincerely,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Confirm the refund method, timeline, and written acceptance so the matter is cleanly documented as resolved."
+                "note": "Process legitimate refunds transparently without conditioning them on the client signing away rights or agreeing to a particular statement. Save confirmation of the refund for your records."
             },
         ],
     },
@@ -273,7 +271,7 @@ CATEGORIES_PART2 = [
                     "[Questionnaire Link]\n\n"
                     "If you're still waiting on a final detail from your planner or venue, just fill in what you have and we can update "
                     "the rest together.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thank you,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -294,7 +292,7 @@ CATEGORIES_PART2 = [
                     "Please note that print lab pricing and turnaround times are based on when the design is approved, "
                     "so if you're hoping to receive your album by [Holiday / Target Date], approving by [Deadline Date] will keep "
                     "everything on schedule.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Kind regards,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -341,7 +339,7 @@ CATEGORIES_PART2 = [
                     "1. Add [Extra Hours] hour(s) of coverage now at [Overtime Rate per hour] so nothing at the end of the night is missed.\n"
                     "2. Adjust the start or end time slightly so everything fits comfortably inside your existing [Booked Hours]-hour window.\n\n"
                     "Let me know which option feels right for you, and I'll update your timeline accordingly!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thanks so much,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -363,7 +361,7 @@ CATEGORIES_PART2 = [
                     "Here is the link for Invoice #[Invoice Number] ([Total Amount], due [Due Date]):\n"
                     "[Payment Link]\n\n"
                     "I can't wait to share your sneak peeks very soon!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Talk soon,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,

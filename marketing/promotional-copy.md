@@ -11,7 +11,7 @@ You shouldn't have to dread your inbox.
 ✓ Warm & firm tone alternatives  
 ✓ Quick-Start Guide + Situation Index  
 ✓ Both PDF & Editable DOCX included  
-✓ One-time launch price: **$4.99 USD**
+✓ One-time payment: **[Launch Price]** *(no subscription)*
 
 *(Link to Gumroad — pending publish approval)*
 

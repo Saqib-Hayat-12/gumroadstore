@@ -21,8 +21,8 @@ CATEGORIES_PART1 = [
                     "You can view and settle the balance directly here:\n"
                     "[Payment Link]\n\n"
                     "If you've already submitted payment in the last day or two, please feel free to disregard this email and let me know "
-                    "so I can match it to your account. Thanks so much, [Client Name]!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "so I can match it to your account. Thank you!\n\n"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": "Warm Alternative",
                 "alt_body": (
@@ -146,7 +146,7 @@ CATEGORIES_PART1 = [
                     "That said, if you're working within a specific budget of [Target Budget, if shared], I'd be happy to look at "
                     "adjusting the scope of coverage — such as fewer hours or removing [optional add-on] — to find a package that fits comfortably. "
                     "Let me know if you'd like me to send over that option!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": "Firm Alternative",
                 "alt_body": (
@@ -190,7 +190,7 @@ CATEGORIES_PART1 = [
                     "[small perk] for close friends and family].\n\n"
                     "There is zero pressure at all if you'd rather go another direction or hire someone else so I can simply attend as a guest. "
                     "Either way, I'm so happy for you both!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thank you,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -210,7 +210,7 @@ CATEGORIES_PART1 = [
                     "If you'd like to include [Requested Add-On], I'm happy to add it to your proposal now — or you can always add it "
                     "later once your plans are finalized.\n\n"
                     "Let me know how you'd like to proceed!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Kind regards,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -238,7 +238,7 @@ CATEGORIES_PART1 = [
                     "[Rate, e.g., $XX per image / $XX per hour].\n\n"
                     "If you'd like to move forward, just confirm which image numbers you'd like included and I'll send a quick quote "
                     "and timeline before getting started.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thanks so much,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -259,7 +259,7 @@ CATEGORIES_PART1 = [
                     "with delivery by [Expedited Date] (subject to current schedule availability). Alternatively, I'm happy to keep "
                     "your place in the standard queue at no extra cost.\n\n"
                     "Let me know which option works best for you!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Talk soon,\n[Your Name]"
                 ),
                 "alt_label": "When Rush Editing Isn't Available",
                 "alt_body": (
@@ -281,7 +281,7 @@ CATEGORIES_PART1 = [
                     "your wedding day package, it isn't included in [Package Name]. If you'd like me to photograph it, I'd be happy to add "
                     "[Hours] of coverage for [Add-On Price], which includes [Number] edited images.\n\n"
                     "Just let me know if you'd like me to check my availability and send over an addendum for that event!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "All my best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -349,7 +349,7 @@ CATEGORIES_PART1 = [
                     "you booked me for.\n\n"
                     "If there's a particular photo you'd like adjusted slightly — for example, a black-and-white version or a slightly warmer tone — "
                     "I'd be glad to discuss what's possible directly.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Take care,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -363,18 +363,18 @@ CATEGORIES_PART1 = [
                 "subject": "Re: RAW file archive option for your wedding",
                 "body": (
                     "Hi [Client Name],\n\n"
-                    "Thank you for asking! Unedited RAW files aren't included in standard wedding packages, as they require separate "
-                    "archiving, export, and licensing terms.\n\n"
-                    "If you'd like to purchase a copy of the unedited archive from your day, I do offer a RAW file buyout option for "
-                    "[Buyout Fee]. This includes [brief description, e.g., delivery via download link / hard drive within X weeks] "
-                    "along with a brief addendum outlining usage terms (for example, that unedited files are not intended for public "
-                    "credit under my business name).\n\n"
-                    "Let me know if you'd like me to send over the details and invoice!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thank you for asking! Standard wedding packages cover finished, edited photographs rather than original camera files. "
+                    "Exporting, archiving, and providing unedited RAW files requires separate time and clear written terms.\n\n"
+                    "If you'd like to request access to the unedited archive from your day, I offer a RAW file buyout option for "
+                    "[Buyout Fee]. This covers [brief description, e.g., delivery via download link / hard drive within X weeks] "
+                    "along with a brief written addendum clarifying the difference between edited deliverables and unedited files, "
+                    "as well as the agreed usage rights and licensing terms.\n\n"
+                    "Let me know if you'd like me to send over the details, addendum, and invoice to review.\n\n"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Have a lawyer-reviewed addendum before offering RAW buyouts, especially regarding copyright and credit terms."
+                "note": "Check your actual signed contract and applicable copyright or licensing terms before offering a RAW buyout. Consider using a lawyer-reviewed addendum so ownership, permitted uses, and editing expectations are clearly documented."
             },
         ],
     },
@@ -397,7 +397,7 @@ CATEGORIES_PART1 = [
                     "energy are constantly shifting — and keeping the formal list tight leaves room for the genuine, unscripted moments you'll treasure most.\n\n"
                     "Could you pick your top [Number, e.g., 5–8] absolute must-have photos from the list? I'll prioritize those around our timeline "
                     "and let the rest of the day flow naturally.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Best regards,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -417,7 +417,7 @@ CATEGORIES_PART1 = [
                     "in my portfolio, and I'm not able to replicate another photographer's exact look.\n\n"
                     "If you love my portfolio style for your wedding, I'm excited to deliver that consistency for you! If you have any questions "
                     "before we finalize plans, let's hop on a quick call to make sure we're completely on the same page.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "With thanks,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -438,7 +438,7 @@ CATEGORIES_PART1 = [
                     "and warm ambient tones — rather than the bright daytime look from outdoor portraits.\n\n"
                     "If you'd love bright natural-light portraits, building in [15–20 minutes] before sunset (around [Sunset Time]) will give us "
                     "the best light of the day. Let me know what you think!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -458,7 +458,7 @@ CATEGORIES_PART1 = [
                     "every part of the day so that your gallery tells a complete, cohesive story from start to finish.\n\n"
                     "If there's a particular portion of the day that's extra meaningful to you, let me know ahead of time so I can be sure "
                     "to give it plenty of focus!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thank you,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,

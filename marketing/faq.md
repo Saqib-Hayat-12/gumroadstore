@@ -13,7 +13,7 @@ Yes! Simply copy any template from the editable DOCX or PDF, replace the `[brack
 No. They are practical communication templates designed to help you respond professionally. Always double-check your own signed client agreement and local laws before citing policies, late fees, retainers, or refund terms.
 
 **Q: Is this a subscription?**  
-No. It is a one-time payment of **$4.99 USD** with no recurring fees.
+No. It is a one-time payment of **[Launch Price]** with no recurring fees. *(Internal note: $4.99 USD is an unapproved launch-price recommendation.)*
 
 **Q: Why buy this instead of using ChatGPT?**  
 When a difficult client email hits your inbox, you don't have to figure out *what* to prompt, *how firm* to sound, or *which scenarios* to anticipate. You get 53 pre-structured, wedding-specific templates with timing notes, tone alternatives, and contract reminders ready immediately.

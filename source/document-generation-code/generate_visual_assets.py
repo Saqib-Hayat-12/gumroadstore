@@ -81,7 +81,7 @@ def make_cover():
     draw_centered(d, 493, "Includes Quick-Start Guide, Warm & Firm Alternatives & Situation Index",
                   load_font(15), GOLD, W)
 
-    draw_centered(d, 590, "One-Time Payment  ·  $4.99 USD  ·  Instant Digital Download",
+    draw_centered(d, 590, "One-Time Payment  ·  [Launch Price]  ·  Instant Digital Download",
                   load_font(18), (195, 187, 176), W)
 
     out = os.path.join(COVER_DIR, "gumroad-cover.png")
@@ -96,7 +96,7 @@ def make_preview_1_categories():
     d.rectangle([0, 0, W, 10], fill=GOLD)
 
     d.text((70, 50), "WHAT'S INSIDE  ·  15 FOCUSED CATEGORIES", font=load_font(15, bold=True), fill=GOLD)
-    d.text((70, 82), "Every Hard Wedding Conversation Covered", font=load_font(38, serif=True, bold=True), fill=INK)
+    d.text((70, 82), "53 Common Difficult Wedding-Client Situations", font=load_font(36, serif=True, bold=True), fill=INK)
     d.line([70, 140, 260, 140], fill=GOLD, width=3)
 
     cats = [
@@ -190,7 +190,7 @@ def make_preview_3_why_not_ai():
     d.rectangle([0, 0, W, 10], fill=GOLD)
 
     d.text((70, 50), "WHY THIS KIT", font=load_font(15, bold=True), fill=GOLD)
-    d.text((70, 82), "Faster & Safer Than Drafting From Scratch", font=load_font(38, serif=True, bold=True), fill=INK)
+    d.text((70, 82), "Structured Templates vs. Drafting From Scratch", font=load_font(36, serif=True, bold=True), fill=INK)
 
     # Left card
     d.rounded_rectangle([70, 165, 610, 595], radius=10, fill=LINEN, outline=STONE, width=1)
@@ -200,7 +200,7 @@ def make_preview_3_why_not_ai():
         "•  Over-apologizing weakens your boundary",
         "•  Risk of robotic or corporate phrasing",
         "•  Easy to forget contract reminders",
-        "•  Takes 20–30 minutes of second-guessing",
+        "•  Requires extra editing & second-guessing",
     ]
     ly = 275
     for pt in left_pts:
@@ -215,7 +215,7 @@ def make_preview_3_why_not_ai():
         "•  Calm, human, non-defensive language",
         "•  Warm & Firm tone alternatives included",
         "•  Prompts you to verify your own contract",
-        "•  One-time $4.99 USD  ·  Keep forever",
+        "•  One-time payment  ·  Editable DOCX + PDF",
     ]
     ry = 275
     for pt in right_pts:
@@ -256,7 +256,7 @@ def make_preview_4_formats():
             d.text((x + 30, ty), ln, font=load_font(17), fill=MUTED)
             ty += 29
 
-    draw_centered(d, 600, "Launch Price: $4.99 USD  ·  One-Time Payment  ·  No Subscription",
+    draw_centered(d, 600, "One-Time Payment  ·  [Launch Price]  ·  No Subscription",
                   load_font(22, bold=True), INK, W)
     out = os.path.join(PREVIEW_DIR, "preview-04-formats.png")
     img.save(out, quality=95)
