@@ -2,7 +2,7 @@
 
 ## Instagram / Social Post Option 1 (Pain-Point Focus)
 
-Ever spent 30 minutes rewriting a single email because a client asked for a discount… or the RAW files… or an overdue payment?
+Ever stared at your inbox trying to rewrite a single email because a client asked for a discount… or the RAW files… or an overdue payment?
 
 You shouldn't have to dread your inbox.
 
@@ -19,5 +19,5 @@ You shouldn't have to dread your inbox.
 
 1. "53 Client Email Templates Every Wedding Photographer Needs"
 2. "How to Say No to RAW Files & Discounts (Without Sounding Rude)"
-3. "The $4.99 Client Communication Kit for Solo Wedding Photographers"
+3. "The Client Communication Kit for Solo Wedding Photographers"
 4. "Late Payments, Refunds & Overtime: 15 Scenarios, Ready to Send"
