@@ -15,7 +15,7 @@ Stop staring at a blank email when a client asks for a discount, misses a paymen
 
 ## Full Product Description
 
-Every wedding photographer knows the feeling: an email arrives asking for a discount, demanding unedited RAW files, questioning an overtime invoice, or expressing disappointment with a gallery — and suddenly you spend 30 minutes drafting, deleting, and second-guessing every sentence.
+Every wedding photographer knows the feeling: an email arrives asking for a discount, demanding unedited RAW files, questioning an overtime invoice, or expressing disappointment with a gallery — and it's easy to get stuck drafting, deleting, and second-guessing every sentence.
 
 **The Wedding Photographer's Difficult Conversations Kit** gives you the exact, calm, professional words for **53 of the trickiest client conversations** you'll face, so you can protect your time, boundaries, and relationships without sounding robotic or defensive.
 
@@ -47,7 +47,7 @@ Every wedding photographer knows the feeling: an email arrives asking for a disc
 
 ### Why Not Just Ask ChatGPT?
 
-Generic AI drafts often sound overly apologetic, stiff, or unaware of wedding-day dynamics — and when you're already stressed by an upset client email, you don't want to spend 20 minutes engineering prompts or checking whether you accidentally promised a refund.
+Generic AI drafts often sound overly apologetic, stiff, or unaware of wedding-day dynamics — and when you're already stressed by an upset client email, you don't want to keep rewriting prompts or checking whether you accidentally promised a refund.
 
 This kit gives you a **curated, pre-structured library** of 53 specific wedding scenarios with consistent boundaries, natural phrasing, and explicit reminders to check your own signed agreement before sending.
 
@@ -68,4 +68,4 @@ This kit gives you a **curated, pre-structured library** of 53 specific wedding 
 
 *Note: These templates are communication resources, not legal advice. Always review and adapt each message to match your signed client agreement, business policies, and local laws.*
 
-**One-time payment: $4.99 USD. Instant digital download. No subscription.**
+**One-time payment: [Launch Price]. Instant digital download. No subscription.**
