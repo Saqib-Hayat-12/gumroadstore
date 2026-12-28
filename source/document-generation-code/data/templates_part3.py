@@ -19,10 +19,10 @@ CATEGORIES_PART3 = [
                     "All of your wedding photos are edited on a color-calibrated professional monitor. Unfortunately, many consumer "
                     "print labs apply automatic 'auto-correct' filters and use lower-grade paper/inks that can shift skin tones, "
                     "darks, and contrast unpredictably.\n\n"
-                    "If you'd like true-to-color results, I'm happy to help you order through my professional lab inside your gallery "
-                    "([Gallery Link]) where colors are matched accurately to my edits — or I can share a couple of recommended consumer "
-                    "labs that allow you to turn off auto-color correction.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "If you'd like results that stay closer to the gallery look, ordering through my professional lab inside your gallery "
+                    "([Gallery Link]) is designed to reproduce the images consistently — though minor variations can still occur "
+                    "across papers, inks, and screens. I can also share a couple of consumer labs that let you turn off auto-color correction.\n\n"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -41,7 +41,7 @@ CATEGORIES_PART3 = [
                     "I'm very happy to keep refining the layout for you! Any additional revision rounds are billed at [Revision Fee] "
                     "per round so I can dedicate the extra design time needed. Before I start these next swaps, could you confirm "
                     "you're comfortable with that fee and send your complete list of changes in one message?\n\n"
-                    "Warmly,\n[Your Name]"
+                    "All my best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -110,7 +110,7 @@ CATEGORIES_PART3 = [
                     "I moved quickly to grab the cleanest alternative angle possible, and I've included the best frame from that "
                     "sequence in your gallery. If you'd like, I can also share an honest quote for whether [minor object removal] "
                     "is cleanly possible on that specific image.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Take care,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -125,13 +125,12 @@ CATEGORIES_PART3 = [
                 "body": (
                     "Hi [Client Name],\n\n"
                     "Thanks for letting me know that [Guest Name] enjoys photography and plans to bring their camera!\n\n"
-                    "I love welcoming enthusiastic guests, and at the same time I want to make sure your primary coverage stays "
-                    "smooth and distraction-free. Per [Contract Clause, if applicable], I ask that guests with cameras shoot from "
-                    "their seats or behind me during key moments and portraits so they don't accidentally step into frames, trigger "
-                    "extra flashes, or pull your attention in two directions.\n\n"
-                    "Could you pass along a quick friendly heads-up to [Guest Name] before the day so everyone feels comfortable? "
-                    "Thank you so much!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "I love welcoming enthusiastic guests, and I also want to keep your primary coverage clear and distraction-free. "
+                    "During the ceremony processional, vows, first kiss, and posed portraits, could you ask [Guest Name] to keep the "
+                    "aisle and my immediate line of sight clear — for example, remaining seated during the ceremony and stepping aside "
+                    "during directed portraits so flashes or extra cameras don't pull your attention in two directions?\n\n"
+                    "A quick friendly heads-up before the wedding helps everyone feel comfortable on the day. Thank you!\n\n"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -159,7 +158,7 @@ CATEGORIES_PART3 = [
                     "You can review, sign, and submit your retainer right here in just a couple of minutes:\n"
                     "[Booking Link]\n\n"
                     "Let me know if you have any questions while looking it over!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Best regards,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -177,7 +176,7 @@ CATEGORIES_PART3 = [
                     "Because our signed agreement is directly with [Couple's Names], I coordinate all creative decisions, timeline "
                     "changes, and gallery delivery directly with them so nothing gets miscommunicated or overlooked. "
                     "I've copied [Couple's Names] here so we can review your request together and confirm how they'd like to proceed.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "With thanks,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -193,13 +192,13 @@ CATEGORIES_PART3 = [
                     "Hi [Client Name],\n\n"
                     "Thank you for reading the agreement carefully and asking about [Contract Clause]! I'm always glad when couples "
                     "take the time to understand every section.\n\n"
-                    "[Option A — Core clause you cannot remove:] That clause is a standard part of all my studio agreements to keep "
-                    "expectations clear and fair for both sides, so I'm not able to remove it.\n\n"
+                    "[Option A — Core clause you cannot remove:] Under my studio's agreement and policies, I'm not able to remove "
+                    "[Contract Clause], as it keeps expectations clear for both sides.\n\n"
                     "[Option B — Flexible clause, e.g., portfolio privacy:] I completely understand valuing your privacy! While I keep "
                     "the core agreement intact, I'm happy to add a simple note confirming I won't share your photos publicly on social media "
                     "or my website without your permission.\n\n"
                     "Let me know if you have any other questions before signing.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -227,7 +226,7 @@ CATEGORIES_PART3 = [
                     "is now [New Delivery Date].\n\n"
                     "I truly appreciate your patience while I wrap up these final touches. As a small thank-you, I'm attaching/sharing "
                     "[optional: a few extra sneak peeks here: Sneak Peek Link].\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Thank you,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -246,7 +245,7 @@ CATEGORIES_PART3 = [
                     "my standard turnaround time is [Delivery Window], putting your estimated delivery around [Delivery Date].\n\n"
                     "I'll email you the very moment your gallery goes live so you're the first to know! Thanks so much for your patience "
                     "in the meantime.\n\n"
-                    "Warmly,\n[Your Name]"
+                    "Kind regards,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -265,7 +264,7 @@ CATEGORIES_PART3 = [
                     "The rest of your images — approximately [Estimated Full Count] photos in total — are still being carefully "
                     "edited and will be delivered by [Full Delivery Date]. I'll send a separate email with the full gallery link "
                     "as soon as everything is ready!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "All the best,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
@@ -301,41 +300,44 @@ CATEGORIES_PART3 = [
             },
             {
                 "num": "51",
-                "title": "Politely Asking for Photo Credit (or Removing Unapproved Filters)",
-                "situation": "A client, vendor, or publication posts your images without credit — or applies heavy filters while tagging your studio.",
-                "when_to_use": "Send privately via email or DM — never call someone out publicly in comments.",
-                "subject": "Quick note about your recent wedding photo post!",
+                "title": "Asking for Photo Credit — or Requesting Unfiltered Images",
+                "situation": "A client, vendor, or publication posts your images without credit (Option A) or applies heavy filters while tagging your studio (Option B).",
+                "when_to_use": "Send privately via email or DM — choose only the option that matches your situation.",
+                "subject": "Quick note about your recent wedding photo post",
                 "body": (
+                    "[OPTION A — Requesting Photo Credit]\n"
                     "Hi [Name],\n\n"
-                    "It made my day seeing you share photos from [Couple's Names]'s wedding! Thank you so much for sharing the love.\n\n"
-                    "Would you mind adding a quick photo credit (@[Your Handle] or [Your Business Name]) in the caption when you get a moment? "
-                    "[Optional if filtered: Also, because heavy filters change the finished look of my work, I'd really appreciate using "
-                    "the original edited file without extra filters when my studio is tagged.]\n\n"
-                    "Thank you so much — I really appreciate your support!\n\n"
-                    "Warmly,\n[Your Name]"
+                    "It made my day seeing you share photos from [Couple's Names]'s wedding! Would you mind adding a quick photo credit "
+                    "(@[Your Handle] or [Your Business Name]) in the caption when you have a moment? I really appreciate it!\n\n"
+                    "Thanks so much,\n[Your Name]\n\n"
+                    "— — —\n\n"
+                    "[OPTION B — Requesting Original Unfiltered Images]\n"
+                    "Hi [Name],\n\n"
+                    "Thank you for sharing images from [Couple's Names]'s wedding! Because added filters change the finished look of my "
+                    "work, I'd really appreciate it if you could share the original edited files without extra filters whenever my studio "
+                    "is tagged or credited.\n\n"
+                    "Thank you for understanding,\n[Your Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Keep this light and appreciative. Most couples and vendors simply forgot or didn't know."
+                "note": "Copy only Option A or Option B (never both together). Remove the option label before sending."
             },
             {
                 "num": "52",
                 "title": "Responding Calmly to a Negative Online Review",
                 "situation": "A client posts a critical public review on Google, The Knot, or WeddingWire.",
-                "when_to_use": "Post publicly after pausing 24 hours so prospective clients see your professionalism and composure.",
+                "when_to_use": "Pause, review the situation carefully, and respond publicly once you are calm and objective.",
                 "subject": "N/A — Public review response",
                 "body": (
-                    "Hi [Client Name],\n\n"
-                    "Thank you for sharing your feedback. I'm truly sorry to hear that your experience didn't meet every expectation "
-                    "you had for your wedding gallery. I take pride in delivering attentive service and honoring the agreements made "
-                    "with every couple.\n\n"
-                    "Because privacy matters to me, I won't discuss the specifics of your account publicly here. I've reached out "
-                    "directly via email to address your concerns and would still welcome the chance to connect one-on-one.\n\n"
+                    "Thank you for sharing your feedback. We're sorry to hear that parts of your experience didn't match what you were "
+                    "hoping for. Our studio values clear communication and aims to handle every wedding with care.\n\n"
+                    "To respect client privacy, we don't discuss specific account details in public reviews. We'd welcome the chance "
+                    "to speak with you directly at [Studio Email / Contact Method] so we can review your concerns one-on-one.\n\n"
                     "— [Your Name], [Studio Name]"
                 ),
                 "alt_label": None,
                 "alt_body": None,
-                "note": "Remember: your public response is written primarily for *future prospective clients* reading your reviews. Stay short, calm, and dignified."
+                "note": "Public responses are visible to prospective clients. Never share private details, argue, admit liability, or make promises publicly. Pause and review the situation before replying."
             },
             {
                 "num": "53",
