@@ -1,0 +1,15 @@
+KDP WRAP COVER — SPECIFICATION
+==============================================================
+Trim: 6.0" x 9.0" (6x9)
+Bleed: 0.125" on all sides
+Front/back panel: 6.25" x 9.25" (1875 x 2775 px at 300 DPI)
+Total canvas: 3805 x 2775 px (12.683" x 9.250")
+Spine width: 0.1825" (ESTIMATE — pages x 0.0025" = 73 pages x 0.0025"; KDP computes the final spine at submission time — VERIFY with the live KDP previewer)
+Resolution: 300 DPI, RGB JPEG quality 95
+Orientation: front | spine | back (left to right)
+Spine text reads bottom-to-top.
+Copyright 2026, Saqib Hayat, Independently published.
+Barcode: assigned by Amazon KDP at publication (not printed in this file).
+IMPORTANT: This wrap cover was generated with an estimated spine width.
+Do NOT submit it without first confirming the final spine width and
+previewer layout in KDP's live setup flow.

@@ -9,10 +9,10 @@ SUBTITLE (final):
 How to Plan, Set Up, and Host a Fun, Beautiful, Beginner-Friendly Mahjong Night
 
 AUTHOR:
-[Your Name]  (placeholder — owner approves before publishing)
+Saqib Hayat
 
 PUBLISHER / IMPRINT:
-[Your Imprint]  (placeholder — owner approves before publishing)
+Independently published
 
 --------------------------------------------------------------------------------
 AMAZON DESCRIPTION (HTML-ready; paste into KDP description field)
@@ -48,7 +48,7 @@ AUTHOR-FACING POSITIONING STATEMENT
 --------------------------------------------------------------------------------
 The Mahjong Night Host occupies the hosting lane of the American mahjong boom —
 the space between rules books (which teach the game) and culture books (which
-celebrate it). It is the only title in the set built as an execution system:
+celebrate it). It is positioned as an execution system:
 a timeline, scripts, checklists, and printable worksheets that take a host from
 first idea to a recurring, beginner-friendly night. It does not compete on
 winning strategy or on reproducing the NMJL card; it competes on making the
@@ -59,8 +59,8 @@ SUGGESTED INTRODUCTORY PRICE
 --------------------------------------------------------------------------------
 Suggested launch price: $9.99 (Kindle) / $14.99 (paperback).
 
-Reasoning: The closest hosting competitor (The Mahjong Club) is priced at
-$12.99 for a 106-page paperback. Our book is longer (~13,200 words / ~73
+Reasoning: The closest identified hosting competitor (The Mahjong Club) was listed at
+$12.99 for a 108-page paperback in the research snapshot; verify current price. Our book is longer (~13,200 words / ~73
 print pages) and includes an 11-worksheet printable bundle, which supports a
 comparable-to-slightly-higher paperback price. For Kindle, $9.99 sits in the
 healthy mid-range for a practical nonfiction guide of this length and avoids

@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """Shared library: palette, book metadata, and the markdown parser.
 
-Author / imprint are intentionally placeholders until the owner approves
-final names. Nothing in this package presents an invented identity as real.
+The author and self-publishing imprint have been approved by the owner.
 """
 import re
 
@@ -25,8 +24,8 @@ RGB = {k: tuple(int(v.lstrip('#')[i:i+2], 16) for i in (0, 2, 4)) for k, v in PA
 META = {
     "title": "The Mahjong Night Host",
     "subtitle": "How to Plan, Set Up, and Host a Fun, Beautiful, Beginner-Friendly Mahjong Night",
-    "author": "[Your Name]",
-    "publisher": "[Your Imprint]",
+    "author": "Saqib Hayat",
+    "publisher": "Independently published",
     "year": "2026",
     "series_tag": "A HOST'S GUIDE TO AMERICAN MAHJONG",
     "version": "1.0",
