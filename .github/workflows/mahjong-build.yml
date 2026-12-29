@@ -68,7 +68,7 @@ jobs:
           wrap = Image.open(out / "KDP_WRAP_COVER.jpg")
           print("Wrap:", wrap.size, wrap.mode)
           expected_wrap_width = round((12.5 + len(pdf) * 0.0025) * 300)
-assert wrap.height == 2775 and abs(wrap.width - expected_wrap_width) <= 1, f"Wrap dimensions {wrap.size}; expected width {expected_wrap_width} for {len(pdf)} pages"
+          assert wrap.height == 2775 and abs(wrap.width - expected_wrap_width) <= 1, f"Wrap dimensions {wrap.size}; expected width {expected_wrap_width} for {len(pdf)} pages"
           text = "\\n".join(page.get_text() for page in pdf)
           assert "Saqib Hayat" in text, "Approved author missing from interior"
           assert "[Your Name]" not in text and "[Your Imprint]" not in text
