@@ -29,6 +29,9 @@ up, and hosting a fun, beautiful, beginner-friendly American mahjong night.
 
 ## Rebuild
 
+A GitHub Actions workflow (`.github/workflows/mahjong-build.yml`) rebuilds and validates the publication binaries on pushes to the finalization branch. Its ZIP artifact is retained for seven days.
+
+
 ```bash
 cd build
 python3 build_book.py        # book DOCX + PDF (run first)
