@@ -1,7 +1,7 @@
 ================================================================================
 QUALITY ASSURANCE REPORT — The Mahjong Night Host
 ================================================================================
-Date: December 29, 2026   Branch: arena/cd2ce01b-gumroadstore
+Date: December 29, 2026   Branch: finalize-mahjong-night-host
 
 SCOPE
 ------
@@ -37,7 +37,7 @@ AUTOMATED CHECKS (all pass)
        JPEG quality 95. Design: forest-green header with gold-cream tracked
        text + crimson rule; textured ivory field; three illustrated tiles
        (1 Bam / 5 Dot / 9 Crak) with bamboo-back edges + drop shadows;
-       sheared-italic tagline; small-caps "BY [YOUR NAME]" author line;
+       sheared-italic tagline; small-caps author line; generated image must be rebuilt and rechecked.
        crimson rule + green bottom trim. Author/imprint are placeholders.
 [PASS] COMPANION_WORKSHEETS.pdf — 11 worksheets, 12 pages, letter size;
        page templates fixed (title page vs. content pages); ASCII
@@ -94,8 +94,9 @@ KNOWN LIMITATIONS (honest)
 
 RECOMMENDATION
 --------------
-READY for owner review and approval before KDP submission, subject to:
-(1) owner approval of author name and imprint;
-(2) owner confirmation of KDP categories at upload;
-(3) a final Word pass on the DOCX interior;
-(4) spot-check of print paper and cover color on paper.
+NOT READY for KDP submission. Rebuild all binary deliverables from the corrected
+source (FINAL_BOOK.docx, FINAL_BOOK.pdf, KDP_COVER.jpg, worksheets PDF, research
+PDF and XLSX), then run the full QA again. Verify the 2027 NMJL edition references,
+refresh Word TOC, inspect final PDF/cover/worksheets, and confirm KDP categories at
+upload. The official Amazon publication date is assigned when the title is published;
+do not invent a release date in the interior.
