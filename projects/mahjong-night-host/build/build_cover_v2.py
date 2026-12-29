@@ -223,7 +223,7 @@ def build():
     y += centered(d, W / 2, y, "Night Host", font(SERIF_B, 168), GREEN) + 34
 
     # --- subtitle (wrapped, dark green serif) ---
-    sub = "How to Plan, Set Up, and Host a Fun, Beautiful, Beginner-Friendly Mahjong Night"
+    sub = META["subtitle"]
     sf = font(SERIF, 50)
     words, lines, line = sub.split(), [], ""
     for w_ in words:
