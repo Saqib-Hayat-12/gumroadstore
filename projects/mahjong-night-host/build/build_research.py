@@ -270,7 +270,7 @@ def build_pdf():
         "Eventbrite / AP News (Sep 6, 2025) — event numbers +179% 2023→2024 (searches +365%). "
         "National Mah Jongg League — annual card; consult its official website for the current edition and price. "
         "USA Mahjong, 'State of American Mahjong 2026' (Sept 17, 2026) and Bam Good Time (Oct 27, 2026): "
-        "1,026-club census; 1,336-directory count across 51 states/territories. "
+        "1,026-club census; a separate directory snapshot reported 1,336 listings using a different methodology. "
         "Al Jazeera (Dec 19, 2026): 165,000+ AMJA newsletter subscribers. "
         "The Wall Street Journal (2026): mahjong at summer camps. "
         "Amazon product pages (checked 2026): The Mahjong Club, Mahjong for Beginners; themahjongline.com "
