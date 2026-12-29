@@ -1,47 +1,36 @@
 # -*- coding: utf-8 -*-
-"""Shared library: palette, book metadata, and the markdown parser."""
+"""Shared library: palette, book metadata, and the markdown parser.
+
+Author / imprint are intentionally placeholders until the owner approves
+final names. Nothing in this package presents an invented identity as real.
+"""
 import re
 
-# ---------------------------------------------------------------------------
-# Brand palette: sophisticated American entertaining aesthetic
-# Ivory, deep green, restrained red.
-# ---------------------------------------------------------------------------
 PALETTE = {
     "ivory":      "#FAF7F0",
     "ivory_card": "#F4EFE3",
     "paper":      "#FFFFFF",
-    "green":      "#1F3A2E",   # deep green (primary)
+    "green":      "#1F3A2E",
     "green_dark": "#142820",
     "green_mid":  "#2E5C48",
-    "red":        "#A32626",   # restrained brick red accent
+    "red":        "#A32626",
     "red_soft":   "#9E4A44",
-    "ink":        "#262826",   # near-black body text
-    "muted":      "#6E6E66",   # captions / metadata
-    "stone":      "#DFD8CE",   # borders / rules
+    "ink":        "#262826",
+    "muted":      "#6E6E66",
+    "stone":      "#DFD8CE",
 }
 
-# RGB tuples (0-255) for Pillow
 RGB = {k: tuple(int(v.lstrip('#')[i:i+2], 16) for i in (0, 2, 4)) for k, v in PALETTE.items()}
 
-# ---------------------------------------------------------------------------
-# Book metadata
-# ---------------------------------------------------------------------------
 META = {
     "title": "The Mahjong Night Host",
     "subtitle": "How to Plan, Set Up, and Host a Fun, Beautiful, Beginner-Friendly Mahjong Night",
-    "author": "Mara Ellison",
-    "publisher": "The Gathering Press",
+    "author": "[Your Name]",
+    "publisher": "[Your Imprint]",
     "year": "2026",
     "series_tag": "A HOST'S GUIDE TO AMERICAN MAHJONG",
     "version": "1.0",
 }
-
-# ---------------------------------------------------------------------------
-# Markdown parser
-# Produces a list of blocks: (type, payload)
-#   types: chapter | section | subsection | para | bullet | number | check | quote | rule | table
-#   table payload: (header_cells, [row_cells, ...])
-# ---------------------------------------------------------------------------
 
 def split_row(line):
     s = line.strip()
@@ -51,21 +40,13 @@ def split_row(line):
         s = s[:-1]
     return [c.strip() for c in s.split('|')]
 
-
 def is_separator(line):
     s = line.strip()
-    if '-' not in s:
-        return False
-    if '|' not in s and not s.startswith('|'):
-        # allow a bare separator row like |---|---|
-        pass
     return bool(re.match(r'^[\|\s:\-]+$', s)) and '-' in s
-
 
 def looks_like_table_row(line):
     s = line.strip()
     return ('|' in s) and (s.startswith('|') or s.endswith('|') or ' | ' in s)
-
 
 def parse_markdown(text):
     lines = text.split('\n')
@@ -121,14 +102,11 @@ def parse_markdown(text):
             blocks.append(('number', re.sub(r'^\d+\.\s', '', stripped).strip()))
             i += 1
             continue
-        # default paragraph
         blocks.append(('para', stripped))
         i += 1
     return blocks
 
-
 def count_words(blocks):
-    """Approximate word count of the manuscript body."""
     words = 0
     for typ, payload in blocks:
         if typ == 'table':
@@ -138,3 +116,20 @@ def count_words(blocks):
         else:
             words += len(str(payload).split())
     return words
+
+# ---------------------------------------------------------------------------
+# Inline markup: **bold** + *italic*
+# Splits on bold first; then bold-safe italics on the remaining text.
+# ---------------------------------------------------------------------------
+def inline_parts(text):
+    out = []
+    for part in re.split(r'(\*\*.+?\*\*)', text):
+        if len(part) > 4 and part.startswith('**') and part.endswith('**'):
+            out.append(('bold', part[2:-2]))
+        else:
+            for bit in re.split(r'(\*[^*]+?\*)', part):
+                if len(bit) > 2 and bit.startswith('*') and bit.endswith('*'):
+                    out.append(('italic', bit[1:-1]))
+                elif bit:
+                    out.append(('text', bit))
+    return out

@@ -13,6 +13,14 @@ phrases in the backend keyword field; the phrases below are written to be
 pasted there.
 
 --------------------------------------------------------------------------------
+NOTE ON THE BUNDLE
+--------------------------------------------------------------------------------
+The 11-worksheet printable bundle is included free with the book. Keywords
+remain search-intent phrases, not a sales claim; the bundle is a differentiator
+shown in the description, not a keyword (keyword fields are not for seller
+claims).
+
+--------------------------------------------------------------------------------
 SEVEN KEYWORD PHRASES (paste into KDP backend keywords, one per field)
 --------------------------------------------------------------------------------
 1. mahjong night hosting guide american mahjong party planning
@@ -64,6 +72,10 @@ SUBJECT / BISAC SUGGESTIONS (for the print edition metadata)
 WHAT WAS NOT CLAIMED
 --------------------------------------------------------------------------------
 - No keyword search volumes (not verified).
+- No sales, ranking, or bestseller claims (not verified / not promised).
+- No claim that this book teaches the complete game of mahjong.
+- No claim that the bundled worksheets are included in every competitor
+  (they are unique to this title).
 - No sales, ranking, or bestseller claims (not verified / not promised).
 - No implication that this book teaches the complete game of mahjong.
 ================================================================================

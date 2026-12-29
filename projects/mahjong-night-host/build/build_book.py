@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Build FINAL_BOOK.docx and FINAL_BOOK.pdf from manuscript.md."""
+"""Build FINAL_BOOK.docx and FINAL_BOOK.pdf from manuscript.md.
+
+DOCX: professionally styled interior with a live Word TOC field (updates in Word).
+PDF:  6x9 trade trim via reportlab, accurate Table of Contents, headers/footers.
+"""
 import os, re
-from lib import PALETTE, META, parse_markdown, count_words
+from lib import PALETTE, META, parse_markdown, count_words, inline_parts
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUILD = os.path.join(ROOT, "build")
@@ -14,22 +18,45 @@ BLOCKS = parse_markdown(TEXT)
 WORD_COUNT = count_words(BLOCKS)
 print("Parsed blocks:", len(BLOCKS), "| approx words:", WORD_COUNT)
 
+GREEN = "1F3A2E"
+GREEN_DARK = "142820"
+RED = "A32626"
+INK = "262826"
+MUTED = "6E6E66"
+STONE = "DFD8CE"
+IVORY = "FAF7F0"
+
+def pdf_markup(text):
+    """Convert **bold** and *italic* to reportlab markup."""
+    text = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    parts = re.split(r'(\*\*.+?\*\*)', text)
+    out = []
+    for p in parts:
+        if len(p) > 4 and p.startswith('**') and p.endswith('**'):
+            inner = p[2:-2]
+            # allow italics inside bold
+            out.append('<b>' + re.sub(r'\*(.+?)\*', r'<i>\1</i>', inner) + '</b>')
+        else:
+            out.append(re.sub(r'\*(.+?)\*', r'<i>\1</i>', p))
+    return ''.join(out)
+
 # ===========================================================================
 # DOCX
 # ===========================================================================
 from docx import Document
-from docx.shared import Pt, RGBColor, Inches, Emu
+from docx.shared import Pt, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+import docx.oxml.ns as ns
 
-GREEN = RGBColor(0x1F, 0x3A, 0x2E)
-RED = RGBColor(0xA3, 0x26, 0x26)
-INK = RGBColor(0x26, 0x28, 0x26)
-MUTED = RGBColor(0x6E, 0x6E, 0x66)
-STONE = RGBColor(0xDF, 0xD8, 0xCE)
-IVORY = RGBColor(0xFA, 0xF7, 0xF0)
+GREEN_RGB = RGBColor(0x1F, 0x3A, 0x2E)
+RED_RGB = RGBColor(0xA3, 0x26, 0x26)
+INK_RGB = RGBColor(0x26, 0x28, 0x26)
+MUTED_RGB = RGBColor(0x6E, 0x6E, 0x66)
+STONE_RGB = RGBColor(0xDF, 0xD8, 0xCE)
+IVORY_RGB = RGBColor(0xFA, 0xF7, 0xF0)
 
 def set_cell_bg(cell, hexcolor):
     tcPr = cell._tc.get_or_add_tcPr()
@@ -40,12 +67,12 @@ def set_cell_bg(cell, hexcolor):
     tcPr.append(shd)
 
 def add_runs(par, text):
-    parts = re.split(r'(\*\*.+?\*\*)', text)
-    for p in parts:
-        if len(p) > 4 and p.startswith('**') and p.endswith('**'):
-            r = par.add_run(p[2:-2]); r.bold = True
-        else:
-            par.add_run(p)
+    for kind, content in inline_parts(text):
+        r = par.add_run(content)
+        if kind == 'bold':
+            r.bold = True
+        elif kind == 'italic':
+            r.italic = True
 
 def docx_hr(par):
     p = par._p
@@ -55,50 +82,148 @@ def docx_hr(par):
     bottom.set(qn('w:val'), 'single')
     bottom.set(qn('w:sz'), '6')
     bottom.set(qn('w:space'), '1')
-    bottom.set(qn('w:color'), 'A32626')
+    bottom.set(qn('w:color'), RED)
     pBdr.append(bottom)
     pPr.append(pBdr)
 
+def set_update_fields_on_open(doc):
+    """Tell Word to update fields (TOC) when the document opens."""
+    try:
+        settings = doc.settings.element
+    except Exception:
+        return
+    # remove any pre-existing updateFields to avoid duplicates
+    for el in settings.findall(qn('w:updateFields')):
+        settings.remove(el)
+    update = OxmlElement('w:updateFields')
+    update.set(qn('w:val'), 'true')
+    settings.append(update)
+
+def add_word_toc(doc):
+    """Insert a genuine Word TOC field with all headings."""
+    # Remove the default empty paragraph that precedes the TOC
+    from docx.oxml import OxmlElement as OE
+    para = doc.add_paragraph()
+    run = para.add_run()
+    fld_begin = OE('w:fldChar'); fld_begin.set(qn('w:fldCharType'), 'begin')
+    instr = OE('w:instrText'); instr.set(qn('xml:space'), 'preserve')
+    instr.text = ' TOC \\o "1" \\h \\z '
+    fld_sep = OE('w:fldChar'); fld_sep.set(qn('w:fldCharType'), 'separate')
+    fld_end = OE('w:fldChar'); fld_end.set(qn('w:fldCharType'), 'end')
+    run._r.append(fld_begin); run._r.append(instr); run._r.append(fld_sep)
+    r2 = para.add_run("Right-click and choose “Update Field” to populate the table of contents (Word will ask on first open).")
+    r2.font.color.rgb = MUTED_RGB
+    r2.font.size = Pt(9); r2.italic = True
+    r3 = para.add_run(); r3._r.append(fld_end)
+    # Add tab-leader style paragraphs so the TOC looks clean once updated.
+    # (Word handles the styling from its built-in TOC styles.)
+
+def set_keep_with_next(paragraph):
+    paragraph.paragraph_format.keep_with_next = True
+
+def style_heading(doc, style_name, size, color, bold=True, font_name='Georgia', space_before=0, space_after=8, alignment=None):
+    style = doc.styles[style_name]
+    style.font.name = font_name
+    style.font.size = Pt(size)
+    style.font.bold = bold
+    style.font.color.rgb = color
+    style.paragraph_format.space_before = Pt(space_before)
+    style.paragraph_format.space_after = Pt(space_after)
+    if alignment is not None:
+        style.paragraph_format.alignment = alignment
+    # ensure east-asian font also matches
+    rpr = style.element.get_or_add_rPr()
+    rfonts = rpr.get_or_add_rFonts()
+    rfonts.set(qn('w:ascii'), font_name)
+    rfonts.set(qn('w:hAnsi'), font_name)
+    rfonts.set(qn('w:eastAsia'), font_name)
+    rfonts.set(qn('w:cs'), font_name)
+
+def set_heading_outline(doc, style_name, level):
+    style = doc.styles[style_name]
+    pPr = style.element.get_or_add_pPr()
+    ol = OxmlElement('w:outlineLvl')
+    ol.set(qn('w:val'), str(level))
+    pPr.append(ol)
+
 def build_docx(path):
     doc = Document()
-    # 6x9 trim, 0.75" margins
     sec = doc.sections[0]
     sec.page_width = Inches(6); sec.page_height = Inches(9)
     sec.top_margin = Inches(0.85); sec.bottom_margin = Inches(0.85)
     sec.left_margin = Inches(0.75); sec.right_margin = Inches(0.75)
+    # header/footer
+    sec.header.is_linked_to_previous = False
+    sec.footer.is_linked_to_previous = False
+    hp = sec.header.paragraphs[0]
+    hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    hr = hp.add_run(META['title'].upper())
+    hr.font.name = 'Georgia'; hr.font.size = Pt(7.5); hr.font.color.rgb = MUTED_RGB
+    hr.bold = True
+    fp = sec.footer.paragraphs[0]
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fr = fp.add_run("Page ")
+    fr.font.name = 'Georgia'; fr.font.size = Pt(8); fr.font.color.rgb = MUTED_RGB
+    # page number field
+    fld = OxmlElement('w:fldSimple')
+    fld.set(qn('w:instr'), 'PAGE \\* MERGEFORMAT')
+    r = OxmlElement('w:r')
+    rPr = OxmlElement('w:rPr')
+    rFonts = OxmlElement('w:rFonts'); rFonts.set(qn('w:ascii'), 'Georgia'); rFonts.set(qn('w:hAnsi'), 'Georgia')
+    rSz = OxmlElement('w:sz'); rSz.set(qn('w:val'), '16')
+    color = OxmlElement('w:color'); color.set(qn('w:val'), MUTED)
+    rPr.append(rFonts); rPr.append(rSz); rPr.append(color)
+    t = OxmlElement('w:t'); t.text = '1'
+    r.append(rPr); r.append(t)
+    fld.append(r)
+    fp._p.append(fld)
+
+    # ---- styles ----
     normal = doc.styles['Normal']
-    normal.font.name = 'Calibri'; normal.font.size = Pt(11)
-    normal.font.color.rgb = INK
+    normal.font.name = 'Georgia'
+    normal.font.size = Pt(10.5)
+    normal.font.color.rgb = INK_RGB
     normal.paragraph_format.space_after = Pt(8)
-    normal.paragraph_format.line_spacing = 1.15
+    normal.paragraph_format.line_spacing = 1.18
+    style_heading(doc, 'Title', 34, GREEN_RGB, bold=True, space_after=10)
+    style_heading(doc, 'Heading 1', 20, GREEN_RGB, bold=True, space_before=0, space_after=10, alignment=WD_ALIGN_PARAGRAPH.CENTER)
+    style_heading(doc, 'Heading 2', 14.5, GREEN_RGB, bold=True, space_before=14, space_after=5)
+    style_heading(doc, 'Heading 3', 12, INK_RGB, bold=True, space_before=10, space_after=4)
+    set_heading_outline(doc, 'Heading 1', 0)
+    set_heading_outline(doc, 'Heading 2', 1)
+    set_heading_outline(doc, 'Heading 3', 2)
+    for ls in ('List Bullet', 'List Number'):
+        st = doc.styles[ls]
+        st.font.name = 'Georgia'; st.font.size = Pt(10.5); st.font.color.rgb = INK_RGB
+        st.paragraph_format.space_after = Pt(4)
+        st.paragraph_format.line_spacing = 1.15
 
     # ---- Title page ----
-    for _ in range(4): doc.add_paragraph()
+    for _ in range(5): doc.add_paragraph()
     t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = t.add_run(META['series_tag']); r.font.size = Pt(11); r.font.color.rgb = RED
+    r = t.add_run(META['series_tag']); r.font.size = Pt(11); r.font.color.rgb = RED_RGB
     r.bold = True; r.font.name = 'Georgia'
-    for _ in range(2): doc.add_paragraph()
-    tt = doc.add_paragraph(); tt.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = tt.add_run(META['title']); r.font.size = Pt(34); r.font.color.rgb = GREEN
-    r.bold = True; r.font.name = 'Georgia'
+    for _ in range(3): doc.add_paragraph()
+    tt = doc.add_paragraph(style='Title'); tt.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = tt.add_run(META['title']); r.font.name = 'Georgia'
     st = doc.add_paragraph(); st.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = st.add_run(META['subtitle']); r.font.size = Pt(13); r.font.color.rgb = INK
+    r = st.add_run(META['subtitle']); r.font.size = Pt(13); r.font.color.rgb = INK_RGB
     r.italic = True; r.font.name = 'Georgia'
-    for _ in range(6): doc.add_paragraph()
+    for _ in range(7): doc.add_paragraph()
     a = doc.add_paragraph(); a.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = a.add_run("by " + META['author']); r.font.size = Pt(13); r.font.color.rgb = INK
+    r = a.add_run("by " + META['author']); r.font.size = Pt(13); r.font.color.rgb = INK_RGB
     r.font.name = 'Georgia'
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(META['publisher']); r.font.size = Pt(11); r.font.color.rgb = MUTED
+    r = p.add_run(META['publisher']); r.font.size = Pt(11); r.font.color.rgb = MUTED_RGB
 
     doc.add_page_break()
 
     # ---- Copyright page ----
-    cp = doc.add_paragraph(); r = cp.add_run(META['title']); r.bold = True; r.font.name='Georgia'
-    r.font.size = Pt(13); r.font.color.rgb = GREEN
-    sub = doc.add_paragraph(); r = sub.add_run(META['subtitle']); r.italic = True; r.font.size=Pt(10.5)
+    cp = doc.add_paragraph(); r = cp.add_run(META['title']); r.bold = True; r.font.name = 'Georgia'
+    r.font.size = Pt(13); r.font.color.rgb = GREEN_RGB
+    sub = doc.add_paragraph(); r = sub.add_run(META['subtitle']); r.italic = True; r.font.size = Pt(10.5)
     doc.add_paragraph()
-    cr = doc.add_paragraph(); add_runs(cr, "Copyright \u00A9 %s %s" % (META['year'], META['author']))
+    cr = doc.add_paragraph(); add_runs(cr, "Copyright © %s %s" % (META['year'], META['author']))
     cr.runs[0].bold = True
     doc.add_paragraph(
         "All rights reserved. No part of this book may be reproduced, stored in a retrieval "
@@ -119,95 +244,101 @@ def build_docx(path):
     ed = doc.add_paragraph()
     add_runs(ed, "Version %s. Available as a Kindle ebook on Amazon.com." % META['version'])
     ed.runs[0].italic = True
-
     doc.add_page_break()
 
-    # ---- Contents ----
-    ch = doc.add_paragraph(); r = ch.add_run("Contents"); r.bold = True; r.font.name='Georgia'
-    r.font.size = Pt(20); r.font.color.rgb = GREEN
+    # ---- Contents (live TOC field) ----
+    ch = doc.add_paragraph(); r = ch.add_run("Contents"); r.bold = True; r.font.name = 'Georgia'
+    r.font.size = Pt(20); r.font.color.rgb = GREEN_RGB
     doc.add_paragraph()
-    prev_level = None
-    for typ, payload in BLOCKS:
-        if typ == 'chapter':
-            p = doc.add_paragraph()
-            p.paragraph_format.left_indent = Inches(0.0)
-            p.paragraph_format.space_after = Pt(4)
-            r = p.add_run(payload); r.font.name='Georgia'; r.font.size=Pt(12); r.font.color.rgb=INK
-            # page number placeholder line
-            pg = doc.add_paragraph(); pg.paragraph_format.left_indent = Inches(0.25)
-            pg.paragraph_format.space_after = Pt(4)
-            rr = pg.add_run("............................................"); rr.font.color.rgb = STONE
-            rr.font.size = Pt(9)
-        elif typ in ('section',):
-            p = doc.add_paragraph(); p.paragraph_format.left_indent = Inches(0.4)
-            p.paragraph_format.space_after = Pt(2)
-            r = p.add_run(payload); r.font.name='Georgia'; r.font.size=Pt(10.5); r.font.color.rgb=MUTED
-            r.italic = True
+    add_word_toc(doc)
     doc.add_page_break()
 
     # ---- Body ----
+    first_chapter_done = False
     for typ, payload in BLOCKS:
         if typ == 'chapter':
+            if first_chapter_done:
+                doc.add_page_break()
+            first_chapter_done = True
             p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = p.add_run(META['series_tag']); r.font.size=Pt(9); r.font.color.rgb=RED; r.bold=True
-            r.font.name='Georgia'
-            h = doc.add_paragraph(); h.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = h.add_run(payload); r.font.size=Pt(22); r.font.color.rgb=GREEN; r.bold=True
-            r.font.name='Georgia'
-            hr = doc.add_paragraph(); docx_hr(hr)
-            hr.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.keep_with_next = True
+            p.paragraph_format.space_after = Pt(6)
+            r = p.add_run(META['series_tag'])
+            r.font.size = Pt(9); r.font.color.rgb = RED_RGB; r.bold = True; r.font.name = 'Georgia'
+            h = doc.add_paragraph(style='Heading 1'); h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            h.paragraph_format.keep_with_next = True
+            r = h.add_run(payload); r.font.name = 'Georgia'
+            hr = doc.add_paragraph(); docx_hr(hr); hr.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            hr.paragraph_format.space_after = Pt(18)
             doc.add_paragraph()
         elif typ == 'section':
-            h = doc.add_paragraph(); r = h.add_run(payload)
-            r.font.size=Pt(15); r.font.color.rgb=GREEN; r.bold=True; r.font.name='Georgia'
-            h.paragraph_format.space_before = Pt(10); h.paragraph_format.space_after = Pt(4)
+            h = doc.add_paragraph(style='Heading 2'); h.paragraph_format.keep_with_next = True
+            r = h.add_run(payload); r.font.name = 'Georgia'
         elif typ == 'subsection':
-            h = doc.add_paragraph(); r = h.add_run(payload)
-            r.font.size=Pt(12.5); r.font.color.rgb=INK; r.bold=True; r.font.name='Georgia'
-            h.paragraph_format.space_before = Pt(6); h.paragraph_format.space_after = Pt(2)
+            h = doc.add_paragraph(style='Heading 3'); h.paragraph_format.keep_with_next = True
+            r = h.add_run(payload); r.font.name = 'Georgia'
         elif typ == 'para':
             p = doc.add_paragraph(); add_runs(p, payload)
         elif typ == 'quote':
             p = doc.add_paragraph(); p.paragraph_format.left_indent = Inches(0.5)
             p.paragraph_format.right_indent = Inches(0.3)
-            r = p.add_run("\u201C" + payload + "\u201D"); r.italic = True; r.font.color.rgb=MUTED
-            r.font.name='Georgia'
+            p.paragraph_format.space_after = Pt(10)
+            add_runs(p, "\u201C" + payload + "\u201D")
+            for r in p.runs: r.italic = True; r.font.color.rgb = MUTED_RGB; r.font.name = 'Georgia'
         elif typ == 'bullet':
             p = doc.add_paragraph(style='List Bullet'); add_runs(p, payload)
         elif typ == 'number':
             p = doc.add_paragraph(style='List Number'); add_runs(p, payload)
         elif typ == 'check':
             p = doc.add_paragraph(style='List Bullet')
-            r = p.add_run("[   ]  "); r.font.name='Courier New'; r.font.color.rgb=RED; r.bold=True
+            r = p.add_run("[   ]  "); r.font.name = 'Courier New'; r.font.color.rgb = RED_RGB; r.bold = True
             add_runs(p, payload)
         elif typ == 'rule':
-            p = doc.add_paragraph(); docx_hr(p); p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+            p = doc.add_paragraph(); docx_hr(p); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_after = Pt(10)
         elif typ == 'table':
             header, rows = payload
             tbl = doc.add_table(rows=1, cols=len(header))
             tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+            tbl.autofit = False
             tbl.style = 'Table Grid'
             hdr = tbl.rows[0].cells
             for i, htext in enumerate(header):
                 set_cell_bg(hdr[i], '1F3A2E')
-                para = hdr[i].paragraphs[0]; add_runs(para, htext)
+                para = hdr[i].paragraphs[0]; para.paragraph_format.space_after = Pt(0)
+                para.paragraph_format.line_spacing = 1.1
+                add_runs(para, htext)
                 for run in para.runs:
-                    run.font.color.rgb = IVORY; run.bold = True; run.font.size = Pt(9.5)
+                    run.font.color.rgb = IVORY_RGB; run.bold = True; run.font.size = Pt(8.5)
+                    run.font.name = 'Georgia'
             for row in rows:
                 cells = tbl.add_row().cells
                 for i, ctext in enumerate(row):
-                    para = cells[i].paragraphs[0]; add_runs(para, ctext)
+                    para = cells[i].paragraphs[0]
+                    para.paragraph_format.space_after = Pt(0)
+                    para.paragraph_format.line_spacing = 1.1
+                    add_runs(para, ctext)
                     for run in para.runs:
-                        run.font.size = Pt(9.5)
+                        run.font.size = Pt(8.5); run.font.name = 'Georgia'
             doc.add_paragraph()
 
+    # core properties
+    cp = doc.core_properties
+    cp.title = META['title']
+    cp.subject = META['subtitle']
+    cp.author = META['author']
+    cp.last_modified_by = META['author']
+    cp.category = "Crafts, Hobbies & Home"
+    cp.comments = "Independent hosting guide; not affiliated with NMJL."
+    cp.language = "en-US"
+
+    set_update_fields_on_open(doc)
     doc.save(path)
     print("DOCX written:", path)
 
 # ===========================================================================
 # PDF (reportlab, 6x9 trade trim)
 # ===========================================================================
-from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
@@ -222,52 +353,43 @@ MARGIN = 0.75 * inch
 FRAME_W = PAGE_W - 2 * MARGIN
 C = {k: colors.HexColor(v) for k, v in PALETTE.items()}
 
-def pdf_markup(text):
-    text = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-    parts = re.split(r'(\*\*.+?\*\*)', text)
-    out = []
-    for p in parts:
-        if len(p) > 4 and p.startswith('**') and p.endswith('**'):
-            out.append('<b>' + p[2:-2] + '</b>')
-        else:
-            out.append(p)
-    return ''.join(out)
-
-body_style = ParagraphStyle('body', fontName='Times-Roman', fontSize=11, leading=15.5,
-                              textColor=C['ink'], alignment=TA_JUSTIFY, spaceAfter=8)
+body_style = ParagraphStyle('body', fontName='Times-Roman', fontSize=11, leading=16,
+                              textColor=C['ink'], alignment=TA_JUSTIFY, spaceAfter=9)
 styles = {
     'body': body_style,
-    'chapter': ParagraphStyle('ChapterTitle', fontName='Times-Bold', fontSize=22,
-                               leading=26, textColor=C['green'], alignment=TA_CENTER,
-                               spaceBefore=6, spaceAfter=4),
+    'chapter': ParagraphStyle('ChapterTitle', fontName='Times-Bold', fontSize=21,
+                               leading=25, textColor=C['green'], alignment=TA_CENTER,
+                               spaceBefore=6, spaceAfter=4, keepWithNext=True),
+    'chapterkicker': ParagraphStyle('ChapterKicker', fontName='Helvetica-Bold', fontSize=9, leading=12,
+                              textColor=C['red'], alignment=TA_CENTER, spaceAfter=2, keepWithNext=True),
     'section': ParagraphStyle('SectionTitle', fontName='Times-Bold', fontSize=14.5,
-                              leading=18, textColor=C['green'], spaceBefore=10, spaceAfter=4),
+                              leading=18, textColor=C['green'], spaceBefore=14, spaceAfter=4,
+                              keepWithNext=True),
     'subsection': ParagraphStyle('SubTitle', fontName='Times-Bold', fontSize=12,
-                                  leading=15, textColor=C['ink'], spaceBefore=6, spaceAfter=2),
-    'quote': ParagraphStyle('quote', fontName='Times-Italic', fontSize=11, leading=15,
-                             textColor=C['muted'], leftIndent=36, rightIndent=18, spaceAfter=8),
-    'kicker': ParagraphStyle('kicker', fontName='Helvetica-Bold', fontSize=9, leading=12,
-                              textColor=C['red'], alignment=TA_CENTER, spaceAfter=4),
+                                  leading=15, textColor=C['ink'], spaceBefore=8, spaceAfter=3,
+                                  keepWithNext=True),
+    'quote': ParagraphStyle('quote', fontName='Times-Italic', fontSize=11, leading=16,
+                             textColor=C['muted'], leftIndent=36, rightIndent=18, spaceAfter=10),
     'bullet': ParagraphStyle('bullet', parent=body_style, spaceAfter=4, alignment=TA_LEFT),
     'number': ParagraphStyle('number', parent=body_style, spaceAfter=4, alignment=TA_LEFT),
     'check': ParagraphStyle('check', parent=body_style, spaceAfter=4, alignment=TA_LEFT,
-                            leftIndent=12),
-    'title': ParagraphStyle('title', fontName='Times-Bold', fontSize=34, leading=40,
+                            leftIndent=14),
+    'title': ParagraphStyle('title', fontName='Times-Bold', fontSize=32, leading=38,
                              textColor=C['green'], alignment=TA_CENTER),
     'subtitle': ParagraphStyle('subtitle', fontName='Times-Italic', fontSize=13, leading=17,
                                 textColor=C['ink'], alignment=TA_CENTER),
-    'toc1': ParagraphStyle('TOC1', fontName='Times-Bold', fontSize=12, leading=18,
-                            textColor=C['ink']),
-    'toc2': ParagraphStyle('TOC2', fontName='Times-Roman', fontSize=10.5, leading=15,
-                            textColor=C['muted'], leftIndent=14),
+    'toc1': ParagraphStyle('TOC1', fontName='Times-Bold', fontSize=11.5, leading=16,
+                            textColor=C['ink'], spaceBefore=5),
+    'toc2': ParagraphStyle('TOC2', fontName='Times-Roman', fontSize=9, leading=12.5,
+                            textColor=C['muted'], leftIndent=16),
 }
 
 def make_table_flowable(header, rows):
     data = [[Paragraph(pdf_markup(h), ParagraphStyle('th', fontName='Helvetica-Bold',
-              fontSize=9.5, leading=12, textColor=C['ivory'])) for h in header]]
+              fontSize=8.5, leading=11, textColor=C['ivory'])) for h in header]]
     for row in rows:
         data.append([Paragraph(pdf_markup(c), ParagraphStyle('tc', fontName='Times-Roman',
-                   fontSize=9.5, leading=12, textColor=C['ink'])) for c in row])
+                   fontSize=8.5, leading=11, textColor=C['ink'])) for c in row])
     t = Table(data, colWidths=[FRAME_W / len(header)] * len(header))
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), C['green']),
@@ -277,6 +399,7 @@ def make_table_flowable(header, rows):
         ('TOPPADDING', (0, 0), (-1, -1), 5),
         ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
         ('LEFTPADDING', (0, 0), (-1, -1), 6),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
     ]))
     return t
 
@@ -286,33 +409,36 @@ class BookDoc(BaseDocTemplate):
             sn = flowable.style.name
             if sn == 'ChapterTitle':
                 self.notify('TOCEntry', (0, flowable.getPlainText(), self.page))
-            elif sn == 'SectionTitle':
-                self.notify('TOCEntry', (1, flowable.getPlainText(), self.page))
 
 def on_page(canvas, doc):
     canvas.saveState()
     if doc.page > 1:
         canvas.setStrokeColor(C['stone']); canvas.setLineWidth(0.5)
         canvas.line(MARGIN, 0.6 * inch, PAGE_W - MARGIN, 0.6 * inch)
-        canvas.setFont('Helvetica', 8); canvas.setFillColor(C['muted'])
-        canvas.drawString(MARGIN, 0.45 * inch, META['title'])
+        canvas.setFont('Helvetica', 7.5); canvas.setFillColor(C['muted'])
+        canvas.drawString(MARGIN, 0.45 * inch, META['title'].upper())
         canvas.drawRightString(PAGE_W - MARGIN, 0.45 * inch, "Page %d" % doc.page)
     canvas.restoreState()
 
 def build_pdf(path):
-    doc = BookDoc(path, pagesize=(PAGE_W, PAGE_H))
-    frame = Frame(MARGIN, MARGIN, FRAME_W, PAGE_H - 2 * MARGIN, id='main')
-    doc.addPageTemplates([PageTemplate(id='all', frames=[frame], onPage=on_page)])
+    doc = BookDoc(path, pagesize=(PAGE_W, PAGE_H),
+                  title=META['title'], author=META['author'],
+                  subject=META['subtitle'],
+                  creator=META['publisher'],
+                  keywords="mahjong, hosting, party planning, American mahjong")
+    doc.addPageTemplates([PageTemplate(id='all',
+        frames=[Frame(MARGIN, MARGIN, FRAME_W, PAGE_H - 2 * MARGIN, id='main')],
+        onPage=on_page)])
 
     s = []
     # Title page
-    s.append(Spacer(1, 1.4 * inch))
-    s.append(Paragraph(META['series_tag'], styles['kicker']))
-    s.append(Spacer(1, 0.3 * inch))
+    s.append(Spacer(1, 1.35 * inch))
+    s.append(Paragraph(META['series_tag'], styles['chapterkicker']))
+    s.append(Spacer(1, 0.28 * inch))
     s.append(Paragraph(META['title'], styles['title']))
-    s.append(Spacer(1, 0.18 * inch))
+    s.append(Spacer(1, 0.16 * inch))
     s.append(Paragraph(META['subtitle'], styles['subtitle']))
-    s.append(Spacer(1, 1.4 * inch))
+    s.append(Spacer(1, 1.35 * inch))
     s.append(Paragraph("by " + META['author'], ParagraphStyle('a', parent=styles['subtitle'],
                  fontSize=13, textColor=C['ink'])))
     s.append(Spacer(1, 0.1 * inch))
@@ -324,12 +450,11 @@ def build_pdf(path):
     s.append(Paragraph(META['title'], styles['subsection']))
     s.append(Paragraph(META['subtitle'], ParagraphStyle('cs', fontName='Times-Italic',
                  fontSize=10.5, textColor=C['ink'], spaceAfter=8)))
-    s.append(Paragraph("<b>Copyright \u00A9 %s %s</b>" % (META['year'], META['author']),
-                 styles['body']))
+    s.append(Paragraph("<b>Copyright © %s %s</b>" % (META['year'], META['author']), styles['body']))
     s.append(Paragraph(
         "All rights reserved. No part of this book may be reproduced, stored in a retrieval "
-        "system, or transmitted in any form or by any means\u2014electronic, mechanical, "
-        "photocopying, recording, or otherwise\u2014without the prior written permission of the "
+        "system, or transmitted in any form or by any means—electronic, mechanical, "
+        "photocopying, recording, or otherwise—without the prior written permission of the "
         "publisher, except for brief quotations in critical reviews or noncommercial articles.",
         styles['body']))
     s.append(Paragraph(
@@ -344,26 +469,35 @@ def build_pdf(path):
         "owners and are referenced here for identification only.", styles['body']))
     s.append(Paragraph("Editorial and permissions inquiries may be directed to the publisher.",
                  styles['body']))
+    s.append(Spacer(1, 6))
     s.append(Paragraph("Version %s. Available as a Kindle ebook on Amazon.com." % META['version'],
                  ParagraphStyle('ed', parent=styles['body'], fontName='Times-Italic', spaceBefore=6)))
     s.append(PageBreak())
 
     # TOC
-    s.append(Paragraph("Contents", ParagraphStyle('toc', parent=styles['chapter'], fontSize=20)))
+    s.append(Paragraph("Contents", ParagraphStyle('toc', parent=styles['chapter'], fontSize=20,
+                                                   alignment=TA_CENTER)))
     s.append(Spacer(1, 6))
     toc = TableOfContents()
-    toc.levelStyles = [styles['toc1'], styles['toc2']]
+    toc.levelStyles = [styles['toc1']]
+    toc.dotsMinLevel = 0
+    toc.dotFillColor = C['stone']
+    toc.dotsMinLevel = 0
     s.append(toc)
     s.append(PageBreak())
 
     # Body
+    first_chapter_done = False
     for typ, payload in BLOCKS:
         if typ == 'chapter':
-            blk = [Paragraph(META['series_tag'], styles['kicker']),
+            if first_chapter_done:
+                s.append(PageBreak())
+            first_chapter_done = True
+            blk = [Paragraph(META['series_tag'], styles['chapterkicker']),
                    Paragraph(payload, styles['chapter']),
-                   HRFlowable(width="40%", thickness=1.2, color=C['red'], spaceAfter=10)]
+                   HRFlowable(width="40%", thickness=1.2, color=C['red'], spaceAfter=16, hAlign='CENTER')]
             s.append(KeepTogether(blk))
-            s.append(Spacer(1, 6))
+            s.append(Spacer(1, 8))
         elif typ == 'section':
             s.append(Paragraph(payload, styles['section']))
         elif typ == 'subsection':
@@ -386,11 +520,11 @@ def build_pdf(path):
                       spaceBefore=4, spaceAfter=8, hAlign='CENTER'))
         elif typ == 'table':
             s.append(make_table_flowable(*payload))
-            s.append(Spacer(1, 6))
+            s.append(Spacer(1, 8))
 
     doc.multiBuild(s)
     print("PDF written:", path, "| pages:", doc.page)
 
 if __name__ == "__main__":
-    build_docx(os.path.join(OUT, "FINAL_BOOK.docx"))
     build_pdf(os.path.join(OUT, "FINAL_BOOK.pdf"))
+    build_docx(os.path.join(OUT, "FINAL_BOOK.docx"))

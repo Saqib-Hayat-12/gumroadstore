@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate KDP_COVER.jpg (1600x2560) and interior sample pages (PNG) with Pillow.
 
+SUPERSEDED — the production cover is built by build_cover_v2.py (1600x2400, exact 6:9).
+This script is kept for reference and for regenerating interior sample pages.
 Design: ivory background, deep green band, restrained red accent.
 Original vector-style mahjong tile motif drawn with Pillow shapes (no copied art).
 """
@@ -10,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from lib import RGB, META
 
-OUT_DIR = "/home/user/gumroadstore/output"
+OUT_DIR = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "output")
 ASSETS = os.path.join(OUT_DIR, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 

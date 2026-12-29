@@ -1,38 +1,43 @@
 # The Mahjong Night Host
 
-An Amazon KDP ebook + companion assets: a practical guide to planning, setting
+An Amazon KDP book + companion assets: a practical guide to planning, setting
 up, and hosting a fun, beautiful, beginner-friendly American mahjong night.
+
+> **Publishing status: draft, NOT published.** Author and imprint are
+> placeholders (`[Your Name]` / `[Your Imprint]`) pending owner approval. Do
+> not publish until the owner approves both. Market research figures are
+> reported figures from named sources, dated as published.
 
 ## Contents
 
 - `build/` — manuscript source (`manuscript.md`) and Python build scripts:
-  - `lib.py` — shared palette, metadata, markdown parser
-  - `build_book.py` — generates `FINAL_BOOK.docx` + `FINAL_BOOK.pdf`
-  - `build_worksheets.py` — generates `COMPANION_WORKSHEETS.pdf`
-  - `build_cover.py` / `build_cover_v2.py` — generates `KDP_COVER.jpg` and
-    interior sample pages
-  - `build_research.py` — generates `MARKET_RESEARCH_REPORT.pdf` and
-    `SOURCES_AND_COMPETITOR_ANALYSIS.xlsx`
-- `output/` — the 9 final deliverables:
-  1. `FINAL_BOOK.docx`
-  2. `FINAL_BOOK.pdf`
-  3. `KDP_COVER.jpg`
-  4. `COMPANION_WORKSHEETS.pdf`
-  5. `AMAZON_LISTING.txt`
-  6. `KEYWORDS_AND_CATEGORIES.txt`
-  7. `MARKET_RESEARCH_REPORT.pdf`
-  8. `SOURCES_AND_COMPETITOR_ANALYSIS.xlsx`
-  9. `QUALITY_ASSURANCE_REPORT.txt`
-  - plus interior sample pages in `output/assets/`
+  - `lib.py` — shared palette, metadata placeholders, markdown parser
+  - `build_book.py` — generates `FINAL_BOOK.docx` + `FINAL_BOOK.pdf` (73-page interior)
+  - `build_worksheets.py` — generates `COMPANION_WORKSHEETS.pdf` (11 printable worksheets)
+  - `build_cover_v2.py` — generates `KDP_COVER.jpg` (1600×2400, exact 6:9)
+  - `build_cover.py` — superseded cover (reference only)
+  - `build_research.py` — generates `MARKET_RESEARCH_REPORT.pdf` + `SOURCES_AND_COMPETITOR_ANALYSIS.xlsx`
+- `output/` — the final deliverables:
+  1. `FINAL_BOOK.docx` — DOCX interior (Word, live TOC field)
+  2. `FINAL_BOOK.pdf` — interior PDF (6×9, 73 pages)
+  3. `KDP_COVER.jpg` — cover (1600×2400)
+  4. `COMPANION_WORKSHEETS.pdf` — 11 printable worksheets (letter size)
+  5. `AMAZON_LISTING.txt` — listing description, positioning, pricing, selling points
+  6. `KEYWORDS_AND_CATEGORIES.txt` — 7 backend keyword phrases, categories, BISAC
+  7. `MARKET_RESEARCH_REPORT.pdf` — verdict, evidence, competitors, differentiation
+  8. `SOURCES_AND_COMPETITOR_ANALYSIS.xlsx` — 5-sheet data workbook
+  9. `QUALITY_ASSURANCE_REPORT.txt` — full QA results
+  - plus `CHANGELOG.md` (change log of the latest rebuild)
+  - plus `assets/` — interior sample pages (real renders of the final PDF)
 
 ## Rebuild
 
 ```bash
 cd build
-python3 build_book.py        # book DOCX + PDF
-python3 build_worksheets.py  # worksheets PDF
+python3 build_book.py        # book DOCX + PDF (run first)
+python3 build_worksheets.py  # 11-worksheet PDF
 python3 build_cover_v2.py    # cover JPG
-python3 build_research.py    # research PDF + XLSX
+python3 build_research.py    # research PDF + XLSX (after book)
 ```
 
-Requires: python-docx, reportlab, Pillow, openpyxl, pypdf (all free).
+Requires: python-docx, reportlab, Pillow, openpyxl, pymupdf (all free; PyPI).

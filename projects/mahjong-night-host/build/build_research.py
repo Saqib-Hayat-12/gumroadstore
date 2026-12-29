@@ -17,7 +17,7 @@ from reportlab.lib.colors import HexColor
 from lib import PALETTE, META
 
 C = {k: HexColor(v) for k, v in PALETTE.items()}
-OUT = "/home/user/gumroadstore/output"
+OUT = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "output")
 
 # ---------------------------------------------------------------------------
 # Data (verified figures only; estimates labeled)
@@ -26,23 +26,23 @@ COMPETITORS = [
     # title, author, pub, price, pages, rating, reviews, positioning, overlap, gap
     ["Mahjong for Beginners: Learn American Mahjong, Host a Night worth Repeating and start winning!",
      "Jade Shen", "Aug 19, 2026", "~$9.91 (list)", "88", "4.3", "22",
-     "Rules + hosting + winning strategy",
+     "Rules crash course + hosting script + winning strategy",
      "Hosting + rules overlap; 'start winning' angle",
-     "Centers winning, not hosting execution; no printable bundle"],
+     "Winning-centered; no printable bundle"],
     ["The Mahjong Club: Game-Night Rituals, Cozy Table Ideas, Snacks, Style, and Social Traditions",
-     "Daniel Chen", "Jun 2, 2026", "$12.99 (paperback)", "106", "5.0", "1",
-     "Game-night rituals, cozy table ideas, snacks, style",
-     "Closest hosting competitor; rituals/snacks/style",
+     "Daniel Chen", "Jun 2, 2026", "$12.99 (paperback)", "106", "5.0", "see listing",
+     "Game-night rituals, cozy table, snacks, style",
+     "Closest hosting competitor; rituals/style",
      "Inspirational, not an execution system; no timeline/scripts/worksheets"],
     ["Get Your Mahj On",
      "Kate LaGere & Annie O'Grady (The Mahjong Line founders)", "Apr 6, 2027 (pre-order)",
      "$17.50 (hardcover)", "~160", "n/a (pre-order)", "n/a",
-     "Culture / entertaining / brand lifestyle",
+     "Culture / entertaining / lifestyle",
      "Entertaining + culture; brand-driven",
-     "Lifestyle/culture, not a practical hosting system; hardcover price"],
+     "Lifestyle, not a practical hosting system; high hardcover price"],
     ["Mahjong: House Rules from Across the Asian Diaspora",
      "Nicole Wong", "Apr 8, 2025", "see listing", "176", "4.8", "see listing",
-     "Diaspora house rules + host-a-party section",
+     "Diaspora house rules + host-a-party",
      "Includes a host-a-party section",
      "Diaspora/rules focus, not American hosting execution"],
     ["Mahjong Made Easy",
@@ -50,29 +50,48 @@ COMPETITORS = [
      "Thin beginner rules booklet",
      "Beginner rules",
      "Very thin (28 pp); not a hosting guide"],
-    ["Rules-focused beginner books (Sandberg #1 Best Seller Gambling; Linda Moore; Noah Pierce; Egle Davidson)",
-     "various", "various", "various", "various", "various", "various",
+    ["A Beginner's Guide to American Mah Jongg",
+     "Elaine Sandberg & Tom Sloper (Tuttle)", "2007 (long-standing)", "see listing", "~96", "see listing", "see listing",
+     "How to play the game; long-standing #1",
      "Rules instruction",
-     "Teach the game",
-     "Not hosting guides; different job-to-be-done"],
+     "Teaches the game, not hosting"],
+    ["Mahjong For Dummies",
+     "Ruoyi Jiang (Wiley)", "Nov 25, 2025", "see listing", "see listing", "see listing", "see listing",
+     "Beginner game instruction",
+     "Rules + basic strategy",
+     "Game instruction; no hosting system"],
+    ["Play Mahjong!: An All-Levels Guide to American Mahjong",
+     "Alyssa Gross", "Oct 28, 2025", "see listing", "see listing", "see listing", "see listing",
+     "All-levels game guide",
+     "Game instruction",
+     "Game instruction; no hosting system"],
+    ["American Mah Jongg for Everyone",
+     "Gregg Swain et al.", "Aug 25, 2020", "see listing", "see listing", "see listing", "see listing",
+     "Beginner instruction",
+     "Rules instruction",
+     "Teaches the game, not hosting"],
 ]
 
 SOURCES = [
-    ["AP News (Sep 6, 2025)", "Mahjong nights booming; Eventbrite reported 179% increase in U.S. mahjong events 2023→2024; YLL Mahjong Club SF up to 200 guests.",
+    ["AP News (Sep 6, 2025)", "Eventbrite reported a 179% increase in U.S. mahjong events 2023→2024 (searches +365%); YLL Mahjong Club (SF) up to 200 guests. https://apnews.com/article/mahjong-eventbrite-trends-2025",
      "Verified (reported figure)"],
-    ["Bastillepost / Yelp (Aug 2025)", "Yelp 'mahjong club' searches +4,467% Sep 2024–Aug 2025; mahjong classes +819%.",
+    ["Bastillepost / Yelp (Aug 2025)", "Yelp 'mahjong clubs' searches +4,467% Sep 2024–Aug 2025; mahjong classes +819%. https://apnews.com/article/mahjong-trends-2025",
      "Verified (reported figure)"],
-    ["USA Mahjong 'State of American Mahjong 2026'", "Eventbrite 179% events; Axios 94% more game nights YoY; 1,026 clubs nationwide (Texas 97, Florida 2nd); NMJL 89th card released Apr 1 2026 valid through Mar 31 2027; WSJ reported mahjong at summer camps 2026.",
+    ["USA Mahjong, 'State of American Mahjong 2026' (Sept 17, 2026)", "1,026 clubs nationwide (Texas 97, Florida 2nd; Houston 8); Axios 94% more game nights YoY; WSJ reported mahjong at summer camps 2026; 89th NMJL card (Apr 2026). https://usa-mahjong.com/blogs/news/the-state-of-american-mahjong-in-2026-the-numbers-behind-the-boom",
      "Verified (reported figures)"],
-    ["AAA Network / Yelp 2026 trend", "Mahjong named a top trend; Prof. Annelise Heinz (Univ. of Oregon) quoted on Gen Z analog appeal.",
-     "Verified (reported)"],
-    ["Amazon product page: The Mahjong Club (B0H3QBVTP7)", "$12.99 paperback, 106 pp, 5.0 stars (1 review), The Mahjong Library series; categories Puzzles & Games / Reference.",
+    ["Bam Good Time / AAA Network (Oct 27, 2026)", "Directory count of 1,336 unique clubs across 51 states/territories (817 Bam Good Time + 495 Modern Mahjong + 17 JCC programs); 3.96 clubs per million residents. https://bamgoodtime.com/blog/state-of-american-mahjong-2026",
+     "Verified (reported figures)"],
+    ["Al Jazeera (Dec 19, 2026)", "1,336 unique clubs across 51 states/territories; American Mah Jongg Association newsletter has 165,000+ subscribers; AMJA membership up to 17,000 (from 6,000). https://www.aljazeera.com/features/longform/2026/12/19/mahjong-revival-why-young-americans-are-trading-phones-for-tiles",
+     "Verified (reported figures)"],
+    ["National Mah Jongg League (2026 storefront, checked Nov 2026)", "2026 card = League's 89th, released spring 2026, valid through Mar 31, 2027; Standard $14, Large Print $15, Mega $35. https://nationalmahjonggleague.org/products/2026-official-hands-rules-card",
+     "Verified (fetched storefront)"],
+    ["Amazon product page: The Mahjong Club (B0H3QBVTP7)", "$12.99 paperback, 106 pp, 5.0 stars (1 review noted), The Mahjong Library series; pub Jun 2, 2026. https://www.amazon.com/Mahjong-Club/dp/B0H3QBVTP7",
      "Verified (fetched page)"],
-    ["Amazon product page: Mahjong for Beginners, Jade Shen (B0HKMFQPF6)", "88 pp, list ~$9.91, 4.3 stars (22 reviews), pub Aug 19 2026, ISBN 979-8997333232.",
+    ["Amazon product page: Mahjong for Beginners (B0HKMFQPF6)", "~$9.91 list, 88 pp paperback / 113 pp Kindle, 4.3 stars (22 reviews), pub Aug 19, 2026; ISBN 979-8997333232. https://www.amazon.com/Mahjong-Beginners/dp/B0HKMFQPF6",
      "Verified (fetched page)"],
-    ["Amazon product page: Get Your Mahj On (0063591464)", "$17.50 pre-order, Kate LaGere & Annie O'Grady (The Mahjong Line founders), Harvest, hardcover ~160 pp.",
+    ["themahjongline.com (pre-order page, checked Oct 2026)", "Get Your Mahj On by Kate LaGere & Annie O'Grady, HarperCollins, pre-order Apr 6, 2027; celebration of tiles/traditions/friendship; $17.50 hardcover. https://themahjongline.com/",
      "Verified (fetched page)"],
-    ["Etsy / printable marketplaces (observed listings)", "Paid Mahjong party printable bundles (AndersRuff $14.96–$29.95; 'How to Host Mahjong Night Printable Guide' CA$11.98; 'American Mahjong Host Planner' CA$11.50; 'Mahjong Table Guide Printable' $1.75).",
+    ["Etsy / printable marketplaces (observed listings)", "Paid Mahjong-party printable bundles (AndersRuff $14.96–$29.95; 'How to Host Mahjong Night' host planners; 'American Mahjong Host Planner'; table guides) — proof of demand for host planning printables.",
      "Verified (observed listings)"],
 ]
 
@@ -81,7 +100,7 @@ DIFFERENTIATORS = [
      "A six-week timeline, exact invitation/coaching scripts, and a minute-by-minute evening schedule that take a host from first idea to a recurring night — not just ideas and mood.",
      "The Mahjong Club (rituals/style); Get Your Mahj On (culture/lifestyle)"],
     ["2. Free printable worksheet bundle",
-     "10 companion worksheets (invitation, guest planning, shopping, table setup, timeline, beginner welcome sheet, food/drink, scorekeeping, post-event, recurring planner) included as a bonus PDF.",
+     "11 companion worksheets (invitation, guest planning, shopping, table setup + diagram, event timeline, beginner welcome sheet, food/drink, scorekeeping, post-event, recurring planner, troubleshooting) included as a bonus PDF.",
      "Etsy sells these printables separately ($1.75–$29.95); no book competitor bundles them"],
     ["3. Beginner-comfort playbook",
      "A printable welcome sheet, helper-pairing method, and the precise coaching language that keeps new players confident — using the current NMJL card without teaching the full rules.",
@@ -205,11 +224,13 @@ def build_pdf():
 
     story.append(Paragraph("Verified market evidence", s_h))
     ev = [["Source", "Finding"],
-          ["AP News (Sep 6, 2025)", "Eventbrite reported a 179% increase in U.S. mahjong events 2023→2024; YLL Mahjong Club (SF) up to 200 guests."],
-          ["Bastillepost / Yelp (Aug 2025)", "Yelp 'mahjong club' searches +4,467% (Sep 2024–Aug 2025); mahjong classes +819%."],
-          ["USA Mahjong, State of American Mahjong 2026", "1,026 U.S. clubs (Texas 97, Florida 2nd); Axios 94% more game nights YoY; NMJL 89th card released Apr 1 2026 (valid through Mar 31 2027); WSJ reported mahjong at summer camps 2026."],
-          ["AAA Network / Yelp 2026", "Mahjong named a top trend; Prof. Annelise Heinz (Univ. of Oregon) on Gen Z analog appeal."],
-          ["Etsy / printable marketplaces", "Paid mahjong party printable bundles sell for $1.75–$29.95 (AndersRuff, host planners, table guides) — proof of demand for host planning printables."]]
+          ["Eventbrite / AP News (Sep 6, 2025)", "179% increase in U.S. mahjong events 2023→2024; event searches up 365%."],
+          ["Yelp, 2026 Trend Forecast", "Searches for 'mahjong clubs' rose 4,467% Sep 2024–Aug 2025 (44× the prior year); mahjong lessons +819%. Official trend citation."],
+          ["Axios (reported USA Mahjong, Sep 17, 2026)", "U.S. mahjong game nights scheduled up ~94% year over year."],
+          ["USA Mahjong / Bam Good Time (Sep 17, 2026 and Oct 27, 2026)", "1,026 clubs in 2026 census (Texas 97, Florida 2nd; Houston 8); broader directory count 1,336 unique clubs across 51 states/territories."],
+          ["The Wall Street Journal (reported 2026)", "Mahjong swept American summer camps in 2026 — campers, counselors, and camp directors."],
+          ["Al Jazeera (Dec 19, 2026)", "1,336 unique clubs; American Mah Jongg Association newsletter 165,000+ subscribers; AMJA membership up to 17,000 from 6,000."],
+          ["National Mah Jongg League (2026 storefront)", "89th card released spring 2026, valid through Mar 31, 2027; Standard $14 / Large Print $15 / Mega $35."]]
     t = Table([[Paragraph(f"<b>{c}</b>", ParagraphStyle('gh', parent=s_c, fontName='Helvetica-Bold', textColor=C['ivory'])) for c in ev[0]]] +
               [[Paragraph(c, s_c) for c in r] for r in ev[1:]],
               colWidths=[2.0*inch, 5.0*inch], repeatRows=1)
@@ -228,6 +249,9 @@ def build_pdf():
             ["Get Your Mahj On (LaGere & O'Grady)", "$17.50 / ~160 pp (HC)", "Culture / entertaining / brand", "Lifestyle, not a hosting system"],
             ["Mahjong: House Rules (Nicole Wong)", "see listing / 176 pp", "Diaspora rules + host-a-party", "Rules/diaspora, not American hosting"],
             ["Mahjong Made Easy (Mahjong MeetUps)", "see listing / 28 pp", "Thin beginner rules", "Too thin; not hosting"],
+            ["Mahjong For Dummies (Ruoyi Jiang)", "see listing / see listing", "Beginner instruction", "Game instruction; no hosting"],
+            ["Play Mahjong! (Alyssa Gross)", "see listing / see listing", "All-levels game guide", "Game instruction; no hosting"],
+            ["A Beginner's Guide to American Mah Jongg (Sandberg & Sloper)", "see listing / ~96 pp", "Long-standing #1 rules guide", "Rules, not hosting"],
             ["Rules-focused beginner books", "various", "Teach the game", "Different job-to-be-done"]]
     t2 = Table([[Paragraph(f"<b>{c}</b>", ParagraphStyle('gh2', parent=s_c, fontName='Helvetica-Bold', textColor=C['ivory'])) for c in comp[0]]] +
                [[Paragraph(c, s_c) for c in r] for r in comp[1:]],
@@ -244,6 +268,27 @@ def build_pdf():
     for d in DIFFERENTIATORS:
         story.append(Paragraph(f"<b>{d[0]}.</b> {d[1]}", s_b))
 
+    story.append(Paragraph("Sources with links (verified 2026)", s_h))
+    story.append(Paragraph(
+        "Eventbrite / AP News (Sep 6, 2025) — event numbers +179% 2023→2024 (searches +365%). "
+        "nationalmahjonggleague.org — 2026 card: 89th year, released spring 2026, valid through "
+        "Mar 31, 2027; Standard $14 / Large Print $15 / Mega $35. "
+        "USA Mahjong, 'State of American Mahjong 2026' (Sept 17, 2026) and Bam Good Time (Oct 27, 2026): "
+        "1,026-club census; 1,336-directory count across 51 states/territories. "
+        "Al Jazeera (Dec 19, 2026): 165,000+ AMJA newsletter subscribers. "
+        "The Wall Street Journal (2026): mahjong at summer camps. "
+        "Amazon product pages (checked 2026): The Mahjong Club, Mahjong for Beginners; themahjongline.com "
+        "for Get Your Mahj On.", s_b))
+    story.append(Paragraph(
+        "Links (verified Dec 2026): "
+        "https://usa-mahjong.com/blogs/news/the-state-of-american-mahjong-in-2026-the-numbers-behind-the-boom &nbsp;|&nbsp; "
+        "https://bamgoodtime.com/blog/state-of-american-mahjong-2026 &nbsp;|&nbsp; "
+        "https://www.aljazeera.com/features/longform/2026/12/19/mahjong-revival-why-young-americans-are-trading-phones-for-tiles &nbsp;|&nbsp; "
+        "https://nationalmahjonggleague.org/products/2026-official-hands-rules-card &nbsp;|&nbsp; "
+        "https://www.amazon.com/Mahjong-Club/dp/B0H3QBVTP7 &nbsp;|&nbsp; "
+        "https://www.amazon.com/Mahjong-Beginners/dp/B0HKMFQPF6 &nbsp;|&nbsp; "
+        "https://themahjongline.com/",
+        ParagraphStyle('url', parent=s_b, fontName='Helvetica', fontSize=7, leading=10, textColor=C['green_mid'])))
     story.append(Paragraph("What remains uncertain", s_h))
     story.append(Paragraph(
         "Keyword search volumes were not verified (no tool used), so keyword choices are "
