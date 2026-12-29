@@ -1,8 +1,8 @@
 ================================================================================
 QUALITY ASSURANCE REPORT — The Mahjong Night Host
 ================================================================================
-Date: December 28, 2026
-Branch: arena/3dba9c48-gumroadstore (working branch for this fix pass)
+Date: December 28, 2026 — Kindle navigation fix pass
+Branch: arena/d2fcd89a-gumroadstore (working branch for the KDP nav/TOC fix)
 Publication status: DRAFT — not uploaded or published
 
 SCOPE
@@ -34,10 +34,13 @@ AUTOMATED CHECKS (all pass)
        Ch8 37, Ch9 42, Ch10 47, Ch11 50, Ch12 54, Ch13 58, Ch14 62, Conclusion 65,
        Glossary 67, References 69). All 18 entries match.
 [PASS] KINDLE_EBOOK.epub — new EPUB 3 manuscript: title page, visible contents page
-       (18 clickable links), EPUB 3 nav TOC (18 entries), NCX mirror, per-section
-       XHTML (18 files, unique ids), front cover embedded, serif CSS;
-       validation passed (OPF/spine/manifest/nav alignment, mimetype stored first,
-       author/publisher metadata, no placeholders, no invented ISBN).
+       (18 clickable links), EPUB 3 nav TOC declared as the navigation document
+       (`properties="nav"` on the manifest item), 18 nav entries each resolving to a
+       unique `id` on the chapter file, NCX mirror with OPF-matched dtb:uid, playOrder,
+       and plain `src` (18 navPoints), per-section XHTML (18 files, unique ids),
+       front cover embedded, serif CSS; validation passed (mimetype stored first,
+       OPF/spine/manifest/nav alignment, no placeholders, no invented ISBN).
+[PASS] KINDLE_EBOOK.epub — navigation gate (KDP/Kindle review readiness): manifest declares nav with properties="nav"; <nav epub:type="toc"> has 18 links, all resolving to the declared file ids; NCX parses with navMap/18 playOrder-tagged navPoints pointing at the right files; dtb:uid matches the OPF identifier; spine toc points at the NCX item.
 [PASS] FINAL_BOOK.docx — 799 paragraphs / 11 tables; 18 Heading-1 / 141 Heading-2;
        visible static Contents page with 18 clickable internal links (Introduction,
        Ch1-14, Conclusion, Glossary, References); unique bookmarks _toc_01.._toc_18
@@ -48,7 +51,7 @@ AUTOMATED CHECKS (all pass)
 [PASS] KDP_COVER.jpg — 1600x2400 px (exact 6:9), RGB, JPEG q95; verified visually:
        "BY SAQIB HAYAT", subtitle, three tiles (1 Bam / 5 Dot / 9 Crak), tagline,
        green/crimson design. No placeholder text.
-[PASS] KDP_WRAP_COVER.jpg — 3805x2775 px (12.683" x 9.25"), 300 DPI, RGB JPEG q95;
+[PASS] KDP_WRAP_COVER.jpg — 3803x2775 px (12.6775" x 9.25"), 300 DPI, RGB JPEG q95;
        front panel = approved front cover, spine = dark green strip with vertical
        "THE MAHJONG NIGHT HOST · SAQIB HAYAT", back panel = factual blurb + author
        + marked "barcode assigned by Amazon KDP" placeholder + green trim.
@@ -97,9 +100,11 @@ KNOWN LIMITATIONS (honest)
   visible static list; eyeball after opening.
 - KINDLE_EBOOK.epub is built by the new build_epub.py and is validated at the
   package level (mimetype, container, OPF manifest/spine alignment, nav.xhtml
-  + NCX, 18 nav links, unique ids, cover manifest property, author/title
-  metadata, no placeholders, no invented ISBN). It has NOT been opened in
-  Kindle Previewer or KDP's live previewer.
+  declared with properties="nav", NCX with OPF-matched dtb:uid + playOrder,
+  18 nav links, unique ids, cover manifest property, author/title metadata,
+  no placeholders, no invented ISBN). It has NOT been run through the official
+  EPUBCheck (no Java runtime / permission in this environment) nor opened in
+  Kindle Previewer or KDP's live previewer — both remain owner-side checks.
 - Wrap-cover spine width is an industry estimate (0.0025 in x 71 pages = 0.1775 in).
   KDP recomputes it at submission time. The wrap must NOT be submitted without
   confirming (a) the final spine width and (b) previewer layout in the live
@@ -126,6 +131,7 @@ RECOMMENDATION
 Ready for owner review and KDP submission, subject to:
 (1) KDP live previewer sign-off (including spine width and previewer layout)
 (2) final DOCX/EPUB pass in Word + Kindle Previewer (click-through of the TOC,
-    page review, cover check)
+    nav-panel listing all chapters, cover check) + official EPUBCheck/KDP ebook upload
+    validation (not available in this environment)
 (3) confirmation of KDP categories at upload
 (4) re-verification of competitor prices at publish time

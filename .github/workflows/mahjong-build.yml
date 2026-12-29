@@ -6,6 +6,7 @@ on:
       - finalize-mahjong-night-host
       - arena/278f6003-gumroadstore
       - arena/3dba9c48-gumroadstore
+      - arena/d2fcd89a-gumroadstore
       - final-publication-polish
       - main
     paths:
@@ -89,7 +90,21 @@ jobs:
           assert "updateFields" not in zf.read("OEBPS/nav.xhtml").decode()
           nav = zf.read("OEBPS/nav.xhtml").decode()
           assert len([m for m in nav.split('<li>') if m.startswith('<a ')]) >= 18
-          print("EPUB: 18 TOC entries in nav, EPUB3 nav present")
+          assert 'epub:type="toc"' in nav, "EPUB3 nav not declared"
+          manifest = {m.get("id"): m for m in opf.iter("{http://www.idpf.org/2007/opf}item")}
+          nav_item = manifest.get("nav")
+          assert nav_item is not None and "nav" in (nav_item.get("properties") or "").split(), "nav item not declared with properties='nav'"
+          ncx = zf.read("OEBPS/toc.ncx").decode()
+          import xml.etree.ElementTree as ET2
+          ncx_root = ET2.fromstring(ncx)
+          ncx_ns = {"ncx": "http://www.daisy.org/z3950/ncx/2005-1"}
+          ncx_points = ncx_root.findall(".//ncx:navPoint", ncx_ns)
+          assert len(ncx_points) >= 18, f"NCX has {len(ncx_points)} navPoints"
+          for np in ncx_points:
+              assert np.get("playOrder"), "NCX navPoint missing playOrder attribute"
+              src = np.find("ncx:content", ncx_ns)
+              assert src is not None and src.get("src"), "NCX navPoint missing content src"
+          print("EPUB: 18 TOC entries in nav, EPUB3 nav declared (properties='nav'), NCX present with", len(ncx_points), "navPoints")
           PY
       - name: Upload publication build artifact
         uses: actions/upload-artifact@v4

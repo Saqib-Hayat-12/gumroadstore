@@ -5,7 +5,7 @@ Structure (EPUB 3):
   title.xhtml     — title page (title/subtitle/author/publisher/copyright year)
   contents.xhtml  — visible contents page (clickable internal links)
   nav.xhtml       — EPUB3 <nav epub:type="toc"> — Kindle's own navigation TOC
-  toc.ncx         — legacy NCX TOC for backwards-compatible e-readers
+  toc.ncx         — legacy NCX TOC for backwards-compatible e-readers (plain src: files open at the chapter h1)
   chNN.xhtml      — one file per H1 section (Introduction, Ch1–14, Conclusion,
                     Glossary, References) with unique ids
   style.css       — Kindle-friendly serif styles
@@ -206,20 +206,16 @@ def nav_xhtml():
 </body></html>'''
 
 def ncx_xml():
-    nav_ids = []
-    for s in SECTIONS:
-        nav_ids.append(f'<navPoint id="navpoint-{s["slug"]}" playOrder="{nav_ids.__len__() + 1}"><navLabel><text>{esc(s["title"])}</text></navLabel><content src="{s["slug"]}.xhtml"/></navPoint>')
-    nav_ids = []  # rebuild properly
     parts = []
     for i, s in enumerate(SECTIONS):
         parts.append(
             f'<navPoint id="navpoint-{s["slug"]}" playOrder="{i + 1}">'
             f'<navLabel><text>{esc(s["title"])}</text></navLabel>'
-            f'<content src="{s["slug"]}.xhtml#top-{s["slug"]}"/></navPoint>')
+            f'<content src="{s["slug"]}.xhtml"/></navPoint>')
     return f'''<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE ncx>
 <ncx xmlns="http://www.daisy.org/z3950/ncx/2005-1" version="2005-1">
-<head><meta name="dtb:uid" content="{uuid.uuid5(uuid.NAMESPACE_URL, 'The Mahjong Night Host — Saqib Hayat')}"/></head>
+<head><meta name="dtb:uid" content="urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'The Mahjong Night Host — Saqib Hayat')}"/></head>
 <docTitle><text>{esc(META['title'])}</text></docTitle>
 <navMap>
 {''.join(parts)}
@@ -315,7 +311,8 @@ def build_epub(path, cover_path):
     # rebuild manifest with the helper applied correctly
     manifest_xml = "\n".join(
         f'<item id="{iid}" href="{fname}" media-type="{mt(iid, fname)}"'
-        + (' properties="cover-image"' if iid == "cover-image" else '') + '/>'
+        + (' properties="cover-image"' if iid == "cover-image" else '')
+        + (' properties="nav"' if iid == "nav" else '') + '/>'
         for iid, _mt, fname in manifest_items)
 
     spine_seq = ["title", "contents"] + [s["slug"] for s in SECTIONS]
@@ -400,20 +397,67 @@ def validate_epub(path):
         creator = opf.find("opf:metadata/dc:creator", ns)
         if creator is None or (creator.text or "").strip() != "Saqib Hayat":
             errors.append(f"creator missing/wrong: {creator.text if creator is not None else None}")
-        # nav
+        # nav: declared as the EPUB 3 nav document; epub:type="toc"; anchors resolve
+        nav_manifest_item = opf.find("opf:manifest/opf:item[@id='nav']", ns)
+        if nav_manifest_item is None:
+            errors.append("nav manifest item missing")
+        else:
+            nav_properties = nav_manifest_item.get("properties") or ""
+            if "nav" not in nav_properties.split():
+                errors.append(f"nav item missing properties='nav' (has {nav_properties!r})")
         if "OEBPS/nav.xhtml" not in names:
             errors.append("nav.xhtml missing")
         else:
             nav = zf.read("OEBPS/nav.xhtml").decode("utf-8")
+            if 'epub:type="toc"' not in nav:
+                errors.append("nav.xhtml does not declare epub:type='toc'")
+            if 'id="toc"' not in nav and "id='toc'" not in nav:
+                errors.append("nav.xhtml <nav> missing id")
             nav_links = re.findall(r'<a\s+href="([^"]+)"', nav)
             if len(nav_links) != 18:
                 errors.append(f"nav has {len(nav_links)} links (expected 18)")
-            nav_ids_used = set()
             for href in nav_links:
-                if "#" in href:
-                    href = href.split("#", 1)[0]
-                if f"OEBPS/{href}" not in names:
-                    errors.append(f"nav href missing file: {href}")
+                if "#" not in href:
+                    errors.append(f"nav link without fragment: {href}")
+                    continue
+                file_part, frag = href.split("#", 1)
+                if f"OEBPS/{file_part}" not in names:
+                    errors.append(f"nav href missing file: {file_part}")
+                    continue
+                if f'id="{frag}"' not in zf.read(f"OEBPS/{file_part}").decode("utf-8"):
+                    errors.append(f"nav fragment missing in {file_part}: {frag}")
+        # NCX: well-formed, navMap, >=1 navPoint per section, content src resolves
+        if "OEBPS/toc.ncx" not in names:
+            errors.append("toc.ncx missing")
+        else:
+            ncx_text = zf.read("OEBPS/toc.ncx").decode("utf-8")
+            ncx_ns = {"ncx": "http://www.daisy.org/z3950/ncx/2005-1"}
+            try:
+                ncx = ET.fromstring(ncx_text)
+            except Exception as e:
+                errors.append(f"toc.ncx does not parse: {e!r}")
+                ncx = None
+            if ncx is not None:
+                uid_el = ncx.find("ncx:head/ncx:meta[@name='dtb:uid']", ncx_ns)
+                opf_uid = opf.find(".//opf:identifier[@id='bookid']", ns)
+                if uid_el is None or not uid_el.get("content"):
+                    errors.append("NCX missing dtb:uid")
+                elif opf_uid is not None and uid_el.get("content") != (opf_uid.text or ""):
+                    errors.append("NCX dtb:uid does not match OPF identifier")
+                nav_map = ncx.find("ncx:navMap", ncx_ns)
+                if nav_map is None:
+                    errors.append("NCX has no navMap")
+                else:
+                    nav_points = nav_map.findall("ncx:navPoint", ncx_ns)
+                    if len(nav_points) != len(SECTIONS):
+                        errors.append(f"NCX has {len(nav_points)} navPoints (expected {len(SECTIONS)})")
+                    for np in nav_points:
+                        src = np.find("ncx:content", ncx_ns)
+                        if src is None or not src.get("src"):
+                            errors.append("NCX navPoint missing content src")
+                            continue
+                        if f"OEBPS/{src.get('src')}" not in names:
+                            errors.append(f"NCX content src missing file: {src.get('src')}")
         # chapter files: check ids unique + headings + no duplicates
         all_nav_ids = []
         for s in SECTIONS:
