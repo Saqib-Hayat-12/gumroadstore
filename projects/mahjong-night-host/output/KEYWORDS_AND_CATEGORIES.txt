@@ -1,0 +1,69 @@
+================================================================================
+KEYWORDS AND CATEGORIES — The Mahjong Night Host
+================================================================================
+
+IMPORTANT HONESTY NOTE
+--------------------------------------------------------------------------------
+Keyword selection below is based on observed buyer search intent and on the
+language used in competitor titles, descriptions, and reviews — NOT on any
+keyword-volume tool. No search-volume figures, sales estimates, or rankings
+are claimed, because none were verified. Treat these as research-informed
+recommendations to test, not as measured data. KDP allows up to 7 keyword
+phrases in the backend keyword field; the phrases below are written to be
+pasted there.
+
+--------------------------------------------------------------------------------
+SEVEN KEYWORD PHRASES (paste into KDP backend keywords, one per field)
+--------------------------------------------------------------------------------
+1. mahjong night hosting guide american mahjong party planning
+2. how to host mahjong night beginner friendly game night ideas
+3. mahjong party planning checklist table setup entertaining guide
+4. american mahjong for beginners hostess gift game night book
+5. mahjong club hosting tips food drinks seating scorekeeping
+6. mahjong night ideas themes recurring game night planner
+7. host a mahjong party printable worksheets invitation template
+
+Why these phrases:
+- They combine the core noun ("mahjong night") with the buyer action
+  ("host", "plan", "host a party") — matching how people actually search
+  when they want to throw one.
+- They include the variant qualifier ("american mahjong") because the book
+  is specifically about American mahjong and buyers search with that term.
+- They include gift intent ("hostess gift") because mahjong books are
+  frequently gifted to hosts.
+- They avoid stuffing and avoid claiming the book teaches the full game.
+
+--------------------------------------------------------------------------------
+SUGGESTED CATEGORIES (subject to actual KDP category availability)
+--------------------------------------------------------------------------------
+Primary (choose up to 3 in KDP; browse to confirm exact paths at upload):
+1. Crafts, Hobbies & Home > Crafts & Hobbies > Games
+   (the closest hosting/entertaining shelf; verify the exact leaf at upload)
+2. Books > Humor & Entertainment > Puzzles & Games > Reference
+   (the category where the closest competitor, The Mahjong Club, is listed)
+3. Books > Crafts, Hobbies & Home > Party Planning
+   (if available; captures the entertaining/hosting intent)
+
+Also request/consider (if KDP offers them in the browse tree):
+- Books > Cookbooks, Food & Wine > Entertaining
+- Books > Parenting & Relationships > Family Relationships (only if a
+  "game night / family" leaf exists — do not force it)
+
+Note: KDP category paths change over time and vary by marketplace. Confirm
+the exact category nodes in the KDP browse tool at upload; the paths above
+reflect where comparable mahjong hosting/entertaining titles are listed.
+
+--------------------------------------------------------------------------------
+SUBJECT / BISAC SUGGESTIONS (for the print edition metadata)
+--------------------------------------------------------------------------------
+- GAMES / Board Games
+- HOUSE & HOME / Entertaining / General
+- REFERENCE / Personal & Practical Guides
+
+--------------------------------------------------------------------------------
+WHAT WAS NOT CLAIMED
+--------------------------------------------------------------------------------
+- No keyword search volumes (not verified).
+- No sales, ranking, or bestseller claims (not verified / not promised).
+- No implication that this book teaches the complete game of mahjong.
+================================================================================
