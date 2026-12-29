@@ -12,13 +12,8 @@ in the 2026-12-28 production pass. PR #5 was merged to main. The current owner-a
   lessons +819%, Sep 2024–Aug 2025; 2026 club census ~1,026 Texas-led;
   Al Jazeera Dec 2026 directory count 1,336; 165,000+ AMJA newsletter
   subscribers; WSJ summer camps 2026).
-- Corrected the annual-card references to the verified 2026 card: League's
-  89th, released spring 2026, valid through March 31, 2027, $14 standard /
-  $15 Large Print / $35 Mega (per the League's storefront).
-- Fixed the "first ten minutes" coaching-dialogue reference to the current
-  card (replaces an outdated hand-name that was not from the card) and
-  added a source-attribution note to the 2026 card description (55 hands in
-  nine sections per a player guide — flagged as to-confirm).
+- At the time of the original build, annual-card references were based on the 2026 edition. The current correction pass removes dated prices and directs readers to the League's current official card.
+- Removed fixed annual card hand-count and pricing details from the evergreen hosting guidance.
 - Fixed an unverified bookstore-style claim in the references (Get Your Mahj
   On is published by HarperCollins, pre-order April 6, 2027 — corrected from
   an earlier "Harvest" attribution).
