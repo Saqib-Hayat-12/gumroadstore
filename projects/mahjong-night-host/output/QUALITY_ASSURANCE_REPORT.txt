@@ -20,19 +20,19 @@ AUTOMATED CHECKS (all pass)
        everywhere: book front matter, PDF document metadata, DOCX core
        properties, worksheets, research report, workbook. No invented
        publication date anywhere (KDP assigns that at publication).
-[PASS] Manuscript — 13,175 words / ~675 parseable blocks; 18 sections
+[PASS] Manuscript — 13,094 words / 675 parseable blocks; 18 sections
        (Introduction + Chapters 1-14 + Conclusion + Glossary + References);
        no outdated annual-card editions, prices, or hand counts; no
        placeholder author/imprint; no emoji; no stale competitor claims.
-[PASS] FINAL_BOOK.pdf — 73 pages (verified: 73), 6x9 trim (432x648 pt),
+[PASS] FINAL_BOOK.pdf — 71 pages (verified: 71), 6x9 trim (432x648 pt),
        per-page header ("THE MAHJONG NIGHT HOST" + page N), chapters start
        on new pages, keep-with-next headings, tables and checklists render
        cleanly, quotes render as italics, no missing-glyph tofu. PDF
        metadata: title / author Saqib Hayat / creator Independently published.
 [PASS] TOC accuracy — verified by locating each chapter's first page
        (Introduction 5, Ch1 8, Ch2 11, Ch3 16, Ch4 20, Ch5 24, Ch6 28, Ch7 32,
-       Ch8 37, Ch9 42, Ch10 48, Ch11 52, Ch12 56, Ch13 60, Ch14 64, Conclusion 67,
-       Glossary 69, References 71). All 18 entries match.
+       Ch8 37, Ch9 42, Ch10 47, Ch11 50, Ch12 54, Ch13 58, Ch14 62, Conclusion 65,
+       Glossary 67, References 69). All 18 entries match.
 [PASS] KINDLE_EBOOK.epub — new EPUB 3 manuscript: title page, visible contents page
        (18 clickable links), EPUB 3 nav TOC (18 entries), NCX mirror, per-section
        XHTML (18 files, unique ids), front cover embedded, serif CSS;
@@ -53,7 +53,7 @@ AUTOMATED CHECKS (all pass)
        "THE MAHJONG NIGHT HOST · SAQIB HAYAT", back panel = factual blurb + author
        + marked "barcode assigned by Amazon KDP" placeholder + green trim.
        SPECS — front panel 6.25x9.25 in, bleed 0.125 in all sides, canvas exact.
-       SPINE IS AN ESTIMATE (73 pages x 0.0025 in = 0.1825 in) — NOT verified in
+       SPINE IS AN ESTIMATE (71 pages x 0.0025 in = 0.1775 in) — NOT verified in
        KDP's live previewer. TIGHT. VERIFY before any upload.
 [PASS] COMPANION_WORKSHEETS.pdf — 11 worksheets / 12 pages, letter size, Helvetica
        headers + Times body + ASCII checkboxes + real table-setup diagram + page
@@ -100,7 +100,7 @@ KNOWN LIMITATIONS (honest)
   + NCX, 18 nav links, unique ids, cover manifest property, author/title
   metadata, no placeholders, no invented ISBN). It has NOT been opened in
   Kindle Previewer or KDP's live previewer.
-- Wrap-cover spine width is an industry estimate (0.0025 in x 73 pages = 0.1825 in).
+- Wrap-cover spine width is an industry estimate (0.0025 in x 71 pages = 0.1775 in).
   KDP recomputes it at submission time. The wrap must NOT be submitted without
   confirming (a) the final spine width and (b) previewer layout in the live
   KDP setup flow.

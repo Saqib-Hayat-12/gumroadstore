@@ -269,7 +269,7 @@ def build_docx(path):
     doc.add_paragraph("Editorial and permissions inquiries may be directed to the publisher.")
     doc.add_paragraph()
     ed = doc.add_paragraph()
-    add_runs(ed, "Version %s. Available as a Kindle ebook on Amazon.com." % META['version'])
+    add_runs(ed, "Version %s. Prepared for publication as a Kindle ebook on Amazon.com." % META['version'])
     ed.runs[0].italic = True
     doc.add_page_break()
 
@@ -399,8 +399,9 @@ styles = {
                                   keepWithNext=True),
     'quote': ParagraphStyle('quote', fontName='Times-Italic', fontSize=11, leading=16,
                              textColor=C['muted'], leftIndent=36, rightIndent=18, spaceAfter=10),
-    'bullet': ParagraphStyle('bullet', parent=body_style, spaceAfter=4, alignment=TA_LEFT),
-    'number': ParagraphStyle('number', parent=body_style, spaceAfter=4, alignment=TA_LEFT),
+    # Compact list leading prevents a final one-item orphan while remaining readable.
+    'bullet': ParagraphStyle('bullet', parent=body_style, leading=14, spaceAfter=1, alignment=TA_LEFT),
+    'number': ParagraphStyle('number', parent=body_style, leading=14, spaceAfter=1, alignment=TA_LEFT),
     'check': ParagraphStyle('check', parent=body_style, spaceAfter=4, alignment=TA_LEFT,
                             leftIndent=14),
     'title': ParagraphStyle('title', fontName='Times-Bold', fontSize=32, leading=38,
@@ -557,3 +558,7 @@ def build_pdf(path):
 if __name__ == "__main__":
     build_pdf(os.path.join(OUT, "FINAL_BOOK.pdf"))
     build_docx(os.path.join(OUT, "FINAL_BOOK.docx"))
+
+# Finalization QA trigger: list spacing and pre-publication copy are reviewed.
+
+# CI rebuild trigger after dynamic wrap-width validation update.

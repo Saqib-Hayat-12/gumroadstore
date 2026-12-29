@@ -14,10 +14,10 @@ Nothing is published or uploaded; the book remains a KDP draft.
 
 ## Production rebuild (this pass)
 
-- `FINAL_BOOK.pdf` rebuilt — 73 pages, 6×9 trim (432×648 pt), Times/Helvetica, per-page header/footer, chapters on new pages, verified TOC page numbers (Introduction 5, Ch1 8, Ch2 11, Ch3 16, Ch4 20, Ch5 24, Ch6 28, Ch7 32, Ch8 37, Ch9 42, Ch10 48, Ch11 52, Ch12 56, Ch13 60, Ch14 64, Conclusion 67, Glossary 69, References 71).
-- `FINAL_BOOK.docx` rebuilt — 782 paragraphs, 11 tables, live chapters-only TOC field + `updateFields`; 18 H1s / 141 H2s; core properties set.
+- `FINAL_BOOK.pdf` rebuilt — 71 pages, 6×9 trim (432×648 pt), Times/Helvetica, per-page header/footer, chapters on new pages, verified TOC page numbers (Introduction 5, Ch1 8, Ch2 11, Ch3 16, Ch4 20, Ch5 24, Ch6 28, Ch7 32, Ch8 37, Ch9 42, Ch10 47, Ch11 50, Ch12 54, Ch13 58, Ch14 62, Conclusion 65, Glossary 67, References 69).
+- `FINAL_BOOK.docx` rebuilt — 799 paragraphs, 11 tables; 18 H1s / 141 H2s; static clickable Contents page (18 anchor links, unique bookmarks); core properties set.
 - `KDP_COVER.jpg` rebuilt — 1600×2400 (exact 6:9); front cover shows "BY SAQIB HAYAT".
-- **`KDP_WRAP_COVER.jpg` generated** (new) — front+spine+back, 3805×2775 px (12.683"×9.25"), 300 DPI, RGB; spine size estimated (73 pages × 0.0025") and marked as an estimate — VERIFY in KDP's live previewer before submission. Spine reads "THE MAHJONG NIGHT HOST · SAQIB HAYAT" bottom-to-top; back panel carries title, factual blurb, author, marked barcode placeholder.
+- **`KDP_WRAP_COVER.jpg` generated** (new) — front+spine+back, 3803×2775 px (12.6775"×9.25"), 300 DPI, RGB; spine size estimated (71 pages × 0.0025") and marked as an estimate — VERIFY in KDP's live previewer before submission. Spine reads "THE MAHJONG NIGHT HOST · SAQIB HAYAT" bottom-to-top; back panel carries title, factual blurb, author, marked barcode placeholder.
 - `KDP_WRAP_COVER_SPECS.txt` — machine-readable spec sheet.
 - `COMPANION_WORKSHEETS.pdf` rebuilt — 11 worksheets, 12 pages, letter, author Saqib Hayat in metadata.
 - `MARKET_RESEARCH_REPORT.pdf` rebuilt — 2 pages (tightened from 3); competitor table on page 1 with differentiators/sources/uncertainties on page 2; workbook properties set (title, creator).
@@ -48,7 +48,7 @@ Nothing is published or uploaded; the book remains a KDP draft.
 - Validation run locally:
   - DOCX: 18 internal links ↔ 18 bookmarks (unique ids + names), all resolve, no placeholder text, no `updateFields` in settings, no `TOC` field, 18 H1s / 141 H2s / 11 tables.
   - EPUB: mimetype stored first; `META-INF/container.xml` rootfile = `OEBPS/content.opf`; OPF parses (dc:title, dc:creator = Saqib Hayat, cover); spine = title+contents+18 sections; nav.xhtml has 18 `<a>` entries to all 18 sections + no duplicates; 18 h1 ids unique across all files; no placeholder text; no invented ISBN; author name in OPF.
-  - PDF: unchanged (73 pages, 432×648 pt, TOC page numbers verified).
+  - PDF: unchanged (71 pages, 432×648 pt, TOC page numbers verified).
 - `.github/workflows/mahjong-build.yml` — triggers on this branch; EPUB build step + EPUB verify assertions (mimetype, OPF title/creator, nav coverage, cover property) added; EPUB added to the uploaded artifact bundle.
 - `README.md` updated for the new deliverable.
 

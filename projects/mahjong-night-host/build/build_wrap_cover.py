@@ -18,7 +18,8 @@ SPEC (6x9 paperback):
                   by Amazon KDP at publication; do not print your own).
 """
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import fitz
+from PIL import Image, ImageDraw, ImageFont
 
 from lib import RGB, META
 
@@ -47,7 +48,11 @@ BLEED_IN = 0.125
 PANEL_W_IN = TRIM_W_IN + 2 * BLEED_IN      # 6.25
 PANEL_H_IN = TRIM_H_IN + 2 * BLEED_IN      # 9.25
 DPI = 300
-INTERIOR_PAGES = 73                        # final interior page count (see FINAL_BOOK.pdf)
+INTERIOR_PDF = os.path.join(os.path.dirname(OUT), "FINAL_BOOK.pdf")
+if not os.path.isfile(INTERIOR_PDF):
+    raise FileNotFoundError("Build FINAL_BOOK.pdf before generating the wrap cover")
+with fitz.open(INTERIOR_PDF) as interior:
+    INTERIOR_PAGES = len(interior)
 SPINE_IN_ESTIMATE = INTERIOR_PAGES * 0.0025
 
 W = int(round((2 * PANEL_W_IN + SPINE_IN_ESTIMATE) * DPI))
@@ -139,20 +144,12 @@ def build():
     d.text((tx, auth_y), "BY " + META["author"].upper(), font=font(SANS_B, 30), fill=GREEN)
     d.rectangle([tx, auth_y + 44, tx + 240, auth_y + 50], fill=RED)
 
-    # honest specification note
-    spec_y = H - 320
-    d.text((tx, spec_y), "Front cover artwork by original vector-style design;",
-           font=font(SANS, 22), fill=MUTED)
-    d.text((tx, spec_y + 28), "interior and worksheets as one KDP publication.",
-           font=font(SANS, 22), fill=MUTED)
-
-    # barcode area — marked placeholder (barcode assigned by KDP at publication)
-    bc_y = H - 175
-    d.rectangle([tx, bc_y, tx + tw, bc_y + 130], outline=MUTED, width=2)
-    d.text((tx + 20, bc_y + 18), "BARCODE AREA",
-           font=font(SANS_B, 24), fill=MUTED)
-    d.text((tx + 20, bc_y + 56), "Assigned by Amazon KDP at publication. Do not print your own barcode.",
-           font=font(SANS, 20), fill=MUTED)
+    # Keep a clear, unprinted barcode reserve at the lower-right of the back panel.
+    # KDP assigns and places the actual barcode during publication setup.
+    barcode_w, barcode_h = int(2.0 * DPI), int(1.2 * DPI)
+    barcode_x = W - int(0.25 * DPI) - barcode_w
+    barcode_y = H - int(0.3667 * DPI) - barcode_h
+    # The ivory back-panel background is intentionally left blank in this zone.
 
     # bottom green+crimson trim (matches front design)
     d.rectangle([BACK_X, H - 110, W, H], fill=GREEN)
