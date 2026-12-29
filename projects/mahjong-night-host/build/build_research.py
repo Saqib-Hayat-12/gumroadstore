@@ -30,7 +30,7 @@ COMPETITORS = [
      "Hosting + rules overlap; 'start winning' angle",
      "Winning-centered; no printable bundle"],
     ["The Mahjong Club: Game-Night Rituals, Cozy Table Ideas, Snacks, Style, and Social Traditions",
-     "Daniel Chen", "Jun 2, 2026", "$12.99 (paperback)", "106", "5.0", "see listing",
+     "Daniel Chen", "Jun 2, 2026", "$12.99 (paperback)", "108", "5.0", "see listing",
      "Game-night rituals, cozy table, snacks, style",
      "Closest hosting competitor; rituals/style",
      "Inspirational, not an execution system; no timeline/scripts/worksheets"],
@@ -73,17 +73,17 @@ COMPETITORS = [
 ]
 
 SOURCES = [
-    ["AP News (Sep 6, 2025)", "Eventbrite reported a 179% increase in U.S. mahjong events 2023→2024 (searches +365%); YLL Mahjong Club (SF) up to 200 guests. https://apnews.com/article/mahjong-eventbrite-trends-2025",
+    ["AP News (Sep 6, 2025)", "Eventbrite reported a 179% increase in U.S. mahjong events 2023→2024 (searches +365%); YLL Mahjong Club (SF) up to 200 guests. https://apnews.com/article/b0dea60bce21804756c0d5c241571056",
      "Verified (reported figure)"],
-    ["Bastillepost / Yelp (Aug 2025)", "Yelp 'mahjong clubs' searches +4,467% Sep 2024–Aug 2025; mahjong classes +819%. https://apnews.com/article/mahjong-trends-2025",
+    ["Bastillepost / Yelp (Aug 2025)", "Yelp 'mahjong clubs' searches +4,467% Sep 2024–Aug 2025; mahjong classes +819%. https://www.bastillepost.com/global/article/6096341-mahjong-sparks-a-new-social-revolution-in-the-u-s-as-gen-z-launches-pop-up-mahjong-clubs",
      "Verified (reported figure)"],
     ["USA Mahjong, 'State of American Mahjong 2026' (Sept 17, 2026)", "1,026 clubs nationwide (Texas 97, Florida 2nd; Houston 8); Axios 94% more game nights YoY; WSJ reported mahjong at summer camps 2026; 89th NMJL card (Apr 2026). https://usa-mahjong.com/blogs/news/the-state-of-american-mahjong-in-2026-the-numbers-behind-the-boom",
      "Verified (reported figures)"],
-    ["Bam Good Time / AAA Network (Oct 27, 2026)", "Directory count of 1,336 unique clubs across 51 states/territories (817 Bam Good Time + 495 Modern Mahjong + 17 JCC programs); 3.96 clubs per million residents. https://bamgoodtime.com/blog/state-of-american-mahjong-2026",
+    ["Bam Good Time / AAA Network (Oct 27, 2026)", "Directory snapshot of 1,336 listings compiled from multiple directories; the publisher describes it as a snapshot, not a census. The source reports all 50 U.S. states and some listings outside the U.S. or without a state recorded. https://bamgoodtime.com/blog/state-of-american-mahjong-2026",
      "Verified (reported figures)"],
-    ["Al Jazeera (Dec 19, 2026)", "1,336 unique clubs across 51 states/territories; American Mah Jongg Association newsletter has 165,000+ subscribers; AMJA membership up to 17,000 (from 6,000). https://www.aljazeera.com/features/longform/2026/12/19/mahjong-revival-why-young-americans-are-trading-phones-for-tiles",
+    ["Al Jazeera (Dec 19, 2026)", "A directory snapshot of 1,336 listings; American Mah Jongg Association newsletter has 165,000+ subscribers; AMJA membership up to 17,000 (from 6,000). https://www.aljazeera.com/features/longform/2026/12/19/mahjong-revival-why-young-americans-are-trading-phones-for-tiles",
      "Verified (reported figures)"],
-    ["National Mah Jongg League (2026 storefront, checked Nov 2026)", "2026 card = League's 89th, released spring 2026, valid through Mar 31, 2027; Standard $14, Large Print $15, Mega $35. https://nationalmahjonggleague.org/products/2026-official-hands-rules-card",
+    ["National Mah Jongg League (2026 storefront, checked Nov 2026)", "2026 card = League's 89th, released spring 2026, valid through Mar 31, 2027; Standard $14, Large Print $15, Mega $35. https://nationalmahjonggleague.org/",
      "Verified (fetched storefront)"],
     ["Amazon product page: The Mahjong Club (B0H3QBVTP7)", "$12.99 paperback, 106 pp, 5.0 stars (1 review noted), The Mahjong Library series; pub Jun 2, 2026. https://www.amazon.com/Mahjong-Club/dp/B0H3QBVTP7",
      "Verified (fetched page)"],
@@ -217,17 +217,14 @@ def build_pdf():
 
     story.append(Paragraph("Verdict", s_h))
     story.append(Paragraph(
-        "The topic <b>passes</b> market validation. Multiple independent, reported signals "
-        "confirm a growing U.S. mahjong boom and an unmet need for a practical hosting guide. "
-        "No keyword volumes, sales, or rankings are claimed; every figure below is a reported "
-        "figure from a named source.", s_b))
+        "Evidence indicates growing U.S. interest in mahjong events and clubs, making this a <b>promising topic</b>. However, book-level demand is <b>not validated</b>: no reliable Amazon keyword volume, unit-sales, conversion, or search-impression data was available. General event growth does not prove demand for this specific book. Figures below are reported by named sources and are not sales forecasts.", s_b))
 
     story.append(Paragraph("Verified market evidence", s_h))
     ev = [["Source", "Finding"],
           ["Eventbrite / AP News (Sep 6, 2025)", "179% increase in U.S. mahjong events 2023→2024; event searches up 365%."],
           ["Yelp, 2026 Trend Forecast", "Searches for 'mahjong clubs' rose 4,467% Sep 2024–Aug 2025 (44× the prior year); mahjong lessons +819%. Official trend citation."],
           ["Axios (reported USA Mahjong, Sep 17, 2026)", "U.S. mahjong game nights scheduled up ~94% year over year."],
-          ["USA Mahjong / Bam Good Time (Sep 17, 2026 and Oct 27, 2026)", "1,026 clubs in 2026 census (Texas 97, Florida 2nd; Houston 8); broader directory count 1,336 unique clubs across 51 states/territories."],
+          ["USA Mahjong / Bam Good Time (Sep 17, 2026 and Oct 27, 2026)", "1,026 clubs in one 2026 census; a separate directory snapshot reported 1,336 listings. Different methods; not directly comparable."],
           ["The Wall Street Journal (reported 2026)", "Mahjong swept American summer camps in 2026 — campers, counselors, and camp directors."],
           ["Al Jazeera (Dec 19, 2026)", "1,336 unique clubs; American Mah Jongg Association newsletter 165,000+ subscribers; AMJA membership up to 17,000 from 6,000."],
           ["National Mah Jongg League (2026 storefront)", "89th card released spring 2026, valid through Mar 31, 2027; Standard $14 / Large Print $15 / Mega $35."]]
@@ -245,7 +242,7 @@ def build_pdf():
     story.append(Paragraph("Competitor comparison", s_h))
     comp = [["Title (short)", "Price / pages", "Positioning", "Gap we exploit"],
             ["Mahjong for Beginners (Jade Shen)", "~$9.91 / 88 pp", "Rules + hosting + winning", "Winning-centered; no printables"],
-            ["The Mahjong Club (Daniel Chen)", "$12.99 / 106 pp", "Rituals, cozy table, snacks, style", "Inspirational, not an execution system"],
+            ["The Mahjong Club (Daniel Chen)", "$12.99 / 108 pp", "Rituals, cozy table, snacks, style", "Inspirational, not an execution system"],
             ["Get Your Mahj On (LaGere & O'Grady)", "$17.50 / ~160 pp (HC)", "Culture / entertaining / brand", "Lifestyle, not a hosting system"],
             ["Mahjong: House Rules (Nicole Wong)", "see listing / 176 pp", "Diaspora rules + host-a-party", "Rules/diaspora, not American hosting"],
             ["Mahjong Made Easy (Mahjong MeetUps)", "see listing / 28 pp", "Thin beginner rules", "Too thin; not hosting"],
