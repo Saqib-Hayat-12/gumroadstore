@@ -4,9 +4,9 @@ You bought the tiles. You said you would host. Now a small stack of glossy tiles
 
 If that sounds familiar, you are in exactly the right place. This book is not another guide to the rules of mahjong — there are already excellent books, plus an annual official card, that teach the game itself. This book is the part those resources leave out: **how to turn a box of tiles into a night your friends genuinely look forward to, talk about afterward, and ask to repeat.**
 
-American mahjong is having a remarkable moment in the United States. Eventbrite reported a roughly 179% increase in U.S. mahjong events between 2023 and 2024 (with event searches up 365%), and Axios reported that mahjong game nights scheduled in the U.S. rose about 94% year over year in 2026. Yelp named mahjong one of its top trends for 2026, reporting that searches for "mahjong clubs" rose more than 4,400% and searches for mahjong lessons rose about 819% — both between September 2024 and August 2025. A 2026 club census counted roughly 1,000 active U.S. clubs (Texas leads with 97, ahead of Florida; Houston alone hosts about eight), and a December 2026 Al Jazeera feature reported more than 1,300 clubs across 51 states and territories in a broader directory count. The Wall Street Journal reported in 2026 that mahjong had swept American summer camps. Dedicated mahjong venues have opened across the country — Dallas, Cleveland, New York City, New Jersey, and beyond — and the standard American card, the NMJL card, is published every spring and changes every year.
+American mahjong is having a remarkable moment in the United States. Eventbrite reported a roughly 179% increase in U.S. mahjong events between 2023 and 2024 (with event searches up 365%), and Axios reported that mahjong game nights scheduled in the U.S. rose about 94% year over year in 2026. Yelp named mahjong one of its top trends for 2026, reporting that searches for "mahjong clubs" rose more than 4,400% and searches for mahjong lessons rose about 819% — both between September 2024 and August 2025. A 2026 USA Mahjong census reported 1,026 clubs, while a separate directory project reported a larger listing count of 1,336. These figures use different collection methods and should not be read as a direct year-over-year comparison. The Wall Street Journal reported in 2026 that mahjong had swept American summer camps. Dedicated mahjong venues have opened across the country — Dallas, Cleveland, New York City, New Jersey, and beyond — and the standard American card, the NMJL card, is published every spring and changes every year.
 
-That surge means one practical thing for you: there has never been a better time to be the person who says, "Come over, I'm hosting mahjong." People *want* to play. They are looking for a host. This book makes you that host — confidently, whether or not you consider yourself a great player.
+Those reports suggest growing interest in in-person American mahjong gatherings. They do not tell us how many people are searching for a hosting book, but they do make this a timely moment to help friends turn that interest into a welcoming night at home. This book helps you become that host — confidently, whether or not you consider yourself a great player.
 
 ### What this book is — and what it is not
 
@@ -85,7 +85,7 @@ This book assumes **American mahjong** unless I say otherwise. If your group act
 
 Four features separate American mahjong from the others, and as a host you should recognize all four:
 
-1. **The annual card.** The National Mah Jongg League (NMJL) publishes a new standard card each year — the 2026 card is the League's 89th, released in spring 2026 and valid through March 31, 2027. The card lists the legal winning hands and their point values for that season. Every player needs the current card. This book does not reproduce it — it changes every year and is the official source of valid hands. Treat it as essential equipment, like the tiles themselves.
+1. **The annual card.** The National Mah Jongg League (NMJL) publishes a new standard card each year — the card is updated annually. Always obtain the edition currently in force directly from the National Mah Jongg League; do not rely on an older card. The card lists the legal winning hands and their point values for that season. Every player needs the current card. This book does not reproduce it — it changes every year and is the official source of valid hands. Treat it as essential equipment, like the tiles themselves.
 2. **The Charleston.** Before play begins, all four players participate in a structured, mandatory exchange of tiles (traditionally three passes of three tiles, with an optional second Charleston and an optional "courtesy" pass). The Charleston is unique to American mahjong and is part of its social charm. As a host, you should know it exists and roughly how it flows, but the exact procedure is taught by the card and your experienced players.
 3. **Joker tiles.** American sets include eight joker tiles that act as wild cards for certain combinations. They do not exist in Chinese, Hong Kong, or Japanese mahjong. If your set has jokers, you are holding an American set.
 4. **Scoring by the card.** A winning hand's value comes from the line on the card it matches, not from a universal points system. Scorekeeping at your table should follow the card's printed values.
@@ -233,7 +233,7 @@ Hosting well is mostly about doing small things early. This timeline spreads the
 ### Four weeks out
 
 - **Send the formal invitation** with date, time, end time, what to bring (if anything), the variant, and a note about experience level welcome.
-- **Confirm equipment.** Buy, borrow, or rent your set(s). Order the current NMJL card if you do not have it. (The 2026 card — the League's 89th — was released in spring 2026 and is valid through March 31, 2027; the current standard price is $14, the Large Print version is $15. Confirm the current year's edition before purchasing.)
+- **Confirm equipment.** Buy, borrow, or rent your set(s). Order the current NMJL card if you do not have it. Check the League's official website for the latest edition, availability, and price before purchasing.
 - **Start a running shopping list.**
 
 ### Three weeks out
@@ -355,8 +355,8 @@ Nothing kills a night like discovering, ten minutes before start, that the set i
 For each table of four, you need:
 
 - **One complete American mahjong set** (152 tiles, with jokers). Confirm the count when you unpack; many sets ship with a tile-count card.
-- **Four racks** (tile holders) — one per player. Some sets include them; some do not. Check before your night. Racks sold individually or in sets of four are typically modest in price; the NMJL store lists a set of four as $52 (2026).
-- **Four current NMJL cards** (one per player) — or at least one per player who wants to follow along. Many groups share, but four is ideal. The current 2026 card lists $14 standard / $15 Large Print ($35 Mega) as of the League's 2026 storefront — confirm the current price and the current-year edition before ordering.
+- **Four racks** (tile holders) — one per player. Some sets include them; some do not. Check before your night. Racks sold individually or in sets of four vary in price; compare current listings before purchasing.
+- **Four current NMJL cards** (one per player) — or at least one per player who wants to follow along. Many groups share, but four is ideal. Use the current annual edition; confirm availability and pricing directly with the League before ordering.
 - **A writing tool and paper** for each player, or a shared score tracker.
 - **A flat, stable table** with enough elbow room (see Chapter 7).
 
@@ -376,7 +376,7 @@ For each table of four, you need:
 
 - **Starter American set (case, 152 tiles, racks, sometimes a mat):** commonly in the range of roughly $30–$80 for a standard set, with collectible or "luxury" sets priced much higher. Buy based on readability and sturdiness, not branding.
 - **Tile racks (if not included):** a set of four is typically inexpensive (the League's store lists $52 for a set of four as of 2026).
-- **The NMJL card:** an annual purchase. The 2026 card is $14 standard / $15 Large Print / $35 Mega per the League's 2026 storefront. Confirm the current year's edition before ordering, since the card changes every spring.
+- **The NMJL card:** an annual purchase. The annual card changes every year. Confirm the current edition and price directly with the League before ordering.
 - **Mat:** typically $10–$30.
 - **Pushers/racks, coasters, napkins, score pads, pens:** modest, inexpensive consumables.
 
@@ -1155,7 +1155,7 @@ This book is a hosting guide and does not teach the game's rules or reproduce th
 
 ### On the rules and the card
 
-- **The current National Mah Jongg League (NMJL) card.** Published annually — the 2026 card is the League's 89th, released in spring 2026 and valid through March 31, 2027. Published by the League, sold directly through its storefront (nationalmahjonggleague.org). It is the only official source of legal American mahjong hands. (Checked November 2026.)
+- **The current National Mah Jongg League (NMJL) card.** Published annually. Always consult the League's official website (nationalmahjonggleague.org) for the current edition, ordering details, and official hands and rules. Do not use an expired card.
 - **A Beginner's Guide to American Mah Jongg** by Elaine Sandberg and Tom Sloper (Tuttle). A long-standing, highly rated learn-to-play resource.
 - **Mahjong For Dummies** by Ruoyi Jiang (Wiley). A broadly available modern introduction.
 - **Get Your Mahj On** by Kate LaGere and Annie O'Grady (HarperCollins, pre-order 2027). Culture, design, and social-entertaining inspiration.
@@ -1166,7 +1166,7 @@ This book is a hosting guide and does not teach the game's rules or reproduce th
 - **Eventbrite** — U.S. mahjong events jumped roughly 179% between 2023 and 2024; event searches up 365% (reported by AP News, Sept 6, 2025).
 - **Yelp, 2026 Trend Forecast** — Searches for "mahjong clubs" rose 4,467% between Sept 2024 and Aug 2025 (44× the prior year); searches for mahjong lessons rose 819% (reported by Bastillepost, Aug 2025, and AAA, Dec 2026).
 - **Axios** — U.S. mahjong game nights scheduled rose about 94% year over year (reported via USA Mahjong, Sept 17, 2026).
-- **2026 club census (USA Mahjong / Bam Good Time)** — Roughly 1,026 active U.S. clubs, Texas leading with 97 (ahead of Florida); Houston hosts about eight (reported Sept 17, 2026). A broader December 2026 directory count listed more than 1,300 unique clubs across 51 states and territories (reported by Al Jazeera, Dec 19, 2026).
+- **2026 club census (USA Mahjong / Bam Good Time)** — Roughly 1,026 active U.S. clubs, Texas leading with 97 (ahead of Florida); Houston hosts about eight (reported Sept 17, 2026). A separate directory count reported 1,336 listings; this is a directory snapshot, not a census, and uses a different methodology.
 - **The Wall Street Journal, 2026** — Reported mahjong sweeping American summer camps (reported via USA Mahjong, Sept 17, 2026).
 - **Al Jazeera, Dec 19, 2026** — Reported more than 1,300 unique clubs across 51 states and territories; noted the American Mah Jongg Association's newsletter has more than 165,000 subscribers.
 
@@ -1179,8 +1179,8 @@ This book is a hosting guide and does not teach the game's rules or reproduce th
 
 ### On the annual card specifically
 
-American mahjong's card changes every year. The 2026 card (the League's 89th) was released in spring 2026 and is valid through March 31, 2027. A player guide to the 2026 card describes 55 hands organized into nine sections; confirm hands against the card itself. The current card is $14 standard / $15 Large Print / $35 Mega as listed by the League's storefront in 2026 — prices change, so check the League's storefront before ordering.
+American mahjong's card changes every year. Use only the edition currently in force. The National Mah Jongg League is the authoritative source for the official hands, rules, release information, and current ordering details. Check its website before each season; never rely on prices, hand counts, or edition dates copied from an older source.
 
 ### A note on staying current
 
-American mahjong's card changes every year. Whatever you read — including this book — is a snapshot. For rules and legal hands, always defer to the current NMJL card and a dedicated learn-to-play resource. This book will not go out of date, because great hosting does not.
+American mahjong's card changes every year. Whatever you read — including this book — is a snapshot. For rules and legal hands, always defer to the current NMJL card and a dedicated learn-to-play resource. The core hosting principles in this book are designed to remain useful, but always verify annual game rules, card editions, product availability, and prices with their official sources.
