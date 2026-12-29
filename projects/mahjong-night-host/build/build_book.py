@@ -529,3 +529,5 @@ def build_pdf(path):
 if __name__ == "__main__":
     build_pdf(os.path.join(OUT, "FINAL_BOOK.pdf"))
     build_docx(os.path.join(OUT, "FINAL_BOOK.docx"))
+
+# Finalization QA trigger: list spacing and pre-publication copy are reviewed.
