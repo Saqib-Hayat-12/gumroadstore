@@ -1,8 +1,7 @@
 # Change Log — Latest Rebuild (December 2026)
 
 This file explains the substantial improvements made to The Mahjong Night Host
-in the 2026-12-28 production pass. All work is on branch
-`arena/cd2ce01b-gumroadstore` (off `main`); nothing is published.
+in the 2026-12-28 production pass. PR #5 was merged to main. The current owner-approved correction pass is on branch `finalize-mahjong-night-host`; nothing is published.
 
 ## Manuscript (build/manuscript.md) — 13,175 words (was ~12,700)
 
@@ -23,8 +22,7 @@ in the 2026-12-28 production pass. All work is on branch
 - Fixed an unverified bookstore-style claim in the references (Get Your Mahj
   On is published by HarperCollins, pre-order April 6, 2027 — corrected from
   an earlier "Harvest" attribution).
-- Replaced the "Mara Ellison"/"The Gathering Press" identities with clearly
-  marked placeholders ([Your Name] / [Your Imprint]) pending owner approval.
+- Set the approved author metadata to Saqib Hayat and the publisher field to Independently published.
 
 **New value added**
 - Chapter 3: "Protecting your energy as a host" — explicit host-burnout
@@ -70,8 +68,7 @@ in the 2026-12-28 production pass. All work is on branch
 
 **Cover (KDP_COVER.jpg)**
 - 1600x2400 (exact 6:9), RGB, JPEG q95.
-- Author line changed from the invented name to "BY [YOUR NAME]"
-  (clearly marked placeholder).
+- Cover builder now reads the approved author name from shared metadata; generated cover still needs rebuilding.
 - Fixed stale output paths in build_cover_v2.py / build_cover.py.
 
 **Worksheets (COMPANION_WORKSHEETS.pdf)** — 11 worksheets, letter, 12 pages
@@ -108,6 +105,5 @@ in the 2026-12-28 production pass. All work is on branch
 
 - No Amazon publish/upload — book is NOT published.
 - No Gumroad products changed.
-- No repo main-branch commit; work lives on `arena/cd2ce01b-gumroadstore`.
-- No author name or imprint approved — placeholders throughout, pending
-  owner approval.
+- This correction branch is separate from main; changes require review before merge.
+- Author name approved: Saqib Hayat. Publisher field: Independently published.
