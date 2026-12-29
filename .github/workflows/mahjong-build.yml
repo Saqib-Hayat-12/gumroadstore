@@ -1,0 +1,77 @@
+name: Build Mahjong Night Host publication files
+
+on:
+  push:
+    branches:
+      - finalize-mahjong-night-host
+    paths:
+      - "projects/mahjong-night-host/build/**"
+      - ".github/workflows/mahjong-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free build dependencies
+        run: python -m pip install --upgrade pip python-docx reportlab Pillow openpyxl pymupdf
+      - name: Build book interior
+        working-directory: projects/mahjong-night-host/build
+        run: python build_book.py
+      - name: Build companion worksheets
+        working-directory: projects/mahjong-night-host/build
+        run: python build_worksheets.py
+      - name: Build cover
+        working-directory: projects/mahjong-night-host/build
+        run: python build_cover_v2.py
+      - name: Build research report and workbook
+        working-directory: projects/mahjong-night-host/build
+        run: python build_research.py
+      - name: Verify generated files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import fitz
+          out = Path("projects/mahjong-night-host/output")
+          expected = [
+              "FINAL_BOOK.docx", "FINAL_BOOK.pdf", "KDP_COVER.jpg",
+              "COMPANION_WORKSHEETS.pdf", "MARKET_RESEARCH_REPORT.pdf",
+              "SOURCES_AND_COMPETITOR_ANALYSIS.xlsx"
+          ]
+          for name in expected:
+              p = out / name
+              assert p.exists() and p.stat().st_size > 1000, f"Missing/empty: {p}"
+              print(name, p.stat().st_size, "bytes")
+          pdf = fitz.open(out / "FINAL_BOOK.pdf")
+          print("Interior pages:", len(pdf))
+          assert len(pdf) > 20
+          cover = Image.open(out / "KDP_COVER.jpg")
+          print("Cover:", cover.size, cover.mode)
+          assert cover.size == (1600, 2400)
+          text = "\\n".join(page.get_text() for page in pdf)
+          assert "Saqib Hayat" in text, "Approved author missing from interior"
+          assert "[Your Name]" not in text and "[Your Imprint]" not in text
+          PY
+      - name: Upload publication build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mahjong-night-host-publication-build
+          path: |
+            projects/mahjong-night-host/output/FINAL_BOOK.docx
+            projects/mahjong-night-host/output/FINAL_BOOK.pdf
+            projects/mahjong-night-host/output/KDP_COVER.jpg
+            projects/mahjong-night-host/output/COMPANION_WORKSHEETS.pdf
+            projects/mahjong-night-host/output/MARKET_RESEARCH_REPORT.pdf
+            projects/mahjong-night-host/output/SOURCES_AND_COMPETITOR_ANALYSIS.xlsx
+          if-no-files-found: error
+          retention-days: 7
