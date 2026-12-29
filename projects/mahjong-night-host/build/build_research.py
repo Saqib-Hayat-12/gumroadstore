@@ -268,8 +268,7 @@ def build_pdf():
     story.append(Paragraph("Sources with links (verified 2026)", s_h))
     story.append(Paragraph(
         "Eventbrite / AP News (Sep 6, 2025) — event numbers +179% 2023→2024 (searches +365%). "
-        "nationalmahjonggleague.org — 2026 card: 89th year, released spring 2026, valid through "
-        "Mar 31, 2027; Standard $14 / Large Print $15 / Mega $35. "
+        "National Mah Jongg League — annual card; consult its official website for the current edition and price. "
         "USA Mahjong, 'State of American Mahjong 2026' (Sept 17, 2026) and Bam Good Time (Oct 27, 2026): "
         "1,026-club census; 1,336-directory count across 51 states/territories. "
         "Al Jazeera (Dec 19, 2026): 165,000+ AMJA newsletter subscribers. "
@@ -281,7 +280,7 @@ def build_pdf():
         "https://usa-mahjong.com/blogs/news/the-state-of-american-mahjong-in-2026-the-numbers-behind-the-boom &nbsp;|&nbsp; "
         "https://bamgoodtime.com/blog/state-of-american-mahjong-2026 &nbsp;|&nbsp; "
         "https://www.aljazeera.com/features/longform/2026/12/19/mahjong-revival-why-young-americans-are-trading-phones-for-tiles &nbsp;|&nbsp; "
-        "https://nationalmahjonggleague.org/products/2026-official-hands-rules-card &nbsp;|&nbsp; "
+        "https://nationalmahjonggleague.org/ &nbsp;|&nbsp; "
         "https://www.amazon.com/Mahjong-Club/dp/B0H3QBVTP7 &nbsp;|&nbsp; "
         "https://www.amazon.com/Mahjong-Beginners/dp/B0HKMFQPF6 &nbsp;|&nbsp; "
         "https://themahjongline.com/",
