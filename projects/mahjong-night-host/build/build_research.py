@@ -85,7 +85,7 @@ SOURCES = [
      "Verified (reported figures)"],
     ["National Mah Jongg League (annual card)", "The League updates its card annually. Check its official site for the current edition and ordering details; do not reuse expired card prices or dates. https://nationalmahjonggleague.org/",
      "Official source; current edition must be checked at publication"],
-    ["Amazon product page: The Mahjong Club (B0H3QBVTP7)", "$12.99 paperback, 106 pp, 5.0 stars (1 review noted), The Mahjong Library series; pub Jun 2, 2026. https://www.amazon.com/Mahjong-Club/dp/B0H3QBVTP7",
+    ["Amazon product page: The Mahjong Club (B0H3QBVTP7)", "$12.99 paperback, 108 pp, 5.0 stars (1 review noted), The Mahjong Library series; pub Jun 2, 2026. https://www.amazon.com/Mahjong-Club/dp/B0H3QBVTP7",
      "Verified (fetched page)"],
     ["Amazon product page: Mahjong for Beginners (B0HKMFQPF6)", "~$9.91 list, 88 pp paperback / 113 pp Kindle, 4.3 stars (22 reviews), pub Aug 19, 2026; ISBN 979-8997333232. https://www.amazon.com/Mahjong-Beginners/dp/B0HKMFQPF6",
      "Verified (fetched page)"],
@@ -167,7 +167,7 @@ def build_xlsx():
           ["Item", "Detail"],
           [["Honesty rule", "Only verified figures are shown as facts. Estimates are labeled. No keyword volumes, sales, or rankings are claimed."],
            ["Variant", "Book is about American mahjong; it does not teach the complete game and does not reproduce the NMJL card."],
-           ["Pricing", "Closest competitor $12.99 (106 pp). Suggested: $9.99 Kindle / $14.99 paperback."],
+           ["Pricing", "Closest identified competitor $12.99 (108 pp; verify current listing). Suggested: $9.99 Kindle / $14.99 paperback."],
            ["Categories", "See KEYWORDS_AND_CATEGORIES.txt; confirm exact KDP nodes at upload."]],
           [22, 110])
     out = os.path.join(OUT, "SOURCES_AND_COMPETITOR_ANALYSIS.xlsx")
