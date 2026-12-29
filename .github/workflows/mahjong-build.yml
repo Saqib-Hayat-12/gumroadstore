@@ -5,6 +5,7 @@ on:
     branches:
       - finalize-mahjong-night-host
       - arena/278f6003-gumroadstore
+      - final-publication-polish
     paths:
       - "projects/mahjong-night-host/build/**"
       - ".github/workflows/mahjong-build.yml"
