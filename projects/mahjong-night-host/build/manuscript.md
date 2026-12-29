@@ -2,17 +2,17 @@
 
 You bought the tiles. You said you would host. Now a small stack of glossy tiles is sitting on your dining table, and somewhere in the back of your mind is the thought: *What exactly am I supposed to do with all of this?*
 
-If that sounds familiar, you are in exactly the right place. This book is not another guide to the rules of mahjong. There are already excellent books — and an official annual card — that teach the game itself. This book is the part those resources leave out: **how to turn a box of tiles into a night your friends genuinely look forward to, talk about afterward, and ask to repeat.**
+If that sounds familiar, you are in exactly the right place. This book is not another guide to the rules of mahjong — there are already excellent books, plus an annual official card, that teach the game itself. This book is the part those resources leave out: **how to turn a box of tiles into a night your friends genuinely look forward to, talk about afterward, and ask to repeat.**
 
-American mahjong is having a remarkable moment in the United States. According to ticketing platform Eventbrite, mahjong events in the U.S. rose roughly 179% between 2023 and 2024. Review platform Yelp reported that searches for "mahjong clubs" climbed more than 4,400% from September 2024 to August 2025, and searches for mahjong lessons rose about 819% over the same window; Yelp named mahjong one of its top trends for 2026. Dedicated mahjong venues, pop-up social clubs, and weekly home games have opened across the country. A 2026 club census counted more than a thousand active U.S. mahjong clubs. The Wall Street Journal reported in 2026 that mahjong had swept American summer camps.
+American mahjong is having a remarkable moment in the United States. Eventbrite reported a roughly 179% increase in U.S. mahjong events between 2023 and 2024 (with event searches up 365%), and Axios reported that mahjong game nights scheduled in the U.S. rose about 94% year over year in 2026. Yelp named mahjong one of its top trends for 2026, reporting that searches for "mahjong clubs" rose more than 4,400% and searches for mahjong lessons rose about 819% — both between September 2024 and August 2025. A 2026 club census counted roughly 1,000 active U.S. clubs (Texas leads with 97, ahead of Florida; Houston alone hosts about eight), and a December 2026 Al Jazeera feature reported more than 1,300 clubs across 51 states and territories in a broader directory count. The Wall Street Journal reported in 2026 that mahjong had swept American summer camps. Dedicated mahjong venues have opened across the country — Dallas, Cleveland, New York City, New Jersey, and beyond — and the standard American card, the NMJL card, is published every spring and changes every year.
 
 That surge means one practical thing for you: there has never been a better time to be the person who says, "Come over, I'm hosting mahjong." People *want* to play. They are looking for a host. This book makes you that host — confidently, whether or not you consider yourself a great player.
 
 ### What this book is — and what it is not
 
-**This book is a hosting handbook.** It covers planning, invitations, equipment, table setup, food and drink, the flow of the evening, making beginners comfortable, solving common problems, and turning a one-off gathering into a recurring tradition. It is written for American readers and centers on **American mahjong**, the variant played with the annual National Mah Jongg League (NMJL) card, the Charleston tile exchange, and joker tiles.
+**This book is a hosting handbook.** It covers planning, invitations, equipment, table setup, food and drink, the flow of the evening, beginner welcome, seating, scorekeeping, problem-solving, and turning a one-off gathering into a recurring tradition. It is written for American readers and centers on **American mahjong** — the variant played with the annual National Mah Jongg League (NMJL) card, the Charleston tile exchange, and joker tiles.
 
-**This book is not a rules manual.** It does not teach you how to declare a winning hand, does not reprint the official card, and does not substitute for the current NMJL card or a dedicated learn-to-play book. Where the game's rules matter to a host — for example, knowing that beginners need a teacher, or that scorekeeping follows the values printed on the card — I explain the *hosting* implication, and I point you to the right resource for the rules themselves. I have deliberately avoided presenting any unofficial score sheet or hand list as an official standard.
+**This book is not a rules manual.** It does not teach you how to declare a winning hand, does not reprint the official card, and does not substitute for the current NMJL card or a dedicated learn-to-play book. Where the game's rules matter to a host — for example, knowing that beginners need a helper, or that point values come from the current card — I explain the *hosting* implication and point you to the right resource for the rules themselves. I have deliberately avoided presenting any unofficial score sheet or hand list as an official standard.
 
 ### How this book is organized
 
@@ -23,11 +23,13 @@ The chapters move in the order you will actually need them:
 - **Chapters 8–11** are the night itself — welcoming beginners, feeding the table, running the schedule, and handling seating, scoring, and the Charleston.
 - **Chapters 12–14** are your safety net and your growth plan — troubleshooting, building a recurring night, and theming special occasions.
 
-Each chapter points to one or more **companion worksheets** you can print and fill in. The worksheets are the difference between reading about hosting and actually doing it: they turn this book into a reusable host's planner rather than a book you read once.
+Each chapter points to companion worksheets you can print and fill in. The worksheets turn this book into a reusable host's planner rather than a book you read once.
 
 ### A note before we begin
 
 I have written this the way I would talk to a friend who is mildly panicked about hosting. Warm, practical, no jargon for its own sake, and full of "here is exactly what to do" moments. By the end, you will have hosted at least one genuinely good mahjong night — and probably caught the hosting bug yourself.
+
+A note on sources: every market figure in this book is a reported figure from a named source, dated as it was published. Where I make an editorial recommendation (pricing, timelines, menus), I label it as such. Where a number is an estimate, I say so. Where something is hypothetical (a menu, a seating chart, a dialogue), it is labeled as an example and not a claim about any real person.
 
 ---
 
@@ -43,7 +45,7 @@ That arc is not luck. It is the predictable result of a handful of hosting decis
 
 ### The three returns on hosting
 
-**1. It solves the "what do we do?" problem.** A lot of adult friendship stalls at "we should get together sometime." Mahjong gives that vague intention a shape: a date, a table, a reason. The recurrence is the magic. When the same four or eight people meet every other Thursday, the gathering becomes a pillar of everyone's month. Several of the trend reports mentioned above note that players describe mahjong as a way to build a "third space" — a regular, real-world community outside work and home.
+**1. It solves the "what do we do?" problem.** A lot of adult friendship stalls at "we should get together sometime." Mahjong gives that vague intention a shape: a date, a table, a reason. The recurrence is the magic. When the same four or eight people meet every other week, the gathering becomes a pillar of everyone's month. The current trend coverage describes the same pattern: players describe mahjong as a way to build a "third space" — a regular, real-world community outside work and home.
 
 **2. It is friendly to mixed skill levels.** American mahjong is unusually welcoming to beginners because the annual card does the teaching. A new player does not need to memorize strategy; they need a patient neighbor and a copy of the current card. As a host, you can seat a first-timer next to someone who loves to explain, and the table runs itself. (Chapter 8 is devoted to doing this well.)
 
@@ -53,7 +55,7 @@ That arc is not luck. It is the predictable result of a handful of hosting decis
 
 - **"I have to be good at mahjong to host."** False. You need to be good at *hosting*. The game runs itself once the table is set.
 - **"It's too complicated to set up."** It is three categories of work — space, equipment, food — and this book reduces each to a checklist.
-- **"People will judge my place."** They will judge whether they had fun, not your baseboards. Low lighting hides a lot; warmth hides the rest.
+- **"People will judge my place."** They will judge whether they had fun, not your baseboards. Good lighting and warmth hide a lot.
 - **"I need special decor."** You need a table, chairs, and tiles. A candle and a bowl of oranges is enough "theme."
 - **"Beginners will slow everyone down."** They will — for one hand — and then they become your most loyal regulars. That trade is worth it.
 
@@ -73,17 +75,17 @@ A surprising number of hosting problems start with a simple confusion: the host 
 | :--- | :--- | :--- | :--- |
 | **American mahjong** | United States (the focus of this book) | Usually 152 tiles | Uses the annual NMJL card, the Charleston, and jokers; 4 players; scored by the card |
 | **Chinese (classical / mainland) mahjong** | China, Chinese diaspora | 144 tiles, no jokers | No annual card; many local "house rules"; wind/flower scoring varies |
-| **Hong Kong style ("Cantonese")** | Southern China, diaspora, many U.S. pop-up clubs | 144 tiles, no jokers | Fast to learn; popular at young social clubs; simpler scoring |
-| **Japanese riichi mahjong** | Japan, globally online | 136 tiles, no jokers | Uses riichi declarations and dora; different terminology entirely |
+| **Hong Kong style ("Cantonese")** | Southern China, diaspora, some U.S. pop-up clubs | 144 tiles, no jokers | Fast to learn; simpler scoring; fewer wild cards |
+| **Japanese riichi mahjong** | Japan, online, some U.S. clubs | 136 tiles, no jokers | Uses riichi declarations and dora; different terminology entirely |
 | **Taiwanese / other regional** | Taiwan and elsewhere | Varies | Distinct rules; less common in U.S. home hosting |
 
-This book assumes **American mahjong** unless I say otherwise. If your group actually plays Hong Kong style — which is common at the trendy U.S. pop-up clubs — most of the *hosting* advice still applies (food, seating, timeline, atmosphere), but you will not need the NMJL card or jokers, and the dealing and scoring differ. When in doubt, ask your most experienced guest which variant the group plays before you buy anything.
+This book assumes **American mahjong** unless I say otherwise. If your group actually plays Hong Kong style — which is common at some U.S. pop-up clubs — most of the *hosting* advice still applies (food, seating, timeline, atmosphere), but you will not need the NMJL card or jokers, and the dealing and scoring differ. When in doubt, ask your most experienced guest which variant the group plays before you buy anything.
 
 ### What makes American mahjong distinct
 
 Four features separate American mahjong from the others, and as a host you should recognize all four:
 
-1. **The annual card.** The National Mah Jongg League (NMJL) publishes a new standard card each year (typically released in the spring and valid through the following spring). The card lists the legal winning hands and their point values for that season. Every player needs the current card. This book does not reproduce it — it changes every year and is the official source of valid hands. Treat the card as essential equipment, like the tiles themselves.
+1. **The annual card.** The National Mah Jongg League (NMJL) publishes a new standard card each year — the 2026 card is the League's 89th, released in spring 2026 and valid through March 31, 2027. The card lists the legal winning hands and their point values for that season. Every player needs the current card. This book does not reproduce it — it changes every year and is the official source of valid hands. Treat it as essential equipment, like the tiles themselves.
 2. **The Charleston.** Before play begins, all four players participate in a structured, mandatory exchange of tiles (traditionally three passes of three tiles, with an optional second Charleston and an optional "courtesy" pass). The Charleston is unique to American mahjong and is part of its social charm. As a host, you should know it exists and roughly how it flows, but the exact procedure is taught by the card and your experienced players.
 3. **Joker tiles.** American sets include eight joker tiles that act as wild cards for certain combinations. They do not exist in Chinese, Hong Kong, or Japanese mahjong. If your set has jokers, you are holding an American set.
 4. **Scoring by the card.** A winning hand's value comes from the line on the card it matches, not from a universal points system. Scorekeeping at your table should follow the card's printed values.
@@ -92,9 +94,9 @@ Four features separate American mahjong from the others, and as a host you shoul
 
 When a set lands on your table, do this quick check:
 
-- [ ] Count the tiles. An American set is typically **152 tiles**. (Chinese/Hong Kong sets are usually 144; Japanese about 136.)
+- [ ] Count the tiles. An American set is typically **152 tiles**. (Chinese and Hong Kong sets are usually 144; Japanese about 136.)
 - [ ] Look for **jokers** — tiles marked "J" or styled as wild cards. If present, you almost certainly have an American set.
-- [ ] Look for **flowers and seasons** — eight small bonus tiles. American sets have them; so do Chinese sets, so this alone is not decisive.
+- [ ] Look for **flowers and seasons** — eight small bonus tiles. Present in both American and Chinese sets, so not decisive alone.
 - [ ] Check for **racks** (tile holders). Many American sets include four. If absent, you will need to source them.
 - [ ] Find the **NMJL card** or any instruction sheet naming "American Mah Jongg." That confirms the variant.
 
@@ -110,11 +112,11 @@ A typical American mahjong set contains 152 tiles:
 - **Flowers and Seasons**: eight single tiles used as bonus tiles.
 - **Jokers**: eight wild tiles.
 
-(Exact counts can vary slightly by manufacturer, and some sets include extra or substitute tiles, but 152 is the standard for an American set.) You do not need to memorize this to host — but when you are buying or borrowing a set, "152 tiles and it has jokers" is your one-line sanity check that you have an American set.
+(Exact counts can vary slightly by manufacturer, and some sets include extra or substitute tiles, but 152 is the standard for an American set.) You do not need to memorize this to host — but when you are buying or borrowing a set, "152 tiles and it has jokers" is your one-line sanity check.
 
 ### Tile backs and colors
 
-American sets come in many color schemes — ivory tiles with green or red backs, "luxury" sets with etched bone-and-bamboo, and playful modern sets in pastels. For hosting, **contrast and readability matter more than prettiness**: choose tiles whose faces are clearly printed and easy to read under your table lighting. A gorgeous set that no one can read in dim light will frustrate your beginners.
+American sets come in many color schemes — ivory tiles with green or red backs, "luxury" sets with etched bone-and-bamboo, and playful modern sets. For hosting, **contrast and readability matter more than prettiness**: choose tiles whose faces are clearly printed and easy to read under your table lighting. A gorgeous set that no one can read in dim light will frustrate your beginners.
 
 ### Why getting the variant right protects your night
 
@@ -127,7 +129,6 @@ Three real hosting failures I have seen, all caused by variant confusion:
 The fix is simple: **confirm the variant, then buy or borrow the matching set and the current card.** Everything else in this book builds on that one decision.
 
 ---
-
 ## Chapter 3. The Host's Job: What Great Nights Have in Common
 
 When you strip away the themes and the recipes, every successful mahjong night shares a short list of host behaviors. Learn these and you can improvise the rest.
@@ -194,11 +195,28 @@ Hosting does not require being the life of the party. Some of the best mahjong h
 
 The game generates the conversation; you do not have to.
 
+### Protecting your energy as a host
+
+Hosting is a job you volunteer for. A few guardrails keep you from becoming an exhausted night, which is its own failure mode:
+
+- **Set a hard end time and a cushion after.** If you said 9:30, you wrap at 9:30. A 30-minute cleanup cushion matters more than a fifth hand.
+- **Don't absorb other people's social anxiety.** If a guest is nervous, hand them a welcome sheet and a patient neighbor — do not take on their whole evening.
+- **Have a decompression ritual.** A ten-minute stretch, a glass of water, or a walk to the garden after everyone leaves beats a 30-minute cleanup.
+- **Track your own output.** The post-event checklist (Chapter 4, Chapter 9) is part reflection, part energy audit. If you never want to host again, the calendar is not the problem — the load is. Cap the group or add a co-host.
+
 ---
 
 ## Chapter 4. Plan Your First Night: The Six-Week Timeline
 
 Hosting well is mostly about doing small things early. This timeline spreads the work so that the day of your night is calm. If your night is sooner than six weeks out, compress the early steps — the non-negotiables are: confirm the variant and equipment (Week 1), invite guests with a clear date (Week 2), and do the table setup and food prep (final week).
+
+### How to use this timeline
+
+| Scenario | What you actually do |
+| :--- | :--- |
+| **Six weeks out (ideal)** | Follow the full timeline below. It is comfortable and non-urgent. |
+| **Two to three weeks out** | Compress: send invites now, order/rent equipment this week, prep food 2 days before, dry-run the table the day before. |
+| **Under 72 hours** | Use the 72-hour plan at the end of this chapter. |
 
 ### Six weeks out
 
@@ -215,8 +233,8 @@ Hosting well is mostly about doing small things early. This timeline spreads the
 ### Four weeks out
 
 - **Send the formal invitation** with date, time, end time, what to bring (if anything), the variant, and a note about experience level welcome.
-- **Confirm equipment.** Buy, borrow, or rent your set(s). Order the current NMJL card if you do not have it. (Cards are published annually; the 2026 card, for example, was released in spring 2026 and is the standard through spring 2027 — confirm the current year's card before purchasing.)
-- **Start a running shopping list** (the companion shopping checklist).
+- **Confirm equipment.** Buy, borrow, or rent your set(s). Order the current NMJL card if you do not have it. (The 2026 card — the League's 89th — was released in spring 2026 and is valid through March 31, 2027; the current standard price is $14, the Large Print version is $15. Confirm the current year's edition before purchasing.)
+- **Start a running shopping list.**
 
 ### Three weeks out
 
@@ -233,7 +251,7 @@ Hosting well is mostly about doing small things early. This timeline spreads the
 ### The week of
 
 - **Shop for fresh food and drinks** two days before.
-- **Do a table dry-run** if this is your very first time: unpack the set, build a wall, confirm racks and cards are present. You do not need to know the rules — you only need to confirm the *pieces* are all there.
+- **Do a dry-run** if this is your very first time: unpack the set, build a wall, confirm racks and cards are present. You do not need to know the rules — you only need to confirm the *pieces* are all there.
 - **Clean and set the space** the day before so the day-of is only finishing touches.
 - **Prep food** that can be made ahead; leave only quick assembly for the day.
 
@@ -278,6 +296,15 @@ A table of four total beginners can be charming but slow; a table of four expert
 
 If *everyone* is a beginner — which is common among friends who all got curious at once — that is also fine. Plan a "learn together" night: assign everyone a learn-to-play book or a short video beforehand, and treat the first hour as guided practice rather than competition. (See Chapter 8 for the beginner welcome sheet.)
 
+### Who to invite, by scenario
+
+| Scenario | Invite | Notes |
+| :--- | :--- | :--- |
+| First-ever night for you | 4–8 people; include 1–2 experienced helpers | Keep guests small enough to feel personal |
+| First-ever night for a friend | 4–8 people; all beginners | Plan a learn-together frame; publish the orientation script |
+| Established group, optional growth | 8–12 people | Rotate hosts; watch for new blood |
+| Busy adult friends | 6–8, one table or two | Best-kept list: reliability + chemistry, not volume |
+
 ### The invitation should answer six questions
 
 Your invitation — whether a text, an email, or the printable template — should make these crystal clear:
@@ -299,7 +326,7 @@ Your invitation — whether a text, an email, or the printable template — shou
 > Hi everyone, I'm hosting a relaxed mahjong night on Saturday, March 14, from 6:30 to 9:30 p.m. We'll play American mahjong using the current NMJL card; all experience levels are welcome and we'll pair newcomers with a helper at each table. Light snacks and drinks provided. Please RSVP by March 9 so I can plan tables. Hope you can make it!
 
 **For a themed night:**
-> 🀄 Emerald & Ivory Mahjong Night 🀄
+> • Emerald & Ivory Mahjong Night •
 > Saturday, March 14 · 6:30–9:30 p.m. · My place
 > American mahjong, beginners welcome, greens-and-ivories dress-optional. I'll provide a signature mocktail. RSVP by the 9th.
 
@@ -328,27 +355,30 @@ Nothing kills a night like discovering, ten minutes before start, that the set i
 For each table of four, you need:
 
 - **One complete American mahjong set** (152 tiles, with jokers). Confirm the count when you unpack; many sets ship with a tile-count card.
-- **Four racks** (tile holders) — one per player. Some sets include them; some do not. Check before your night.
-- **Four current NMJL cards** (one per player) — or at least one per player who wants to follow along. Many groups share, but four is ideal.
+- **Four racks** (tile holders) — one per player. Some sets include them; some do not. Check before your night. Racks sold individually or in sets of four are typically modest in price; the NMJL store lists a set of four as $52 (2026).
+- **Four current NMJL cards** (one per player) — or at least one per player who wants to follow along. Many groups share, but four is ideal. The current 2026 card lists $14 standard / $15 Large Print ($35 Mega) as of the League's 2026 storefront — confirm the current price and the current-year edition before ordering.
 - **A writing tool and paper** for each player, or a shared score tracker.
 - **A flat, stable table** with enough elbow room (see Chapter 7).
 
 ### Helpful but optional
 
 - **Mahjong mat or felt pad**: a soft mat quiets the clack, prevents tiles from sliding, and protects the table. Highly recommended and inexpensive.
+- **Table cover / felt runner**: a small decorative mat under the four racks helps define the play area.
 - **Tile bag or case**: for transport and storage.
 - **Wind marker / dealer indicator**: a small token showing who is East. Useful but experienced players often just agree verbally.
 - **Score pads**: any notepad works; the companion tracker is designed for this.
 - **A timer (phone is fine)**: handy for keeping rounds on pace, especially with beginners.
+- **Pushers**: small tiles that let players push tiles forward without pushing tiles across the table. Helpful at knock-able tables; optional.
 
 ### Where to buy, and what to expect to spend
 
-*The figures below are general market estimates based on typical retail ranges and are clearly labeled as estimates; they are not quotes or verified prices.*
+*The figures below are general market estimates based on typical retail ranges and the League's own storefront as of late 2026. They are not quotes; always check the current edition and price before buying.*
 
-- **Starter American set (case, 152 tiles, racks, sometimes a mat):** commonly in the range of roughly $30–$80 for a standard set, with premium "designer" sets priced much higher. Buy based on readability and sturdiness, not branding.
-- **Tile racks (if not included):** often a few dollars each; a set of four is usually inexpensive.
-- **The NMJL card:** an annual purchase, typically in the low double-digit dollars range. Confirm the current year's edition.
+- **Starter American set (case, 152 tiles, racks, sometimes a mat):** commonly in the range of roughly $30–$80 for a standard set, with collectible or "luxury" sets priced much higher. Buy based on readability and sturdiness, not branding.
+- **Tile racks (if not included):** a set of four is typically inexpensive (the League's store lists $52 for a set of four as of 2026).
+- **The NMJL card:** an annual purchase. The 2026 card is $14 standard / $15 Large Print / $35 Mega per the League's 2026 storefront. Confirm the current year's edition before ordering, since the card changes every spring.
 - **Mat:** typically $10–$30.
+- **Pushers/racks, coasters, napkins, score pads, pens:** modest, inexpensive consumables.
 
 You do not need a luxury set to host well. A clean, readable, complete standard set outperforms a beautiful but confusing one every time.
 
@@ -390,7 +420,6 @@ Contact the seller for a replacement tile or set before your night if there is t
 Mahjong carries real cultural history, especially in Chinese American and Jewish American communities, both of which shaped the American game. As a host, treat the game and its traditions with respect: learn the correct terms, credit the card as the official source, and if you theme your night around a culture, do it thoughtfully rather than as a costume. The companion worksheets are practical hosting tools, not official rule documents.
 
 ---
-
 ## Chapter 7. Set the Table: Layout, Lighting, and Seating
 
 The table is the stage. Get it right and the game feels effortless; get it wrong and everyone fights the environment all night.
@@ -443,8 +472,6 @@ Drinks + snacks: sideboard behind host, or a separate small table.
 Lighting: bright overhead, centered on the table.
 Center: low decor only.
 ```
-
-The companion **Table Setup Checklist** turns this into a one-pass, before-guests routine.
 
 ### Room setup walkthrough
 
@@ -569,7 +596,7 @@ A beginner who leaves your night having played one real hand and not felt stupid
 
 Sometimes the kindest thing an experienced player can do is narrate. Here is what effective table-side coaching sounds like:
 
-> **Helper:** "You've got three dots and a pair of bams — see how the card groups those? You're building toward one of the '2468' style hands. You don't need to memorize it; just keep tiles that match a line on your card."
+> **Helper:** "You've got three dots and a pair of bams — see how the card groups those? You're building toward a hand. You don't need to memorize it; just keep tiles that match a line on your card."
 > **Beginner:** "So I discard the ones I can't use?"
 > **Helper:** "Exactly. And watch — when someone discards a tile you need, you can call it. I'll point it out the first time."
 
@@ -756,15 +783,21 @@ The midway break is not dead time; it is the social heartbeat. Use it to:
 
 A good break is why people stay past the game itself.
 
----
+### Pacing tips for the night
 
+- **First hand is slower.** Expect 30–45 minutes; do not rush, do not correct.
+- **Breaks are not breaks.** Use them for refills, photos, and rotation — not just time.
+- **Wrap, don't grind.** Two good hands beat three exhausted ones. (This is Chapter 3's permission slip again, now with teeth.)
+- **Track the clock on your phone only when needed.** A glance, not a ritual.
+
+---
 ## Chapter 11. Seating, Scorekeeping, and the Charleston
 
 This chapter covers the host-level logistics of play — the things you arrange so the table runs, without stepping into "I'm teaching you the rules." Where the game's mechanics are involved, I explain only what a host needs to know and point to the card for the rest.
 
 ### Seating assignment
 
-For a social night, **assign seats** rather than letting people scatter. Assigned seating lets you place beginners next to helpers and balance tables by experience. Use the companion **Seating & Scorekeeping Tracker**: write names, table number, and starting position (East/South/West/North). Rotating the "East" role each hand is standard, but for a casual night you can keep seats fixed and just track who deals.
+For a social night, **assign seats** rather than letting people scatter. Assigned seating lets you place beginners next to helpers and balance tables by experience. Use the companion **Seating & Scorekeeping Tracker**: write names, table number, and starting position (East/South/West/North). Rotating the East role each hand is standard, but for a casual night you can keep seats fixed and just track who deals.
 
 ### Sample seating chart (8 guests, 2 tables)
 
@@ -777,6 +810,14 @@ For a social night, **assign seats** rather than letting people scatter. Assigne
 
 Each table has one expert paired beside two newcomers, with one "some experience" player to round it out. Adjust to your actual roster using the companion worksheet.
 
+### Seating rules of thumb
+
+- **Beginners next to helpers**, one helper per beginner, no more.
+- **Experienced players on opposite sides** when possible, so each table has one voice.
+- **Avoid pairing two shy players** who might withdraw into silence.
+- **Host sits East** for night one (the ritual position); later nights, rotate.
+- **Note the East rotation** before the next hand starts. Announce it.
+
 ### The Charleston, for hosts
 
 The Charleston is the signature American pre-game tile exchange. In its common form, players pass three tiles to the right, then three to the left, then three across, sometimes followed by an optional second Charleston and a final "courtesy" pass. **The exact procedure and any variations are defined by your group and the current card — I am not stating a single official method, because house customs differ.** As host, your job is only to make sure everyone knows *which* Charleston your group uses before the first pass, and that beginners are walked through it once. If your experienced players disagree on the steps, let them decide together and announce it clearly.
@@ -787,7 +828,7 @@ American mahjong scores by the **values printed on the current NMJL card** for t
 
 - Track **hands won** per player across the night.
 - Note **points** if your group keeps score (pull values from the card).
-- Settle any **friendly wagers** (e.g., Winner buys coffee) without ambiguity.
+- Settle any **friendly wagers** (e.g., winner buys coffee) without ambiguity.
 - Remember **who owes what** (borrowed sets, a lost tile, next-host duty).
 
 ### A worked scorekeeping example (illustrative only)
@@ -877,6 +918,18 @@ Two opposite problems, same fix: **set the next date.** If it fizzles, you likel
 
 **Fix:** Set both *before* invites go out, not at the table. State in the invitation which card year you're using and whether there are any stakes. If a guest shows up with a different card, the host's call is: "Tonight we're on the [year] card — bring yours next time." Consistency beats debate.
 
+### "The food runs out before the hand does."
+
+**Fix:** Keep a small snack supply on the sideboard separate from the table. If snacks run dry, send one guest (or yourself) for a refill — the sideboard is the right place for this, not a scramble across the table. For a long night, plan a 15-minute midway restock.
+
+### "Something gets spilled on the mat or the tiles."
+
+**Fix:** Stay calm — a minor spill is a minor event, not a catastrophe. Note the spill at the next ten-minute reset, swap in a clean practice rack for the affected player, and talk to the guest kindly: "No stress — we do a quick wipe and keep playing." A mat makes spills less common; a mat makes clean-up easier. A pin cushion-style "clean-up cloth" at the sideboard keeps the response one step from your hand.
+
+### "The table turns into a phone-scrolling room."
+
+**Fix:** This happens. A short group check-in — "When did this room get too noisy to concentrate?" — names it without shaming anyone. Use it to adjust seating, pace, or the format. If nothing helps, switch to a lighter, more social pace or end the night earlier; a quiet room with a full table at 8:30 beats a noisy room at 10:30.
+
 ---
 
 ## Chapter 13. Turn a One-Off Into a Recurring Night
@@ -952,6 +1005,14 @@ Growth is tempting but not always right. Pause expansion if:
 - Space, equipment, or your own energy can't support the larger group.
 
 A small, reliable night beats a big, chaotic one. Grow when the system is boringly consistent — that is the signal it can scale.
+
+### The first three months, in a nutshell
+
+| Month | Focus | What you do |
+| :--- | :--- | :--- |
+| Month 1 | Launch | First night; one host; 4–8 guests; name the next date |
+| Month 2 | Stabilize | Repeat with small improvements; send RSVP nudges; assign first helpers |
+| Month 3 | Structure | Set a fixed slot; introduce rotation; share the etiquette charter |
 
 ### The communication cadence
 
@@ -1047,16 +1108,13 @@ The mahjong boom in the United States is real and still building — more clubs,
 
 If you do nothing else this week, do these three things:
 
-1. **Confirm your variant and equipment** (Chapter 2 and 6): one American set with jokers, plus the current NMJL card.
+1. **Confirm your variant and equipment** (Chapter 2 and Chapter 6): one American set with jokers, plus the current NMJL card.
 2. **Pick a date in the next three weeks** and send the invitation (Chapter 5) — even to just four people.
 3. **Print the beginner welcome sheet and the table-setup checklist** (companion worksheets) so night-of is calm.
 
 That is a complete, low-stress start. Everything else in this book is how you make the second and twentieth nights even better.
 
 See you at the table.
-
----
-
 ## Glossary
 
 **American mahjong** — The U.S. variant played with a 152-tile set, jokers, the annual NMJL card, and the Charleston.
@@ -1067,13 +1125,11 @@ See you at the table.
 
 **Cracks / Craks** — The Characters suit (tiles show a number and a character; often called "cracks").
 
-**Dots / Circles** — The suit whose tiles show circles; the first of the three numbered suits.
-
-**Dragons** — The three honor tiles: Red, Green, and White.
-
-**East** — The dealer/first player position in a hand; rotates each hand in standard play.
+**East** — The first wind tile; the dealer/starting position in American mahjong.
 
 **Exposed** — Tiles a player has laid down openly (e.g., a completed pung) rather than concealed in the rack.
+
+**Flowers and seasons** — Eight single bonus tiles in an American set, one each for various flowers and seasons.
 
 **Joker** — A wild tile in American mahjong (eight per set) used for certain combinations.
 
@@ -1084,6 +1140,8 @@ See you at the table.
 **Pung** — A set of three identical tiles.
 
 **Rack** — The holder each player uses to conceal their tiles.
+
+**Table** — One game group of four players (one set of tiles).
 
 **Wall** — The arranged stack of tiles players draw from at the start of a hand.
 
@@ -1097,26 +1155,31 @@ This book is a hosting guide and does not teach the game's rules or reproduce th
 
 ### On the rules and the card
 
-- **The current National Mah Jongg League (NMJL) card.** Published annually (typically released in spring and valid through the following spring). The official source of legal American mahjong hands and their values for the season. Confirm the current year's edition before purchasing.
-- **A Beginner's Guide to American Mah Jongg** by Elaine Sandberg and Tom Sloper (Tuttle). A long-standing, highly rated learn-to-play book.
+- **The current National Mah Jongg League (NMJL) card.** Published annually — the 2026 card is the League's 89th, released in spring 2026 and valid through March 31, 2027. Published by the League, sold directly through its storefront (nationalmahjonggleague.org). It is the only official source of legal American mahjong hands. (Checked November 2026.)
+- **A Beginner's Guide to American Mah Jongg** by Elaine Sandberg and Tom Sloper (Tuttle). A long-standing, highly rated learn-to-play resource.
 - **Mahjong For Dummies** by Ruoyi Jiang (Wiley). A broadly available modern introduction.
-- **Get Your Mahj On** by Kate LaGere and Annie O'Grady (Harvest). From the founders of The Mahjong Line; culture, design, and hosting inspiration.
+- **Get Your Mahj On** by Kate LaGere and Annie O'Grady (HarperCollins, pre-order 2027). Culture, design, and social-entertaining inspiration.
 - **Mahjong: House Rules from Across the Asian Diaspora** by Nicole Wong (Hardie Grant). Includes a host-a-mahjong-party section and diaspora history.
 
 ### On the mahjong trend (figures cited in this book)
 
-- Eventbrite reported a roughly 179% increase in U.S. mahjong events from 2023 to 2024.
-- Yelp reported searches for "mahjong clubs" up more than 4,400% and mahjong lessons up about 819% from September 2024 to August 2025, and named mahjong a top trend for 2026.
-- Axios reported U.S. mahjong game nights up about 94% year over year.
-- A 2026 U.S. mahjong club census counted more than 1,000 active clubs.
-- The Wall Street Journal reported in 2026 that mahjong had spread to American summer camps.
+- **Eventbrite** — U.S. mahjong events jumped roughly 179% between 2023 and 2024; event searches up 365% (reported by AP News, Sept 6, 2025).
+- **Yelp, 2026 Trend Forecast** — Searches for "mahjong clubs" rose 4,467% between Sept 2024 and Aug 2025 (44× the prior year); searches for mahjong lessons rose 819% (reported by Bastillepost, Aug 2025, and AAA, Dec 2026).
+- **Axios** — U.S. mahjong game nights scheduled rose about 94% year over year (reported via USA Mahjong, Sept 17, 2026).
+- **2026 club census (USA Mahjong / Bam Good Time)** — Roughly 1,026 active U.S. clubs, Texas leading with 97 (ahead of Florida); Houston hosts about eight (reported Sept 17, 2026). A broader December 2026 directory count listed more than 1,300 unique clubs across 51 states and territories (reported by Al Jazeera, Dec 19, 2026).
+- **The Wall Street Journal, 2026** — Reported mahjong sweeping American summer camps (reported via USA Mahjong, Sept 17, 2026).
+- **Al Jazeera, Dec 19, 2026** — Reported more than 1,300 unique clubs across 51 states and territories; noted the American Mah Jongg Association's newsletter has more than 165,000 subscribers.
 
 *These figures are reported by the named outlets and are presented as cited; the author has not independently verified the underlying methodologies. Trend data changes quickly — treat it as directional context, not a precise forecast.*
 
 ### On culture and respect
 
-- For the history of the game in America, see *Mahjong: A Chinese Game and the Making of Modern American Culture* by Annelise Heinz (2021), cited in trend coverage as a scholarly source on the game's U.S. story.
+- For the history of the game in America, see *Mahjong, A Chinese Game and the Making of Modern American Culture* by Annelise Heinz (2021; University of Oregon) — cited in trend coverage as a scholarly source on the game's U.S. story.
 - When theming a night around a culture, research respectfully and credit traditions rather than reducing them to decoration.
+
+### On the annual card specifically
+
+American mahjong's card changes every year. The 2026 card (the League's 89th) was released in spring 2026 and is valid through March 31, 2027. A player guide to the 2026 card describes 55 hands organized into nine sections; confirm hands against the card itself. The current card is $14 standard / $15 Large Print / $35 Mega as listed by the League's storefront in 2026 — prices change, so check the League's storefront before ordering.
 
 ### A note on staying current
 

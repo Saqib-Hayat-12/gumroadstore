@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 from lib import RGB, META
 
-OUT = "/home/user/gumroadstore/output/KDP_COVER.jpg"
+OUT = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "output", "KDP_COVER.jpg")
 
 SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"

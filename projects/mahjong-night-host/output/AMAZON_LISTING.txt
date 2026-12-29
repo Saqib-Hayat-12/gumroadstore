@@ -9,10 +9,10 @@ SUBTITLE (final):
 How to Plan, Set Up, and Host a Fun, Beautiful, Beginner-Friendly Mahjong Night
 
 AUTHOR:
-Mara Ellison
+[Your Name]  (placeholder — owner approves before publishing)
 
 PUBLISHER / IMPRINT:
-The Gathering Press
+[Your Imprint]  (placeholder — owner approves before publishing)
 
 --------------------------------------------------------------------------------
 AMAZON DESCRIPTION (HTML-ready; paste into KDP description field)
@@ -37,7 +37,7 @@ AMAZON DESCRIPTION (HTML-ready; paste into KDP description field)
 <li>American mahjong vs. other variants, explained clearly so you never mix up rules or equipment</li>
 </ul>
 
-<p><b>Plus 10 printable companion worksheets</b> (included as a bonus PDF): invitation template, guest planning sheet, shopping and prep checklist, table setup checklist, event timeline, beginner welcome sheet, food and drink planner, seating and scorekeeping tracker, post-event checklist, and a recurring-night planner.</p>
+<p><b>Plus 11 printable companion worksheets</b> (included as a bonus PDF): invitation template, guest planning sheet, shopping and prep checklist, table setup checklist with diagram, event timeline, beginner welcome sheet, food and drink planner, seating and scorekeeping tracker, post-event checklist, recurring-night planner, and a one-page troubleshooting reference.</p>
 
 <p>Whether you're hosting your very first night for four friends or running a monthly club for twenty, this book gives you the plan, the words, and the checklists to do it beautifully — and to actually enjoy your own party.</p>
 
@@ -60,8 +60,8 @@ SUGGESTED INTRODUCTORY PRICE
 Suggested launch price: $9.99 (Kindle) / $14.99 (paperback).
 
 Reasoning: The closest hosting competitor (The Mahjong Club) is priced at
-$12.99 for a 106-page paperback. Our book is longer (~12,000 words / ~63
-print pages) and includes a 10-worksheet printable bundle, which justifies a
+$12.99 for a 106-page paperback. Our book is longer (~13,200 words / ~73
+print pages) and includes an 11-worksheet printable bundle, which supports a
 comparable-to-slightly-higher paperback price. For Kindle, $9.99 sits in the
 healthy mid-range for a practical nonfiction guide of this length and avoids
 the low-price trap that signals thin content. Adjust after launch based on
@@ -86,9 +86,10 @@ FIVE COMPELLING SELLING POINTS
 2. Beginner-friendly by design — a printable welcome sheet, helper-pairing
    method, and the precise language that keeps new players confident instead
    of overwhelmed.
-3. Ten printable companion worksheets — invitation, guest planning, shopping,
-   table setup, timeline, welcome sheet, food and drink, scorekeeping,
-   post-event, and recurring-night planners. Print them and run the night.
+3. Eleven printable companion worksheets — invitation, guest planning,
+   shopping, table setup (with diagram), timeline, welcome sheet, food and
+   drink, scorekeeping, post-event, recurring-night, and troubleshooting
+   helpers. Print them and run the night.
 4. American mahjong, clearly — the difference between American mahjong and
    other variants, the current NMJL card, and equipment explained so you
    never mix up rules or gear. (Not a rules manual; points you to the card
@@ -106,6 +107,7 @@ NOTES / HONESTY
   books.
 - No bestseller, ranking, or sales claims are made.
 - Market figures cited in the book (e.g., Eventbrite +179% U.S. mahjong
-  events 2023–2024; Yelp +4,467% "mahjong club" searches) are sourced in the
+  events 2023–2024; Yelp +4,467% "mahjong club" searches (Sept 2024–Aug 2025);
+  Axios ~94% more game nights (2026); 2026 club census ~1,026 active clubs) are sourced in the
   References and are presented as reported figures, not guarantees.
 ================================================================================

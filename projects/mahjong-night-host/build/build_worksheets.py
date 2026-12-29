@@ -7,7 +7,7 @@ from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
-                                Spacer, Table, TableStyle, PageBreak, HRFlowable)
+                                Spacer, Table, TableStyle, PageBreak, HRFlowable, NextPageTemplate)
 from reportlab.pdfgen import canvas
 
 from reportlab.lib.colors import HexColor
@@ -15,7 +15,7 @@ from lib import PALETTE, META
 
 C = {k: HexColor(v) for k, v in PALETTE.items()}
 
-OUT = "/home/user/gumroadstore/output/COMPANION_WORKSHEETS.pdf"
+OUT = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "output", "COMPANION_WORKSHEETS.pdf")
 
 PAGE_W, PAGE_H = LETTER
 MARGIN = 0.75 * inch
@@ -53,7 +53,7 @@ def title_page(canv, doc):
     canv.setFillColor(C['ink'])
     canv.setFont("Times-Italic", 13)
     canv.drawCentredString(PAGE_W/2, PAGE_H - 2.9*inch,
-        "Ten printable tools to plan, set up, and run a beautiful mahjong night.")
+        "Eleven printable tools to plan, set up, and run a beautiful mahjong night.")
     canv.setFillColor(C['muted'])
     canv.setFont("Times-Roman", 11)
     items = [
@@ -67,6 +67,7 @@ def title_page(canv, doc):
         "8. Seating and Scorekeeping Tracker",
         "9. Post-Event Checklist",
         "10. Recurring Mahjong Night Planner",
+        "11. Troubleshooting Reference",
     ]
     y = PAGE_H - 3.7*inch
     for it in items:
@@ -97,7 +98,7 @@ s_body = ParagraphStyle('wsBody', fontName='Times-Roman', fontSize=11, leading=1
 s_small = ParagraphStyle('wsSmall', fontName='Times-Italic', fontSize=9.5, leading=13,
                          textColor=C['muted'], spaceAfter=8)
 
-story = []
+story = [NextPageTemplate('main'), PageBreak()]
 
 def ws(num, title, subtitle, body_items):
     story.append(Paragraph(f"Worksheet {num}", ParagraphStyle('k', parent=s_sub, fontName='Helvetica-Bold', fontSize=9, textColor=C['red'], spaceAfter=2)))
@@ -122,8 +123,8 @@ def blank_line(label="", width=3.4):
     return t
 
 def check_row(text):
-    t = Table([[Paragraph("☐", ParagraphStyle('cb', fontName='Helvetica', fontSize=13, textColor=C['green'])),
-                Paragraph(text, s_body)]], colWidths=[0.3*inch, 6.2*inch])
+    t = Table([[Paragraph("[  ]", ParagraphStyle('cb', fontName='Helvetica-Bold', fontSize=10, textColor=C['green'])),
+                Paragraph(text, s_body)]], colWidths=[0.35*inch, 6.1*inch])
     t.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'),
                            ('LEFTPADDING', (0,0), (-1,-1), 2),
                            ('BOTTOMPADDING', (0,0), (-1,-1), 2)]))
@@ -154,7 +155,7 @@ ws(1, "Mahjong Night Invitation Template",
     P("Variant: American Mahjong &nbsp;|&nbsp; Card year: ______________ &nbsp;|&nbsp; Stakes: ______________"),
     P("Please bring: ______________________________"),
     P("Please wear/bring: ______________________________"),
-    P("Beginners welcome?  ☐ Yes — we'll teach you  &nbsp; ☐ No — players only"),
+    P("Beginners welcome?  [&nbsp;&nbsp;] Yes — we'll teach you &nbsp;&nbsp; [&nbsp;&nbsp;] No — players only"),
     P("RSVP by: ______________________________ &nbsp; (text/email: ______________________________ )"),
     P("Notes: _______________________________________________________________"),
     P("_______________________________________________________________"),
@@ -216,6 +217,23 @@ ws(4, "Table Setup Checklist",
     check_row("Music queued low; thermostat set."),
     check_row("Bathroom stocked; coat area clear."),
     P("Per-seat layout (left to right): rack → tiles → card → score sheet → drink (on sideboard, not table).", s_small),
+    P("Quick table-view diagram (top view):", s_h),
+    Table([[Paragraph("", s_small), Paragraph("<b>NORTH</b>", ParagraphStyle('d1', parent=s_small, alignment=TA_CENTER)), Paragraph("", s_small)],
+            [Paragraph("<b>WEST</b>", ParagraphStyle('d2', parent=s_small, alignment=TA_CENTER)),
+             Paragraph("TABLE", ParagraphStyle('d3', fontName='Helvetica-Bold', fontSize=11, textColor=C['ivory'], alignment=TA_CENTER)),
+             Paragraph("<b>EAST</b>", ParagraphStyle('d4', parent=s_small, alignment=TA_CENTER))],
+            [Paragraph("", s_small), Paragraph("<b>SOUTH</b>", ParagraphStyle('d5', parent=s_small, alignment=TA_CENTER)), Paragraph("", s_small)]],
+           colWidths=[2.2*inch, 2.2*inch, 2.2*inch],
+           rowHeights=[0.5*inch, 1.1*inch, 0.5*inch], hAlign='CENTER',
+           style=TableStyle([
+                ('BACKGROUND', (1,1), (1,1), C['green']),
+                ('GRID', (1,1), (1,1), 1, C['green']),
+                ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+                ('LEFTPADDING', (0,0), (-1,-1), 2),
+                ('RIGHTPADDING', (0,0), (-1,-1), 2),
+                ('TOPPADDING', (0,0), (-1,-1), 2),
+                ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+            ])),
    ])
 
 # ---- 5. Event timeline ----
@@ -316,14 +334,36 @@ ws(10, "Recurring Mahjong Night Planner",
    [grid(["Date", "Theme", "Guests", "Sets", "Notes / next date"],
          [["", "", "", "", ""] for _ in range(8)],
          [1.0*inch, 1.3*inch, 1.5*inch, 0.7*inch, 2.0*inch]),
-    P("Cadence: ☐ Weekly &nbsp; ☐ Biweekly &nbsp; ☐ Monthly &nbsp; ☐ Seasonal", s_h),
+    P("Cadence: [&nbsp;&nbsp;] Weekly &nbsp; [&nbsp;&nbsp;] Biweekly &nbsp; [&nbsp;&nbsp;] Monthly &nbsp; [&nbsp;&nbsp;] Seasonal", s_h),
     P("Standing rules (card year, stakes, start/end time):", s_h),
     P("_______________________________________________________________"),
     P("_______________________________________________________________"),
     P("The habit that matters: name the next date before anyone leaves.", s_small),
    ])
 
-# Remove the trailing page break's empty last page by building with a custom doc
-# (reportlab handles it; we trim by rebuilding without final break is complex, so accept it)
+# ---- 11. Troubleshooting reference ----
+ws(11, "Troubleshooting Reference",
+   "The one-page quick fix for the snags that always show up.",
+   [grid(["Snag", "Fix"],
+         [["Guest count not a multiple of 4", "Rotate the sitting-out seat; cap at 4/8/12 next time"],
+          ["A tile is missing", "Play friendly; play without the duplicate; look for it at the next reset"],
+          ["A beginner is lost", "Pair with a helper; hand them the welcome sheet; celebrate first win"],
+          ['Two guests arguing about rules', 'Check the card together; "play it friendly" if unclear; move on'],
+          ["Table is too noisy", "Add the mat; lower music; close the door; warn neighbors at the start"],
+          ["Food runs out", "Keep snacks on the sideboard; send one guest for a refill"],
+          ["Someone drinks too much", "Serve water; non-driving role; offer a ride or a couch"],
+          ["Night runs long", "Start wrapping at the stated wind-down; protect the next date"],
+          ["Night fizzles early", "Check start time, table size, and helper plan; announce the next date"],
+          ["An early leave", "Thank them; note it on the tracker; don't make it a thing"],
+          ['Group argues about stakes/card', 'Set both before invites go out; \"tonight is [year] card\"'],
+          ["Beginners all new", "One learn-to-play resource; first hour guided practice; skip score pressure"]],
+         [2.4*inch, 4.4*inch]),
+    P("Rule of thumb: the relationship matters more than the point. Stay calm, gather facts, fix fast.", s_small),
+   ])
+
+# Remove the trailing PageBreak so we don't get a blank final page
+while story and isinstance(story[-1], PageBreak):
+    story.pop()
+
 doc.build(story)
 print("Worksheets written:", OUT)
