@@ -531,3 +531,5 @@ if __name__ == "__main__":
     build_docx(os.path.join(OUT, "FINAL_BOOK.docx"))
 
 # Finalization QA trigger: list spacing and pre-publication copy are reviewed.
+
+# CI rebuild trigger after dynamic wrap-width validation update.
