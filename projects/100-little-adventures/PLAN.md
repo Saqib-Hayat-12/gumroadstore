@@ -40,7 +40,10 @@ Custom delimited format, parsed by build/parse_stories.py into content/stories.j
 4. `tools/build_cover.py` — front + back cover PNG (Pillow)
 5. `tools/qa_check.py` — automated completeness/consistency checks (30 checks → output/QA_SUMMARY.txt)
 
-STATUS: COMPLETE — 100/100 stories, PDF (206 pp) + DOCX + covers + description + QA report + README delivered in output/. QA: 30/30 PASS.
+STATUS: COMPLETE (final revision) — 100/100 stories, fully bilingual educational content
+(EN+UR questions/reflection/activity for every story), name-uniqueness revision applied
+(543 renames), corrected 3-level guide table; PDF (226 pp) + DOCX + covers + description
++ QA report + README delivered in output/. QA: 34/34 PASS.
 
 ## Fonts (all OFL-licensed, embedded in PDF)
 - Fredoka (headings), Nunito (English body), Noto Nastaliq Urdu (Urdu), Noto Naskh Arabic (Urdu alt)

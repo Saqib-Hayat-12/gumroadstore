@@ -2,8 +2,9 @@
 """Automated quality-assurance checks for the 100 Little Adventures deliverables.
 
 Checks content integrity, PDF structure (pages, fonts, outlines, per-story text,
-Urdu presence), DOCX structure (headings, tables, RTL runs), cover images, and
-file-size limits. Writes output/QA_SUMMARY.txt and exits non-zero on failure.
+Urdu presence, bilingual English+Urdu Q&A boxes), DOCX structure (headings,
+tables, RTL runs, bilingual Q&A), cover images, and file-size limits. Writes
+output/QA_SUMMARY.txt and exits non-zero on failure.
 """
 import json
 import re
@@ -116,6 +117,44 @@ def main():
     check("pdf.no_blank_interior_pages",
           all(len(page_text[i].strip()) > 10 for i in range(1, n - 1)))
 
+    # ---------- bilingual educational content (PDF) ----------
+    # pdfium reconstructs logical letter order inside each Urdu run, but the
+    # word order of a mixed EN/UR line can come out logical or reversed, so
+    # accept either when matching the Urdu box headings.
+    ur_labels = ["آئیے بات کریں", "گہرائی میں سوچیں", "خود آزمائیے"]
+
+    def _label_ok(flat, lab):
+        return lab in flat or " ".join(reversed(lab.split())) in flat
+
+    no_qbox, low_qurdu = [], []
+    starts = [story_page[s["number"]] for s in stories if s["number"] in story_page]
+    for idx, s in enumerate(stories):
+        if s["number"] not in story_page:
+            continue
+        a = story_page[s["number"]]
+        b = starts[idx + 1] if idx + 1 < len(starts) else min(a + 4, n)
+        # The QBox of story N can sit on the same page as story N+1's header
+        # (b), so scan a..b inclusive and cut the region at the next header.
+        region = ""
+        for p in range(a, b + 1):
+            i = page_text[p].find("LET'S TALK ABOUT IT")
+            if i != -1:
+                region = page_text[p][i:]
+                break
+        if region and idx + 1 < len(stories):
+            nxt = re.sub(r"\s+", " ", stories[idx + 1]["title_en"].upper()).strip()
+            j = region.find(nxt)
+            if j != -1:
+                region = region[:j]
+        if not (region and all(_label_ok(region, l) for l in ur_labels)):
+            no_qbox.append(s["number"])
+            continue
+        urdu = sum(1 for c in region if "\u0600" <= c <= "\u06FF")
+        if urdu < 150:
+            low_qurdu.append((s["number"], urdu))
+    check("pdf.bilingual_qbox_every_story", not no_qbox, f"missing={no_qbox[:8]}")
+    check("pdf.bilingual_qbox_urdu_volume", not low_qurdu, f"low={low_qurdu[:8]}")
+
     # ---------- DOCX ----------
     dx_path = OUT / "100_Little_Adventures_Editable.docx"
     check("docx.exists", dx_path.exists())
@@ -133,6 +172,31 @@ def main():
     with zipfile.ZipFile(str(dx_path)) as z:
         bad = z.testzip()
     check("docx.zip_integrity", bad is None)
+
+    # ---------- bilingual educational content (DOCX) ----------
+    qa_tables = []
+    for t in d.tables:
+        try:
+            txt = t.rows[0].cells[0].text
+        except Exception:
+            continue
+        if "LET'S TALK ABOUT IT" in txt:
+            qa_tables.append(txt)
+    check("docx.bilingual_qa_tables==100", len(qa_tables) == 100, f"{len(qa_tables)}")
+    mism = []
+    for k, txt in enumerate(qa_tables, start=1):
+        s = stories[k - 1]
+        problems = [lab for lab in ur_labels if lab not in txt]
+        for i, q in enumerate(s["questions_ur"]):
+            if q not in txt:
+                problems.append(f"Q{i+1}_ur")
+        if s["reflect_ur"] not in txt:
+            problems.append("reflect_ur")
+        if s["activity_ur"] not in txt:
+            problems.append("activity_ur")
+        if problems:
+            mism.append((k, problems[:4]))
+    check("docx.urdu_edu_matches_source", not mism, f"mismatch={mism[:6]}")
 
     # ---------- covers ----------
     for f, minw in [("100_Little_Adventures_Cover.png", 1500),

@@ -126,6 +126,11 @@ def ur_wrap(text, font, size, maxw):
     return lines
 
 
+def ur_wrap_pairs(texts, size, maxw):
+    """[logical_text, ...] -> [[display_lines, ...], ...] (one entry per text)."""
+    return [ur_wrap(t, "Naskh", size, maxw) if t else [] for t in texts]
+
+
 def ur_para(text, size=13, leading=None, color=INK, align=TA_RIGHT, maxw=FRAME_W,
             space_after=6, font="Naskh"):
     leading = leading or size * 1.85
@@ -427,91 +432,119 @@ class StoryHeader(Flowable):
 
 
 class QBox(Flowable):
-    """Questions / reflection / activity box."""
+    """Bilingual (English + Urdu) questions / reflection / activity box."""
     PAD = 12
+    EN_SIZE, EN_LEAD = 9.8, 14
+    UR_SIZE, UR_LEAD = 10.5, 16.5
+    UR_NUM = ["۱", "۲", "۳"]
+    UR_LABELS = {
+        "q": "آئیے بات کریں",
+        "reflect": "گہرائی میں سوچیں",
+        "activity": "خود آزمائیے",
+    }
 
     def __init__(self, story):
         super().__init__()
         self.s = story
         self.color = CAT_COLOR[story["category"]]
 
-    def wrap(self, aw, ah):
-        self.aw = aw
+    def _sections(self, inner):
+        """-> [(label_en, label_ur, en_font, [(en_item, [ur_lines]), ...])]."""
         s = self.s
-        inner = aw - 2 * self.PAD - 6
-        total = 2 * self.PAD
-        self.lines = []
-        def block(items, font, size, leading):
-            body_lines = 0
+        def wrap_en(items, font, size):
+            out = []
             for it in items:
-                words = it.split()
-                cur = ""
+                words, lines, cur = it.split(), [], ""
                 for w in words:
                     t = (cur + " " + w).strip()
                     if stringWidth(t, font, size) <= inner or not cur:
                         cur = t
                     else:
-                        body_lines += 1
+                        lines.append(cur)
                         cur = w
                 if cur:
-                    body_lines += 1
-            return 20 + body_lines * leading + 12
-        total += block([f"{i+1}.  {q}" for i, q in enumerate(s["questions"])],
-                       "Nunito", 9.8, 14)
-        total += block([s["reflect"]], "Nunito-I", 9.8, 14)
-        total += block([s["activity"]], "Nunito", 9.8, 14)
+                    lines.append(cur)
+                out.append(lines)
+            return out
+
+        q_en = [f"{i+1}.  {q}" for i, q in enumerate(s["questions"])]
+        q_ur = [f"{self.UR_NUM[i]}. {qu}" for i, qu in enumerate(s.get("questions_ur", []))]
+        return [
+            ("LET'S TALK ABOUT IT", self.UR_LABELS["q"], "Nunito",
+             list(zip(wrap_en(q_en, "Nunito", self.EN_SIZE),
+                      ur_wrap_pairs(q_ur, self.UR_SIZE, inner)))),
+            ("THINK DEEPER", self.UR_LABELS["reflect"], "Nunito-I",
+             list(zip(wrap_en([s["reflect"]], "Nunito-I", self.EN_SIZE),
+                      ur_wrap_pairs([s.get("reflect_ur", "")], self.UR_SIZE, inner)))),
+            ("TRY IT YOURSELF", self.UR_LABELS["activity"], "Nunito",
+             list(zip(wrap_en([s["activity"]], "Nunito", self.EN_SIZE),
+                      ur_wrap_pairs([s.get("activity_ur", "")], self.UR_SIZE, inner)))),
+        ]
+
+    def wrap(self, aw, ah):
+        self.aw = aw
+        inner = aw - 2 * self.PAD - 6
+        self.inner = inner
+        total = 2 * self.PAD
+        self.sections = self._sections(inner)
+        for _, _, _, items in self.sections:
+            for en_lines, ur_lines in items:
+                total += len(en_lines) * self.EN_LEAD
+                total += len(ur_lines) * self.UR_LEAD
+                total += 3
+            total += 20 + 12
         self.h = total + 6
         return (aw, self.h)
 
     def draw(self):
         c = self.canv
-        col = colors.HexColor(self.color)
         c.setFillColor(lighten(self.color, 0.9))
         c.setStrokeColor(lighten(self.color, 0.45))
         c.setLineWidth(0.9)
         c.roundRect(0, 0, self.aw, self.h, 8, stroke=1, fill=1)
-        c.setFillColor(col)
+        c.setFillColor(self.color)
         c.rect(0, 6, 3.5, self.h - 12, stroke=0, fill=1)
         x = self.PAD
-        inner = self.aw - 2 * self.PAD - 6
+        inner = self.inner
         y = self.h - self.PAD
 
-        def heading(t):
+        def heading(t, ur_t):
             nonlocal y
             c.setFillColor(darken(self.color, 0.3))
             c.setFont("Nunito-XB", 9)
             c.drawString(x, y - 9, t)
+            if ur_t:
+                ur = shape(ur_t)
+                c.setFont("Naskh", 10)
+                c.drawRightString(x + inner, y - 10, ur)
             c.setStrokeColor(lighten(self.color, 0.5))
             c.setLineWidth(0.6)
-            c.line(x, y - 13, x + inner, y - 13)
-            y -= 20
+            c.line(x, y - 14, x + inner, y - 14)
+            y -= 21
 
-        def para(t, font, size, leading, color=INK):
+        def en_para(en_lines, font, color=INK):
             nonlocal y
-            words, lines, cur = t.split(), [], ""
-            for w in words:
-                tt = (cur + " " + w).strip()
-                if stringWidth(tt, font, size) <= inner or not cur:
-                    cur = tt
-                else:
-                    lines.append(cur)
-                    cur = w
-            if cur:
-                lines.append(cur)
-            c.setFont(font, size)
+            c.setFont(font, self.EN_SIZE)
             c.setFillColor(color)
-            for ln in lines:
-                c.drawString(x, y - size, ln)
-                y -= leading
-            y -= 12
+            for ln in en_lines:
+                c.drawString(x, y - self.EN_SIZE, ln)
+                y -= self.EN_LEAD
 
-        heading("LET'S TALK ABOUT IT")
-        for i, q in enumerate(self.s["questions"]):
-            para(f"{i+1}.  {q}", "Nunito", 9.8, 14)
-        heading("THINK DEEPER")
-        para(self.s["reflect"], "Nunito-I", 9.8, 14, GRAY)
-        heading("TRY IT YOURSELF")
-        para(self.s["activity"], "Nunito", 9.8, 14)
+        def ur_para(ur_lines, color=INK):
+            nonlocal y
+            c.setFont("Naskh", self.UR_SIZE)
+            c.setFillColor(color)
+            for ln in ur_lines:
+                c.drawRightString(x + inner, y - self.UR_SIZE, ln)
+                y -= self.UR_LEAD
+            y -= 3
+
+        for label_en, label_ur, en_font, items in self.sections:
+            heading(label_en, label_ur)
+            for en_lines, ur_lines in items:
+                en_para(en_lines, en_font, GRAY if label_en == "THINK DEEPER" else INK)
+                ur_para(ur_lines, GRAY if label_en == "THINK DEEPER" else INK)
+            y -= 12
 
 
 class TrackerGrid(Flowable):
@@ -868,14 +901,12 @@ def front_matter(fl):
     for p in guide:
         fl.append(Paragraph(p, S["front_body"]))
     fl.append(Spacer(1, 8))
-    # levels table
+    # levels table (only levels actually used in this edition)
     lvl_rows = [
         ["Level", "Ages", "What it feels like", "Try starting with"],
-        ["Level 1", "6–8", "Short sentences, warm plots, read-aloud friendly", "Story 58 · Story 92"],
-        ["Level 2", "8–10", "Full plots, growing vocabulary, gentle twists", "Story 30 · Story 47"],
-        ["Level 3", "10–12", "Layered mysteries, deeper feelings, longer arcs", "Story 14 · Story 63"],
+        ["Level 2", "8–10", "Full plots, growing vocabulary, gentle twists", "Story 1 · Story 30"],
+        ["Level 3", "10–12", "Layered mysteries, deeper feelings, longer arcs", "Story 35 · Story 88"],
         ["Level 4", "12–14", "Complex choices, reflective themes, richer prose", "Story 24 · Story 98"],
-        ["Level 5", "14–16", "Young-adult voice with mature (age-appropriate) ideas", "Story 83 · Story 97"],
     ]
     tbl = Table(lvl_rows, colWidths=[FRAME_W * 0.11, FRAME_W * 0.10, FRAME_W * 0.51, FRAME_W * 0.28])
     tbl.setStyle(TableStyle([

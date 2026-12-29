@@ -12,9 +12,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import arabic_reshaper
-from bidi.algorithm import get_display
-
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -52,11 +49,15 @@ PART_INFO = [
     ("INS", "Inspiring Real-Life-Style Fiction and Personal Growth", "96–100"),
 ]
 
-_reshaper = arabic_reshaper.ArabicReshaper()
-
-
 def shape(t):
-    return get_display(_reshaper.reshape(t))
+    """DOCX stores LOGICAL-order Urdu.
+
+    Word (and LibreOffice / Google Docs) apply the Unicode Bidi Algorithm and
+    do their own Arabic shaping at render time. Pre-shaping/pre-reordering
+    here (arabic_reshaper + get_display, as the PDF pipeline needs) would be
+    reversed a second time by Word, producing letter-reversed text.
+    """
+    return t
 
 
 def set_ur(par, size=None, bold=False, color=None):
@@ -291,7 +292,7 @@ def main():
         ("The bilingual design.", "Each story appears first in English, then in complete Urdu — not a summary. Parallel full texts "
          "build vocabulary and confidence in both languages. Younger readers may prefer one language per sitting; stronger readers "
          "can compare passages, hunt for how dialogue changes, or retell one version from the other."),
-        ("Reading levels.", "Every story carries a level badge (Levels 1–5, ages 6–16). Levels are guides, not gates — a "
+        ("Reading levels.", "Every story carries a level badge (Levels 2–4, ages 8–14). Levels are guides, not gates — a "
          "seven-year-old may love a Level 3 mystery read aloud, and a twelve-year-old may happily revisit a Level 2 favourite."),
         ("The questions.", "The three comprehension questions test real understanding of plot, character and cause. The reflection "
          "question is open and personal — best discussed, not marked. The creative activity needs only paper, pencil and household materials."),
@@ -307,11 +308,9 @@ def main():
         p.add_run(b)
     lvl_rows = [
         ("Level", "Ages", "What it feels like", "Try starting with"),
-        ("Level 1", "6–8", "Short sentences, warm plots, read-aloud friendly", "Story 58 · Story 92"),
-        ("Level 2", "8–10", "Full plots, growing vocabulary, gentle twists", "Story 30 · Story 47"),
-        ("Level 3", "10–12", "Layered mysteries, deeper feelings, longer arcs", "Story 14 · Story 63"),
+        ("Level 2", "8–10", "Full plots, growing vocabulary, gentle twists", "Story 1 · Story 30"),
+        ("Level 3", "10–12", "Layered mysteries, deeper feelings, longer arcs", "Story 35 · Story 88"),
         ("Level 4", "12–14", "Complex choices, reflective themes, richer prose", "Story 24 · Story 98"),
-        ("Level 5", "14–16", "Young-adult voice with mature, age-appropriate ideas", "Story 83 · Story 97"),
     ]
     t = doc.add_table(rows=len(lvl_rows), cols=4)
     t.style = "Light Grid Accent 1"
@@ -399,30 +398,41 @@ def main():
                     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
                     p.paragraph_format.space_after = Pt(8)
                     set_ur(p, size=11.5)
-            # questions box
+            # bilingual questions box
             t = doc.add_table(rows=1, cols=1)
             t.style = "Table Grid"
             cell = t.cell(0, 0)
             shade(cell, "FFF8EC")
-            ph = cell.paragraphs[0]
-            r = ph.add_run("LET'S TALK ABOUT IT"); r.font.bold = True; r.font.size = Pt(9)
-            r.font.color.rgb = RGBColor.from_string(hexc)
-            for i, q in enumerate(s["questions"]):
-                pq = cell.add_paragraph(f"{i+1}. {q}")
+
+            def label(en_t, ur_t):
+                ph_ = cell.paragraphs[0] if not cell.paragraphs[0].runs and not cell.paragraphs[0].text else cell.add_paragraph()
+                r = ph_.add_run(en_t); r.font.bold = True; r.font.size = Pt(9)
+                r.font.color.rgb = RGBColor.from_string(hexc)
+                pu = cell.add_paragraph(ur_t)
+                pu.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+                ru = pu.runs[0]
+                ru.font.bold = True; ru.font.size = Pt(10)
+                ru.font.color.rgb = RGBColor.from_string(hexc)
+                set_ur(pu, size=10, bold=True)
+
+            def pair(en_text, ur_text, italic=False, size=10):
+                pq = cell.add_paragraph(en_text)
                 for r in pq.runs:
-                    r.font.size = Pt(10)
-            ph = cell.add_paragraph()
-            r = ph.add_run("THINK DEEPER"); r.font.bold = True; r.font.size = Pt(9)
-            r.font.color.rgb = RGBColor.from_string(hexc)
-            pq = cell.add_paragraph(s["reflect"])
-            for r in pq.runs:
-                r.font.size = Pt(10); r.font.italic = True
-            ph = cell.add_paragraph()
-            r = ph.add_run("TRY IT YOURSELF"); r.font.bold = True; r.font.size = Pt(9)
-            r.font.color.rgb = RGBColor.from_string(hexc)
-            pq = cell.add_paragraph(s["activity"])
-            for r in pq.runs:
-                r.font.size = Pt(10)
+                    r.font.size = Pt(size); r.font.italic = italic
+                pu = cell.add_paragraph(ur_text)
+                pu.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+                ru = pu.runs[0]
+                ru.font.size = Pt(11)
+                set_ur(pu, size=11)
+
+            UR_NUM = ["۱", "۲", "۳"]
+            label("LET'S TALK ABOUT IT", "آئیے بات کریں")
+            for i, q in enumerate(s["questions"]):
+                pair(f"{i+1}. {q}", f"{UR_NUM[i]}. {s['questions_ur'][i]}")
+            label("THINK DEEPER", "گہرائی میں سوچیں")
+            pair(s["reflect"], s["reflect_ur"], italic=True)
+            label("TRY IT YOURSELF", "خود آزمائیے")
+            pair(s["activity"], s["activity_ur"])
             doc.add_paragraph()
 
     # ---- glossary ----

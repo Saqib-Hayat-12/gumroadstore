@@ -171,7 +171,7 @@ CATEGORY: HUM
 AGE: 8-10
 LEVEL: 2
 ---EN---
-Every house has a mystery, and in the house of the Ahmed family, the mystery was socks. Socks went into the washing machine in pairs and came out alone. Where did the other socks go?
+Every house has a mystery, and in the house of the Farooq family, the mystery was socks. Socks went into the washing machine in pairs and came out alone. Where did the other socks go?
 
 Eight-year-old Faiza was tired of it. She had one blue sock, one red sock, one sock with a duck, and seventeen single socks that had no partner. She declared herself a detective and opened an investigation.
 
@@ -186,7 +186,7 @@ Her family laughed. But from that day on, they checked the rubber ring after eve
 The mystery was not magic. It was a rubber ring, a gap, and a girl who decided to look.
 
 ---UR---
-ہر گھر میں ایک راز ہوتا ہے اور احمد خاندان کے گھر میں راز جرابیوں کا تھا۔ جرابیں جوڑیوں میں واشنگ مشین میں جاتی تھیں اور اکیلی باہر آتی تھیں۔ دوسری جراب کہاں جاتی تھی؟
+ہر گھر میں ایک راز ہوتا ہے اور فروق خاندان کے گھر میں راز جرابیوں کا تھا۔ جرابیں جوڑیوں میں واشنگ مشین میں جاتی تھیں اور اکیلی باہر آتی تھیں۔ دوسری جراب کہاں جاتی تھی؟
 
 آٹھ سالہ فائزہ تھک گئی تھی۔ اس کے پاس ایک نیلی جراب تھی، ایک سرخ، ایک بتھ والی اور سترھ اکیلی جرابیں تھیں جن کا کوئی ساتھی نہیں تھا۔ اس نے خود کو جاسوس قرار دیا اور تحقیقات شروع کیں۔
 
@@ -217,13 +217,13 @@ CATEGORY: HUM
 AGE: 10-12
 LEVEL: 3
 ---EN---
-Thirteen-year-old Danish was doing his maths homework when his phone rang. A voice said, "Is this the pizza place?"
+Thirteen-year-old Tashfeen was doing his maths homework when his phone rang. A voice said, "Is this the pizza place?"
 
-"No," said Danish. "Wrong number."
+"No," said Tashfeen. "Wrong number."
 
 "Oh. Sorry." The voice paused. "But you sound smart. Can you tell me what nine times thirteen is? I am in a maths competition and I am nervous."
 
-Danish, who was stuck on his own homework, was happy to have an easier problem. "One hundred and seventeen."
+Tashfeen, who was stuck on his own homework, was happy to have an easier problem. "One hundred and seventeen."
 
 "Thank you! And what is the square root of one hundred and forty-four?"
 
@@ -237,22 +237,22 @@ The next week, the same voice called again. "It is me. The pizza competition boy
 
 "Thank you! You have saved my life."
 
-Danish's family thought the calls were strange, but Danish did not mind. He liked being someone's genius. And over the months, the boy on the phone got better at maths, because he was practising.
+Tashfeen's family thought the calls were strange, but Tashfeen did not mind. He liked being someone's genius. And over the months, the boy on the phone got better at maths, because he was practising.
 
 One day, the boy called and said, "I won the competition. First place. I want to thank you. You never told me the answers directly. You asked me questions until I figured them out myself."
 
-Danish was confused. "But I just told you the answers."
+Tashfeen was confused. "But I just told you the answers."
 
 "That is what you think," the boy said, laughing. "Listen to yourself. You always say, 'Well, what do you think it is?' before you tell me. I did not call the right pizza place. But I called the right teacher."
 
 ---UR---
-تیرہ سالہ دانش اپنا ریاضی کا ہوم ورک کر رہا تھا جب اس کا فون بجا۔ ایک آواز نے کہا، "کیا یہ پیزا والی جگہ ہے؟"
+تیرہ سالہ تشفین اپنا ریاضی کا ہوم ورک کر رہا تھا جب اس کا فون بجا۔ ایک آواز نے کہا، "کیا یہ پیزا والی جگہ ہے؟"
 
-"نہیں،" دانش نے کہا۔ "غلط نمبر۔"
+"نہیں،" تشفین نے کہا۔ "غلط نمبر۔"
 
 "اوہ. معاف کیجیے۔" آواز رکی۔ "لیکن تم ذہین لگتے ہو۔ کیا تم بتا سکتے ہو نو ضرب تیرہ کیا ہے؟ میں ریاضی کے مقابلے میں ہوں اور گھبراہٹ میں ہوں۔"
 
-دانش، جو اپنے ہوم ورک میں پھنسا ہوا تھا، آسان مسئلہ ہونے پر خوش تھا۔ "ایک سو سترہ۔"
+تشفین، جو اپنے ہوم ورک میں پھنسا ہوا تھا، آسان مسئلہ ہونے پر خوش تھا۔ "ایک سو سترہ۔"
 
 "شکریہ! اور ایک سو چوالیس کا جذر کیا ہے؟"
 
@@ -266,18 +266,18 @@ Danish was confused. "But I just told you the answers."
 
 "شکریہ! تم نے میری جان بچا لی۔"
 
-دانش کا خاندان سوچتا تھا کہ کال عجیب تھیں، لیکن دانش کو کوئی اعتراض نہیں تھا۔ اسے کسی کا ذہین ہونا پسند تھا۔ اور مہینوں کے دوران فون پر والا لڑکا ریاضی میں بہتر ہوتا گیا، کیونکہ وہ مشق کر رہا تھا۔
+تشفین کا خاندان سوچتا تھا کہ کال عجیب تھیں، لیکن تشفین کو کوئی اعتراض نہیں تھا۔ اسے کسی کا ذہین ہونا پسند تھا۔ اور مہینوں کے دوران فون پر والا لڑکا ریاضی میں بہتر ہوتا گیا، کیونکہ وہ مشق کر رہا تھا۔
 
 ایک دن لڑکے نے کال کی اور کہا، "میں نے مقابلہ جیت لیا۔ پہلی جگہ۔ میں تمہارا شکریہ ادا کرنا چاہتا ہوں۔ تم نے کبھی جوابات براہ راست نہیں بتائے۔ تم نے مجھ سے سوالات پوچھے جب تک میں نے خود انہیں نہیں نکالا۔"
 
-دانش الجھن میں تھا۔ "لیکن میں نے جوابات بتا دیے تھے۔"
+تشفین الجھن میں تھا۔ "لیکن میں نے جوابات بتا دیے تھے۔"
 
 "تمہیں ایسا لگتا ہے،" لڑکا ہنستے ہوئے بولا۔ "اپنے آپ کو سنو۔ تم ہمیشہ کہتے ہو، 'اچھا، تمہارے خیال میں کیا ہے؟' مجھے بتانے سے پہلے۔ میں نے صحیح پیزا والی جگہ نہیں بل کی۔ لیکن میں نے صحیح استاد کو بل کیا۔"
 
 ---Q---
-Who called Danish, and why?
+Who called Tashfeen, and why?
 What happened to the boy over the months?
-What did the boy realise about Danish's answers?
+What did the boy realise about Tashfeen's answers?
 ---REFLECT---
 How can helping someone teach them, even when you think you are just giving answers?
 ---ACTIVITY---
@@ -291,45 +291,45 @@ CATEGORY: HUM
 AGE: 8-10
 LEVEL: 2
 ---EN---
-It was raining, and Areeba opened her umbrella. Then the rain stopped, and she tried to close it. The umbrella would not close. It was stuck, wide open, and she was standing in the middle of the market with an open umbrella on a sunny day.
+It was raining, and Mehvish opened her umbrella. Then the rain stopped, and she tried to close it. The umbrella would not close. It was stuck, wide open, and she was standing in the middle of the market with an open umbrella on a sunny day.
 
-People stared. Areeba pulled at it. She pushed the button. She shook it. Nothing worked.
+People stared. Mehvish pulled at it. She pushed the button. She shook it. Nothing worked.
 
 An old man selling vegetables looked at her. "That umbrella," he said, "is doing what I do every day. It does not want to stop providing shade."
 
-"It is broken," Areeba said.
+"It is broken," Mehvish said.
 
 "It is not broken. It is proud. It wants to be useful."
 
-Areeba did not know what to do. Then a little girl came up and said, "Excuse me. It is very hot. May I stand under your umbrella?"
+Mehvish did not know what to do. Then a little girl came up and said, "Excuse me. It is very hot. May I stand under your umbrella?"
 
-Areeba laughed and moved over. The little girl stood in the shade and smiled. Then two more children came. Then a grandmother. Soon, Areeba was standing in the market with an open umbrella, and under it were five people who were grateful for the shade.
+Mehvish laughed and moved over. The little girl stood in the shade and smiled. Then two more children came. Then a grandmother. Soon, Mehvish was standing in the market with an open umbrella, and under it were five people who were grateful for the shade.
 
-When Areeba finally got home, her father fixed the umbrella in two minutes. But Areeba kept thinking about it. The umbrella that would not close had done more good than the umbrella that opened and shut on time.
+When Mehvish finally got home, her father fixed the umbrella in two minutes. But Mehvish kept thinking about it. The umbrella that would not close had done more good than the umbrella that opened and shut on time.
 
 Her father said, "Some things are only broken from one point of view."
 
 ---UR---
-بارش ہو رہی تھی اور اریبہ نے اپنی چھتری کھولی۔ پھر بارش رک گئی اور اس نے اسے بند کرنے کی کوشش کی۔ چھتری بند نہیں ہو رہی تھی۔ وہ پھنسی ہوئی تھی، مکمل کھلی ہوئی، اور وہ بازار کے درمیان کھڑی تھی، دھوپ والے دن کھلی چھتری کے ساتھ۔
+بارش ہو رہی تھی اور مہوش نے اپنی چھتری کھولی۔ پھر بارش رک گئی اور اس نے اسے بند کرنے کی کوشش کی۔ چھتری بند نہیں ہو رہی تھی۔ وہ پھنسی ہوئی تھی، مکمل کھلی ہوئی، اور وہ بازار کے درمیان کھڑی تھی، دھوپ والے دن کھلی چھتری کے ساتھ۔
 
-لوگ گھورتے تھے۔ اریبہ نے اسے کھینچا۔ اس نے بٹن دبایا۔ اس نے اسے ہلایا۔ کچھ نہیں ہوا۔
+لوگ گھورتے تھے۔ مہوش نے اسے کھینچا۔ اس نے بٹن دبایا۔ اس نے اسے ہلایا۔ کچھ نہیں ہوا۔
 
 سبزیاں بیچنے والے ایک بوڑھے آدمی نے اسے دیکھا۔ "وہ چھتری،" انہوں نے کہا، "وہ کر رہی ہے جو میں ہر روز کرتا ہوں۔ وہ چھاؤں فراہم کرنا بند نہیں کرنا چاہتی۔"
 
-"وہ ٹوٹی ہوئی ہے،" اریبہ نے کہا۔
+"وہ ٹوٹی ہوئی ہے،" مہوش نے کہا۔
 
 "وہ ٹوٹی ہوئی نہیں ہے۔ وہ فخر کرتی ہے۔ وہ کارآمد ہونا چاہتی ہے۔"
 
-اریبہ نہیں جانتی تھی کہ کیا کرے۔ پھر ایک چھوٹی لڑکی آئی اور کہا، "معاف کیجیے۔ بہت گرم ہے۔ کیا میں آپ کی چھتری کے نیچے کھڑی ہو سکتی ہوں؟"
+مہوش نہیں جانتی تھی کہ کیا کرے۔ پھر ایک چھوٹی لڑکی آئی اور کہا، "معاف کیجیے۔ بہت گرم ہے۔ کیا میں آپ کی چھتری کے نیچے کھڑی ہو سکتی ہوں؟"
 
-اریبہ ہنس دی اور ہٹ گئی۔ چھوٹی لڑکی چھاؤں میں کھڑی ہوئی اور مسکرائی۔ پھر دو اور بچے آئے۔ پھر ایک دادی۔ جلد اریبہ بازار میں کھلی چھتری کے ساتھ کھڑی تھی اور اس کے نیچے پانچ لوگ تھے جو چھاؤں کے شکر گزار تھے۔
+مہوش ہنس دی اور ہٹ گئی۔ چھوٹی لڑکی چھاؤں میں کھڑی ہوئی اور مسکرائی۔ پھر دو اور بچے آئے۔ پھر ایک دادی۔ جلد مہوش بازار میں کھلی چھتری کے ساتھ کھڑی تھی اور اس کے نیچے پانچ لوگ تھے جو چھاؤں کے شکر گزار تھے۔
 
-جب اریبہ آخر گھر پہنچی تو اس کے والد نے چھتری دو منٹ میں ٹھیک کر دی۔ لیکن اریبہ اس کے بارے میں سوچتی رہی۔ وہ چھتری جو بند نہیں ہوتی تھی اس نے وہ چھتری جو وقت پر کھلتی اور بند ہوتی تھی، اس سے زیادہ بھلائی کی تھی۔
+جب مہوش آخر گھر پہنچی تو اس کے والد نے چھتری دو منٹ میں ٹھیک کر دی۔ لیکن مہوش اس کے بارے میں سوچتی رہی۔ وہ چھتری جو بند نہیں ہوتی تھی اس نے وہ چھتری جو وقت پر کھلتی اور بند ہوتی تھی، اس سے زیادہ بھلائی کی تھی۔
 
 ان کے والد نے کہا، "کچھ چیزیں ایک نظریے سے ہی ٹوٹی ہوئی ہوتی ہیں۔"
 
 ---Q---
-What happened to Areeba's umbrella?
+What happened to Mehvish's umbrella?
 What did the old man say about it?
 What did the umbrella do that was good?
 ---REFLECT---

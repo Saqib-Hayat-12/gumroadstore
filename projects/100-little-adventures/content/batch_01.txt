@@ -171,37 +171,37 @@ LEVEL: 3
 ---EN---
 The salt desert was white as far as the eye could see. It cracked and glittered under the sun like a floor made of mirrors. Twelve-year-old Mahnoor had never seen anything so strange, and she had never flown in anything at all.
 
-But that morning, a hot-air balloon was rising from the edge of the desert, and the pilot, a woman named Captain Iqra, was looking for a helper.
+But that morning, a hot-air balloon was rising from the edge of the desert, and the pilot, a woman named Captain Huma, was looking for a helper.
 
 Mahnoor's job was simple: watch the wind, call out the landmarks, and keep the map flat. As the balloon climbed, the desert spread below them like a white sea. Mahnoor could see the shapes of old riverbeds, the tiny green dots of date palms, and far away, the dark line of the mountains.
 
-"Tell me what you see," Captain Iqra said.
+"Tell me what you see," Captain Huma said.
 
 "I see a desert that used to be an ocean," Mahnoor answered slowly. "The salt is what the sea left behind."
 
-Captain Iqra smiled. "You read the land like a book. That is the most important skill a pilot can have."
+Captain Huma smiled. "You read the land like a book. That is the most important skill a pilot can have."
 
 When they landed, Mahnoor's hands were shaking, but not from fear. She had seen her country from the sky, and it had looked like a story she wanted to keep reading.
 
 ---UR---
 نمکین صحرا جہاں تک نظر جاتی تھی سفید تھا۔ سورج کے نیچے وہ چٹختا اور چمکتا تھا جیسے آئینوں کا فرش ہو۔ بارہ سالہ مہ نور نے کبھی اتنی عجیب چیز نہیں دیکھی تھی اور اس نے کبھی کسی چیز میں پرواز بھی نہیں کی تھی۔
 
-لیکن اس صبح صحرا کے کنارے سے ایک گرم ہوا والا غبارہ اٹھ رہا تھا اور پائلٹ، کیپٹن اقرا نام کی ایک خاتون، ایک مددگار تلاش کر رہی تھی۔
+لیکن اس صبح صحرا کے کنارے سے ایک گرم ہوا والا غبارہ اٹھ رہا تھا اور پائلٹ، کیپٹن ہما نام کی ایک خاتون، ایک مددگار تلاش کر رہی تھی۔
 
 مہ نور کا کام آسان تھا: ہوا کو دیکھنا، نمایاں جگہوں کو آواز دینا، اور نقشے کو سیدھا رکھنا۔ جیسے جیسے غبارہ اوپر اٹھا، صحرا ان کے نیچے سفید سمندر کی طرح پھیل گیا۔ مہ نور پرانے دریاؤں کے نشان، کھجور کے درختوں کے چھوٹے سبز نقطے اور دور پہاڑوں کی گہری لکیر دیکھ سکتی تھی۔
 
-"مجھے بتاؤ تم کیا دیکھتی ہو،" کیپٹن اقرا نے کہا۔
+"مجھے بتاؤ تم کیا دیکھتی ہو،" کیپٹن ہما نے کہا۔
 
 "میں ایک صحرا دیکھتی ہوں جو کبھی سمندر تھا،" مہ نور نے آہستہ سے جواب دیا۔ "نمک وہ ہے جو سمندر پیچھے چھوڑ گیا۔"
 
-کیپٹن اقرا مسکرائیں۔ "تم زمین کو کتاب کی طرح پڑھتی ہو۔ یہ پائلٹ کی سب سے اہم مہارت ہے۔"
+کیپٹن ہما مسکرائیں۔ "تم زمین کو کتاب کی طرح پڑھتی ہو۔ یہ پائلٹ کی سب سے اہم مہارت ہے۔"
 
 جب وہ اترے تو مہ نور کے ہاتھ کانپ رہے تھے، لیکن خوف سے نہیں۔ اس نے اپنے ملک کو آسمان سے دیکھا تھا اور وہ ایک کہانی جیسا لگا تھا جسے وہ پڑھتی رہنا چاہتی تھی۔
 
 ---Q---
 What was Mahnoor's job in the balloon?
 How did she know the desert used to be an ocean?
-What did Captain Iqra say was the most important skill a pilot can have?
+What did Captain Huma say was the most important skill a pilot can have?
 ---REFLECT---
 What skill do you have that adults might not notice yet?
 ---ACTIVITY---
@@ -291,7 +291,7 @@ CATEGORY: ADV
 AGE: 10-12
 LEVEL: 3
 ---EN---
-On every map in the school library, the ocean was empty. But old Mr. Rahim, who had sailed it for sixty years, said the ocean was not empty at all. "There is an island," he said, "where the maps end."
+On every map in the school library, the ocean was empty. But old Mr. Karim, who had sailed it for sixty years, said the ocean was not empty at all. "There is an island," he said, "where the maps end."
 
 Tariq and his sister Sana saved for a whole year to buy a small boat. When they finally pushed off from the harbour, the island was nowhere in sight. They sailed for two days, following the gulls, until on the third morning the gulls began to circle, and Sana pointed. "There. The maps end there."
 
@@ -302,7 +302,7 @@ Tariq added their names beneath it. "We are not the first," Sana said.
 "No," Tariq agreed. "But we are the newest. And now the island is on our map."
 
 ---UR---
-اسکول کی لائبریری کے ہر نقشے پر سمندر خالی تھا۔ لیکن بوڑھے مسٹر رحیم، جو ساٹھ سال سے اس میں کشتی چلا رہے تھے، کہتے تھے کہ سمندر خالی بالکل نہیں ہے۔ "ایک جزیرہ ہے،" انہوں نے کہا، "جہاں نقشے ختم ہوتے ہیں۔"
+اسکول کی لائبریری کے ہر نقشے پر سمندر خالی تھا۔ لیکن بوڑھے مسٹر کریم، جو ساٹھ سال سے اس میں کشتی چلا رہے تھے، کہتے تھے کہ سمندر خالی بالکل نہیں ہے۔ "ایک جزیرہ ہے،" انہوں نے کہا، "جہاں نقشے ختم ہوتے ہیں۔"
 
 طارق اور اس کی بہن ثنا نے ایک چھوٹی کشتی خریدنے کے لیے پورا سال بچت کی۔ جب آخر کار انہوں نے بندرگاہ سے کشتی دھکیلی تو جزیرہ کہیں نظر نہیں آیا۔ وہ دو دن کشتی چلاتے رہے، گل مچھلیوں کی پیروی کرتے ہوئے، جب تک کہ تیسرے دن کی صبح گل مچھلیاں چکر لگانے لگیں اور ثنا نے اشارہ کیا۔ "وہاں۔ نقشے وہیں ختم ہوتے ہیں۔"
 

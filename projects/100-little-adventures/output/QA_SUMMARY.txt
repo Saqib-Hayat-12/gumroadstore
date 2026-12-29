@@ -9,21 +9,25 @@ QA SUMMARY — 100 Little Adventures
 [PASS] stories.en_wordcount>=20000 — 22612 words
 [PASS] stories.openings_varied
 [PASS] pdf.exists
-[PASS] pdf.size<25MB — 2.41 MB
-[PASS] pdf.pages>=180 — 206 pages
+[PASS] pdf.size<25MB — 2.48 MB
+[PASS] pdf.pages>=180 — 226 pages
 [PASS] pdf.outline_present>=112 — 112 outline entries
 [PASS] pdf.fonts_embedded — /AAAAAA+Fredoka-Light,/AAAAAA+NotoNaskhArabic-Regular,/AAAAAA+Nunito-ExtraLight,/AAAAAA+Nunito-ExtraLightItalic,/Helvetica
 [PASS] pdf.all_100_story_headers_found — missing=[]
 [PASS] pdf.urdu_extractable_every_story — low=[]
-[PASS] pdf.story_pages_in_order — first=[14, 15, 17] last=[192, 194, 196]
+[PASS] pdf.story_pages_in_order — first=[14, 16, 18] last=[212, 214, 216]
 [PASS] pdf.no_blank_interior_pages
+[PASS] pdf.bilingual_qbox_every_story — missing=[]
+[PASS] pdf.bilingual_qbox_urdu_volume — low=[]
 [PASS] docx.exists
-[PASS] docx.size<25MB — 0.19 MB
+[PASS] docx.size<25MB — 0.20 MB
 [PASS] docx.100_story_headings — 100
 [PASS] docx.story_headings_sequential
 [PASS] docx.tables_present — 103 tables
 [PASS] docx.rtl_urdu_runs
 [PASS] docx.zip_integrity
+[PASS] docx.bilingual_qa_tables==100 — 100
+[PASS] docx.urdu_edu_matches_source — mismatch=[]
 [PASS] cover.100_Little_Adventures_Cover.png.exists
 [PASS] cover.100_Little_Adventures_Cover.png.dimensions — 1810x2560
 [PASS] cover.100_Little_Adventures_Cover.png.size<8MB — 5.05 MB
@@ -31,4 +35,4 @@ QA SUMMARY — 100 Little Adventures
 [PASS] cover.100_Little_Adventures_Back_Cover.png.dimensions — 1810x2560
 [PASS] cover.100_Little_Adventures_Back_Cover.png.size<8MB — 3.22 MB
 
-30/30 checks passed
+34/34 checks passed
