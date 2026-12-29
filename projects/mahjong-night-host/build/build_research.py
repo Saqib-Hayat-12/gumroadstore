@@ -226,8 +226,8 @@ def build_pdf():
           ["Axios (reported USA Mahjong, Sep 17, 2026)", "U.S. mahjong game nights scheduled up ~94% year over year."],
           ["USA Mahjong / Bam Good Time (Sep 17, 2026 and Oct 27, 2026)", "1,026 clubs in one 2026 census; a separate directory snapshot reported 1,336 listings. Different methods; not directly comparable."],
           ["The Wall Street Journal (reported 2026)", "Mahjong swept American summer camps in 2026 — campers, counselors, and camp directors."],
-          ["Al Jazeera (Dec 19, 2026)", "1,336 unique clubs; American Mah Jongg Association newsletter 165,000+ subscribers; AMJA membership up to 17,000 from 6,000."],
-          ["National Mah Jongg League (2026 storefront)", "89th card released spring 2026, valid through Mar 31, 2027; Standard $14 / Large Print $15 / Mega $35."]]
+          ["Al Jazeera (Dec 19, 2026)", "A separate directory snapshot reported 1,336 listings; American Mah Jongg Association newsletter 165,000+ subscribers; AMJA membership up to 17,000 from 6,000."],
+          ["National Mah Jongg League (annual card)", "The annual card changes each year; consult the official League website for the current edition and ordering information."]]
     t = Table([[Paragraph(f"<b>{c}</b>", ParagraphStyle('gh', parent=s_c, fontName='Helvetica-Bold', textColor=C['ivory'])) for c in ev[0]]] +
               [[Paragraph(c, s_c) for c in r] for r in ev[1:]],
               colWidths=[2.0*inch, 5.0*inch], repeatRows=1)
