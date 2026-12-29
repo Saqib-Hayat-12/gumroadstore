@@ -25,7 +25,7 @@ OUT = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 COMPETITORS = [
     # title, author, pub, price, pages, rating, reviews, positioning, overlap, gap
     ["Mahjong for Beginners: Learn American Mahjong, Host a Night worth Repeating and start winning!",
-     "Jade Shen", "Aug 19, 2026", "~$9.91 (list)", "88", "4.3", "22",
+     "Shen", "Aug 19, 2026", "~$9.91 (list)", "88", "4.3", "22",
      "Rules crash course + hosting script + winning strategy",
      "Hosting + rules overlap; 'start winning' angle",
      "Winning-centered; no printable bundle"],
@@ -104,7 +104,7 @@ DIFFERENTIATORS = [
      "A practical added-value feature; competitor inclusion has not been exhaustively verified"],
     ["3. Beginner-comfort playbook",
      "A printable welcome sheet, helper-pairing method, and the precise coaching language that keeps new players confident — using the current NMJL card without teaching the full rules.",
-     "Jade Shen (rules + winning); rules books (teach the game)"],
+     "Shen (rules + winning); rules books (teach the game)"],
     ["4. Problem-solving + recurring-club operations",
      "Concrete fixes for slow players, disputes, late arrivals, mixed skill levels, and fizzled nights, plus how to grow a one-off into a tradition.",
      "All competitors are one-night or rules focused"],
@@ -170,6 +170,11 @@ def build_xlsx():
            ["Pricing", "Closest identified competitor $12.99 (108 pp; verify current listing). Suggested: $9.99 Kindle / $14.99 paperback."],
            ["Categories", "See KEYWORDS_AND_CATEGORIES.txt; confirm exact KDP nodes at upload."]],
           [22, 110])
+    props = wb.properties
+    props.title = "The Mahjong Night Host — Sources & Competitor Analysis"
+    props.creator = META["author"]
+    props.lastModifiedBy = META["author"]
+    props.description = "Competitors, sources, differentiators, keywords, and notes for The Mahjong Night Host. Reported figures; not verified."
     out = os.path.join(OUT, "SOURCES_AND_COMPETITOR_ANALYSIS.xlsx")
     wb.save(out)
     print("XLSX written:", out)
@@ -204,16 +209,16 @@ def build_pdf():
                              textColor=C['green'], alignment=TA_CENTER, spaceAfter=4)
     s_sub = ParagraphStyle('sub', fontName='Times-Italic', fontSize=11, leading=14,
                            textColor=C['muted'], alignment=TA_CENTER, spaceAfter=10)
-    s_h = ParagraphStyle('h', fontName='Helvetica-Bold', fontSize=12, leading=15,
-                         textColor=C['green'], spaceBefore=14, spaceAfter=4)
-    s_b = ParagraphStyle('b', fontName='Times-Roman', fontSize=11, leading=15,
-                         textColor=C['ink'], spaceAfter=6)
-    s_c = ParagraphStyle('c', fontName='Times-Roman', fontSize=9, leading=12,
+    s_h = ParagraphStyle('h', fontName='Helvetica-Bold', fontSize=11, leading=14,
+                         textColor=C['green'], spaceBefore=8, spaceAfter=3)
+    s_b = ParagraphStyle('b', fontName='Times-Roman', fontSize=10, leading=13.5,
+                         textColor=C['ink'], spaceAfter=4)
+    s_c = ParagraphStyle('c', fontName='Times-Roman', fontSize=8, leading=10.5,
                          textColor=C['ink'])
 
     story = [Paragraph("Market Research Report", s_title),
              Paragraph("The Mahjong Night Host — evidence, competitors, and differentiation", s_sub),
-             HRFlowable(width="100%", thickness=1, color=C['red'], spaceAfter=10)]
+             HRFlowable(width="100%", thickness=1, color=C['red'], spaceAfter=8)]
 
     story.append(Paragraph("Verdict", s_h))
     story.append(Paragraph(
@@ -236,12 +241,12 @@ def build_pdf():
                            ('ROWBACKGROUNDS', (0,1), (-1,-1), [C['ivory'], colors.white]),
                            ('VALIGN', (0,0), (-1,-1), 'TOP'),
                            ('LEFTPADDING', (0,0), (-1,-1), 5), ('RIGHTPADDING', (0,0), (-1,-1), 5),
-                           ('TOPPADDING', (0,0), (-1,-1), 5), ('BOTTOMPADDING', (0,0), (-1,-1), 5)]))
+                           ('TOPPADDING', (0,0), (-1,-1), 4), ('BOTTOMPADDING', (0,0), (-1,-1), 4)]))
     story.append(t)
 
     story.append(Paragraph("Competitor comparison", s_h))
     comp = [["Title (short)", "Price / pages", "Positioning", "Gap we exploit"],
-            ["Mahjong for Beginners (Jade Shen)", "~$9.91 / 88 pp", "Rules + hosting + winning", "Winning-centered; no printables"],
+            ["Mahjong for Beginners (Shen)", "~$9.91 / 88 pp", "Rules + hosting + winning", "Winning-centered; no printables"],
             ["The Mahjong Club (Daniel Chen)", "$12.99 / 108 pp", "Rituals, cozy table, snacks, style", "Inspirational, not an execution system"],
             ["Get Your Mahj On (LaGere & O'Grady)", "$17.50 / ~160 pp (HC)", "Culture / entertaining / brand", "Lifestyle, not a hosting system"],
             ["Mahjong: House Rules (Nicole Wong)", "see listing / 176 pp", "Diaspora rules + host-a-party", "Rules/diaspora, not American hosting"],
@@ -258,7 +263,7 @@ def build_pdf():
                             ('ROWBACKGROUNDS', (0,1), (-1,-1), [C['ivory'], colors.white]),
                             ('VALIGN', (0,0), (-1,-1), 'TOP'),
                             ('LEFTPADDING', (0,0), (-1,-1), 5), ('RIGHTPADDING', (0,0), (-1,-1), 5),
-                            ('TOPPADDING', (0,0), (-1,-1), 5), ('BOTTOMPADDING', (0,0), (-1,-1), 5)]))
+                            ('TOPPADDING', (0,0), (-1,-1), 4), ('BOTTOMPADDING', (0,0), (-1,-1), 4)]))
     story.append(t2)
 
     story.append(Paragraph("Five differentiators", s_h))

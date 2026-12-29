@@ -1,104 +1,40 @@
-# Change Log — Latest Rebuild (December 2026)
+# Change Log — Finalization Pass (December 2026)
 
-This file explains the substantial improvements made to The Mahjong Night Host
-in the 2026-12-28 production pass. PR #5 was merged to main. The current owner-approved correction pass is on branch `finalize-mahjong-night-host`; nothing is published.
+PR #6's source-correction work plus the production rebuild, on this branch.
+Nothing is published or uploaded; the book remains a KDP draft.
 
-## Manuscript (build/manuscript.md) — 13,175 words (was ~12,700)
+## Source corrections (from the finalization branch)
 
-**Structure and accuracy**
-- Updated every market figure to freshly verified reported figures, each with
-  a named source and date (Eventbrite +179% events / +365% searches 2023→2024;
-  Axios ~94% more game nights 2026; Yelp 2026 Trend Forecast: clubs +4,467%,
-  lessons +819%, Sep 2024–Aug 2025; 2026 club census ~1,026 Texas-led;
-  Al Jazeera Dec 2026 directory count 1,336; 165,000+ AMJA newsletter
-  subscribers; WSJ summer camps 2026).
-- At the time of the original build, annual-card references were based on the 2026 edition. The current correction pass removes dated prices and directs readers to the League's current official card.
-- Removed fixed annual card hand-count and pricing details from the evergreen hosting guidance.
-- Fixed an unverified bookstore-style claim in the references (Get Your Mahj
-  On is published by HarperCollins, pre-order April 6, 2027 — corrected from
-  an earlier "Harvest" attribution).
-- Set the approved author metadata to Saqib Hayat and the publisher field to Independently published.
+- **Approved author/publisher metadata**: Saqib Hayat / "Independently published" / 2026. Cover, book front matter, PDF metadata, DOCX core properties, worksheets, research report, and workbook all read from one shared `META`.
+- **Annual NMJL card references removed from dated-claims**: the book now directs readers to the League's current official card rather than quoting edition-year, release date, hand-count, or fixed prices. Readers are told the card changes every year.
+- **Market evidence qualified**: the research verdict now says book-level demand is **not validated** (no keyword volume, sales, or conversion data available); general event/club growth is reported as context, not proof. Directory counts are distinguished from censuses (1,026-club census vs a 1,336-listing directory snapshot).
+- **Competitor facts corrected**: The Mahjong Club = 108 pp (was 106); Shen's Mahjong for Beginners cited by surname only (unverified first name removed); annual-card references and price citations removed.
+- **Removed unsupported claims**: "51 states/territories" directory wording; exclusivity claims about competitor worksheet bundles (now qualified).
+- **Cover builder reads the subtitle from shared metadata** (was hard-coded).
 
-**New value added**
-- Chapter 3: "Protecting your energy as a host" — explicit host-burnout
-  guardrails (end-time cushion, decompression ritual, tracking your own load).
-- Chapter 4: scenario table (six weeks vs. two-three weeks vs. under 72
-  hours) for the timeline; explicit print/collect/archive loop.
-- Chapter 5: a "Who to invite, by scenario" table (first night vs. established
-  group vs. busy adults).
-- Chapter 6: rack/pusher/table-cover/scoring-pad equipment notes, and
-  concrete 2026 pricing figures verified from the League storefront.
-- Chapter 10: a dedicated pacing-tips sub-section (first-hand slow, breaks
-  are refills, wrap-don't-grind, phone glances).
-- Chapter 11: seating rules of thumb (beginners next to helpers, expert
-  opposition, host sits East for night one, East rotation).
-- Chapter 12: three new snags with fixes — food running out, spill on the
-  mat/tiles, phone-scrolling room.
-- Chapter 13: "The first three months, in a nutshell" (launch / stabilize /
-  structure).
-- Glossary: extended (East, flowers and seasons, table definition).
-- References: now carries dated source links, not bare attributions.
+## Production rebuild (this pass)
 
-## Production files
+- `FINAL_BOOK.pdf` rebuilt — 73 pages, 6×9 trim (432×648 pt), Times/Helvetica, per-page header/footer, chapters on new pages, verified TOC page numbers (Introduction 5, Ch1 8, Ch2 11, Ch3 16, Ch4 20, Ch5 24, Ch6 28, Ch7 32, Ch8 37, Ch9 42, Ch10 48, Ch11 52, Ch12 56, Ch13 60, Ch14 64, Conclusion 67, Glossary 69, References 71).
+- `FINAL_BOOK.docx` rebuilt — 782 paragraphs, 11 tables, live chapters-only TOC field + `updateFields`; 18 H1s / 141 H2s; core properties set.
+- `KDP_COVER.jpg` rebuilt — 1600×2400 (exact 6:9); front cover shows "BY SAQIB HAYAT".
+- **`KDP_WRAP_COVER.jpg` generated** (new) — front+spine+back, 3805×2775 px (12.683"×9.25"), 300 DPI, RGB; spine size estimated (73 pages × 0.0025") and marked as an estimate — VERIFY in KDP's live previewer before submission. Spine reads "THE MAHJONG NIGHT HOST · SAQIB HAYAT" bottom-to-top; back panel carries title, factual blurb, author, marked barcode placeholder.
+- `KDP_WRAP_COVER_SPECS.txt` — machine-readable spec sheet.
+- `COMPANION_WORKSHEETS.pdf` rebuilt — 11 worksheets, 12 pages, letter, author Saqib Hayat in metadata.
+- `MARKET_RESEARCH_REPORT.pdf` rebuilt — 2 pages (tightened from 3); competitor table on page 1 with differentiators/sources/uncertainties on page 2; workbook properties set (title, creator).
+- `SOURCES_AND_COMPETITOR_ANALYSIS.xlsx` rebuilt — 5 sheets; 9 competitors; sources with URLs.
+- `assets/` re-rendered from the final PDF (sample chapter, checklist, schedule, chapter 8 opening).
 
-**DOCX (FINAL_BOOK.docx)**
-- Chapter breaks added — every chapter starts on a new page.
-- Built-in heading styles (Heading 1/2/3) with outline levels — chapters
-  populate Word's navigation pane.
-- Live Word TOC field ("TOC \\o \"1-2\" \\h \\z") + w:updateFields so Word
-  refreshes the TOC on open.
-- Running header (book title, uppercase) + footer (live page-number field).
-- Core properties set (title, subject, author, language, category, comments).
-- Front matter: title page with placeholder author, copyright page (updated to
-  placeholders + version), and Contents page.
-- Table styling: green header row, alternating row shading, 8.5pt body text.
+## Internal fixes
 
-**PDF (FINAL_BOOK.pdf)** — 73 pages, 6x9 (432x648pt)
-- Chapter breaks added; per-page header/footer; keep-with-next on headings;
-  table/cell styling; ASCII text renders without clipping.
-- Chapter-only Contents with accurate page numbers (verified by locating
-  each chapter's actual first page — matches the TOC).
-- PDF document metadata set (title, subject, author, creator, keywords).
-- 4-item sample set regenerated from real PDF renders.
+- Worksheets metadata: author = Saqib Hayat (was placeholder text).
+- Wrap-cover spec file formatting bug fixed (implicit string concatenation repeated the title line 60×).
+- `build_wrap_cover.py` spine text removed from front panel (was misplaced).
+- Research-report spacing tightened (avoids a widow page; competitor table fits page 1).
+- CI workflow now triggers on `arena/278f6003-gumroadstore` pushes in addition to `finalize-mahjong-night-host`.
 
-**Cover (KDP_COVER.jpg)**
-- 1600x2400 (exact 6:9), RGB, JPEG q95.
-- Cover builder now reads the approved author name from shared metadata; generated cover still needs rebuilding.
-- Fixed stale output paths in build_cover_v2.py / build_cover.py.
+## Not changed / not claimed
 
-**Worksheets (COMPANION_WORKSHEETS.pdf)** — 11 worksheets, letter, 12 pages
-- Fixed broken page-template selection (all pages previously rendered the
-  title-page decoration); title page now renders only on page 1.
-- Fixed trailing blank page (PageBreak now applied between, not after
-  worksheets).
-- ASCII checkboxes (the previous glyph rendered as a black square).
-- Real table-setup diagram on Worksheet 4 (top-view 3x3 layout).
-- New Worksheet 11: Troubleshooting Reference (12 snags + fixes).
-- Updated title-page copy and worksheet list to match.
-
-**Research (MARKET_RESEARCH_REPORT.pdf / SOURCES_AND_COMPETITOR_ANALYSIS.xlsx)**
-- Sources refreshed: fresh verified figures with dates and URLs.
-- 9 competitors (was 6) — added Elaine Sandberg & Tom Sloper, Ruoyi Jiang
-  (Mahjong For Dummies), Alyssa Gross (Play Mahjong!), Gregg Swain (American
-  Mah Jongg for Everyone).
-- Source links (URLs) now included in the PDF report and XLSX.
-- Differentiator #2 updated for 11 worksheets (was 10).
-
-**Cover builders**
-- Superseded build_cover.py docstring now marked so the canonical cover is
-  build_cover_v2.py.
-
-## Validation
-
-- All files rebuilt clean from source on 2026-12-29 (see quality report).
-- DOCX TOC field + header/footer + heading outlines verified via XML
-  inspection (LibreOffice unavailable in this environment — see limitations).
-- PDF verified visually (rendered pages) and by text extraction.
-- Interior sample pages are REAL renders of the final PDF, not mock-ups.
-
-## Explicitly not changed
-
-- No Amazon publish/upload — book is NOT published.
+- No Amazon upload, no KDP publication, no release — book remains a draft.
 - No Gumroad products changed.
-- This correction branch is separate from main; changes require review before merge.
-- Author name approved: Saqib Hayat. Publisher field: Independently published.
+- No merge to main.
+- Worksheets are letter-size printable PDFs; confirm print scale/margins in Acrobat before placement.

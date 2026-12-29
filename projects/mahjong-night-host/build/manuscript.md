@@ -1168,7 +1168,7 @@ This book is a hosting guide and does not teach the game's rules or reproduce th
 - **Axios** — U.S. mahjong game nights scheduled rose about 94% year over year (reported via USA Mahjong, Sept 17, 2026).
 - **2026 club census (USA Mahjong / Bam Good Time)** — Roughly 1,026 active U.S. clubs, Texas leading with 97 (ahead of Florida); Houston hosts about eight (reported Sept 17, 2026). A separate directory count reported 1,336 listings; this is a directory snapshot, not a census, and uses a different methodology.
 - **The Wall Street Journal, 2026** — Reported mahjong sweeping American summer camps (reported via USA Mahjong, Sept 17, 2026).
-- **Al Jazeera, Dec 19, 2026** — Reported more than 1,300 unique clubs across 51 states and territories; noted the American Mah Jongg Association's newsletter has more than 165,000 subscribers.
+- **Al Jazeera, Dec 19, 2026** — Reported a directory snapshot of more than 1,300 club listings; noted the American Mah Jongg Association's newsletter has more than 165,000 subscribers.
 
 *These figures are reported by the named outlets and are presented as cited; the author has not independently verified the underlying methodologies. Trend data changes quickly — treat it as directional context, not a precise forecast.*
 

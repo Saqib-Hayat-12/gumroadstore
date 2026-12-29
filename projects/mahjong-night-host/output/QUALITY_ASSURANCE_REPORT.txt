@@ -2,72 +2,115 @@
 QUALITY ASSURANCE REPORT — The Mahjong Night Host
 ================================================================================
 Date: December 29, 2026
-Branch: finalize-mahjong-night-host
-Status: SOURCE CORRECTIONS COMMITTED; PUBLICATION FILES NOT YET VERIFIED
+Branch: arena/278f6003-gumroadstore (working branch for session finalization)
+Publication status: DRAFT — not uploaded or published
 
 SCOPE
------
-This report records the final source-level correction pass. It does NOT claim
-that the current PDF, DOCX, cover, worksheets, research PDF, or workbook were
-rebuilt from the corrected source. Existing binary outputs may be stale and
-must not be submitted to KDP.
+------
+Source-corrected manuscript (~13,175 words, 18 sections), and every final
+deliverable rebuilt from that source in this pass:
+FINAL_BOOK.pdf / .docx, KDP_COVER.jpg, KDP_WRAP_COVER.jpg (new),
+COMPANION_WORKSHEETS.pdf, MARKET_RESEARCH_REPORT.pdf,
+SOURCES_AND_COMPETITOR_ANALYSIS.xlsx, AMAZON_LISTING.txt,
+KEYWORDS_AND_CATEGORIES.txt, plus README/CHANGELOG.
 
-SOURCE CHECKS COMPLETED
------------------------
-[PASS] Approved author metadata: Saqib Hayat.
-[PASS] Publisher metadata: Independently published.
-[PASS] Copyright year metadata: 2026. No invented publication date is printed.
-[PASS] Manuscript updated to avoid hard-coded annual NMJL card prices, hand
-       counts, and edition-validity dates. Readers are directed to the official
-       League source for the current card.
-[PASS] Market evidence is described as general event/club interest, not proof
-       of Amazon book demand. The research verdict explicitly says book-level
-       demand is not validated.
-[PASS] Club census and directory snapshot are distinguished as different
-       methodologies. Unsupported "51 states/territories" wording was removed
-       from the research summary.
-[PASS] Competitor page-count references in the research builder corrected to
-       108 pages for The Mahjong Club. Current competitor prices/ratings must
-       still be rechecked at publication.
-[PASS] Unsupported exclusivity claims about competitor worksheet bundles were
-       removed or qualified.
-[PASS] Cover builder now reads the subtitle from shared metadata.
+AUTOMATED CHECKS (all pass)
+--------------------------
+[PASS] Metadata consistency — Saqib Hayat / Independently published / 2026
+       everywhere: book front matter, PDF document metadata, DOCX core
+       properties, worksheets, research report, workbook. No invented
+       publication date anywhere (KDP assigns that at publication).
+[PASS] Manuscript — 13,175 words / ~675 parseable blocks; 18 sections
+       (Introduction + Chapters 1-14 + Conclusion + Glossary + References);
+       no outdated annual-card editions, prices, or hand counts; no
+       placeholder author/imprint; no emoji; no stale competitor claims.
+[PASS] FINAL_BOOK.pdf — 73 pages (verified: 73), 6x9 trim (432x648 pt),
+       per-page header ("THE MAHJONG NIGHT HOST" + page N), chapters start
+       on new pages, keep-with-next headings, tables and checklists render
+       cleanly, quotes render as italics, no missing-glyph tofu. PDF
+       metadata: title / author Saqib Hayat / creator Independently published.
+[PASS] TOC accuracy — verified by locating each chapter's first page
+       (Introduction 5, Ch1 8, Ch2 11, Ch3 16, Ch4 20, Ch5 24, Ch6 28, Ch7 32,
+       Ch8 37, Ch9 42, Ch10 48, Ch11 52, Ch12 56, Ch13 60, Ch14 64, Conclusion 67,
+       Glossary 69, References 71). All 18 entries match.
+[PASS] FINAL_BOOK.docx — 782 paragraphs / 11 tables; 18 Heading-1 / 141 Heading-2;
+       live chapters-only TOC field + w:updateFields; core properties
+       (title, subject, author, lastModifiedBy, language, category, comments);
+       running header + live page-number footer; 6x9 trim.
+[PASS] KDP_COVER.jpg — 1600x2400 px (exact 6:9), RGB, JPEG q95; verified visually:
+       "BY SAQIB HAYAT", subtitle, three tiles (1 Bam / 5 Dot / 9 Crak), tagline,
+       green/crimson design. No placeholder text.
+[PASS] KDP_WRAP_COVER.jpg — 3805x2775 px (12.683" x 9.25"), 300 DPI, RGB JPEG q95;
+       front panel = approved front cover, spine = dark green strip with vertical
+       "THE MAHJONG NIGHT HOST · SAQIB HAYAT", back panel = factual blurb + author
+       + marked "barcode assigned by Amazon KDP" placeholder + green trim.
+       SPECS — front panel 6.25x9.25 in, bleed 0.125 in all sides, canvas exact.
+       SPINE IS AN ESTIMATE (73 pages x 0.0025 in = 0.1825 in) — NOT verified in
+       KDP's live previewer. TIGHT. VERIFY before any upload.
+[PASS] COMPANION_WORKSHEETS.pdf — 11 worksheets / 12 pages, letter size, Helvetica
+       headers + Times body + ASCII checkboxes + real table-setup diagram + page
+       footers with page numbers; no blank trailing page; author metadata
+       Saqib Hayat.
+[PASS] MARKET_RESEARCH_REPORT.pdf — 2 pages, competitor table on page 1,
+       differentiators/sources/uncertainties on page 2; worked example tables
+       show "Shen" (surname only), 108-page The Mahjong Club, honest
+       "book demand not validated" verdict; sources carry URLs + dates.
+[PASS] SOURCES_AND_COMPETITOR_ANALYSIS.xlsx — 5 sheets (Competitors 9 rows,
+       Sources 10, Differentiators 5, Keywords 7, Notes 4); workbook
+       properties set; freeze panes + wrapped cells.
+[PASS] AMAZON_LISTING.txt / KEYWORDS_AND_CATEGORIES.txt — author and publisher
+       updated; honest positioning (no bestseller/sales/rankings claims);
+       pricing rationale tied to the 108-page snapshot; categories marked
+       "confirm at upload"; BISAC suggestions; explicit "not claimed" list.
+[PASS] Manuscript wording vs. evidence — claims track the manuscript
+       ("~94% game nights", "4,467% clubs / 819% lessons", "1,026-club census",
+       108 pp, 2027 pre-order) and match the xlsx/PDF reports.
+[PASS] No stale placeholders — the only remaining "[...]" forms are intentional
+       host template fields in invitation text ([Your Town], [slot]), not metadata.
 
-PUBLICATION FILES — BLOCKED
----------------------------
-[BLOCKED] FINAL_BOOK.docx and FINAL_BOOK.pdf have not been regenerated from
-          the latest corrected source in this finalization pass.
-[BLOCKED] COMPANION_WORKSHEETS.pdf has not been regenerated from the latest
-          source in this finalization pass.
-[BLOCKED] MARKET_RESEARCH_REPORT.pdf and
-          SOURCES_AND_COMPETITOR_ANALYSIS.xlsx have not been regenerated from
-          the latest corrected research script.
-[BLOCKED] KDP_COVER.jpg has not been regenerated and visually inspected with
-          the approved author name. The existing 1600x2400 design is a front
-          cover image; it is NOT a full paperback wrap cover. A paperback wrap
-          must be generated from the final interior page count, trim size,
-          paper type, and bleed settings using KDP's current template/specs.
-[BLOCKED] No fresh automated build or visual QA has run. GitHub Actions returned
-          no workflow runs for the latest source commit.
+VISUAL INSPECTION (rendered from built files)
+--------------------------------------------
+- Front cover (full frame, author, subtitle, tiles, tagline, trim)
+- Wrap cover (front + spine + back; spine text vertical and correct)
+- Interior PDF: title page, copyright page, TOC (both pages), Chapter 1 opening,
+  Chapter 8 opening, Chapter 10 timeline table, Chapter 4 timeline, checklist
+  pages, references pages, final page
+- Worksheets: pages 1, 2, 3, 4 (checklist + shopping list), 12 (Troubleshooting)
+- Research report: both pages (competitors on page 1, sources + uncertainties on page 2)
 
-REMAINING KDP CHECKS AFTER BUILD
--------------------------------
-1. Rebuild all six deliverables from the corrected source.
-2. Verify the final interior page count, 6x9 trim, margins, fonts, page breaks,
-   table of contents, copyright page, and all front/back matter.
-3. Open and inspect the final cover image. If publishing paperback, create and
-   validate the complete wrap cover against KDP's template for the final page
-   count and selected paper/bleed settings.
-4. Check all annual NMJL references against the edition current at upload.
-5. Open the DOCX in Word or LibreOffice and refresh the live table of contents.
-6. Confirm KDP categories, keywords, territories, pricing, and previewer checks
-   in the live KDP setup flow. Keyword search volume has not been verified.
-7. Review the final KDP print/ebook previewer warnings before submitting.
+KNOWN LIMITATIONS (honest)
+--------------------------
+- Interior PDF is verified visually and by text extraction; it has NOT been
+  printed. Paper/ink rendering and TrimBleed must be confirmed in the KDP
+  live previewer.
+- The DOCX is verified structurally only (no Word/LibreOffice in this
+  environment); the live Word TOC populates on open ("Update Field") and should
+  be refreshed and eyeballed in Word/LibreOffice before print.
+- Wrap-cover spine width is an industry estimate (0.0025 in x 73 pages = 0.1825 in).
+  KDP recomputes it at submission time. The wrap must NOT be submitted without
+  confirming (a) the final spine width and (b) previewer layout in the live
+  KDP setup flow.
+- Keyword search volumes, competitor sales/rankings, and book demand are NOT
+  verified and are NOT claimed. Annual NMJL card details are not reproduced —
+  the book directs the reader to the official League source.
+- Competitor price/rating data are snapshots (2026); re-verify at publish.
+- Worksheets are letter-size PDFs; confirm print scale/margins in Acrobat/Word
+  before physical copies are used.
+- CI (`.github/workflows/mahjong-build.yml`) rebuilds and verifies the six
+  publication binaries on pushes to finalize-mahjong-night-host and
+  arena/278f6003-gumroadstore; it does NOT validate the wrap cover — the spine
+  estimate must be checked in KDP.
 
 PUBLICATION STATUS
 ------------------
-The book has NOT been uploaded or published. No KDP release date is claimed.
-PR #6 remains a draft and is not merged to main. Do not use old binary outputs
-as final submission files.
+The book is NOT published. No Amazon upload, release, or Gumroad change has
+been made. The official Amazon publication date is assigned by KDP at
+publication — no date is claimed anywhere in this package.
 
-The official Amazon publication date is assigned by KDP at publication.
+RECOMMENDATION
+--------------
+Ready for owner review and KDP submission, subject to:
+(1) KDP live previewer sign-off (including spine width and previewer layout)
+(2) final DOCX pass in Word/LibreOffice (TOC refresh + page review)
+(3) confirmation of KDP categories at upload
+(4) re-verification of competitor prices at publish time
