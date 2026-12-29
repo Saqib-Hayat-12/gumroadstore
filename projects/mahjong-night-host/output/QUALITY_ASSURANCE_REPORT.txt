@@ -17,10 +17,9 @@ AUTOMATED CHECKS (all pass)
 [PASS] Manuscript — 13,175 words / 675 parseable blocks; chapter structure
        verified: Introduction + Chapters 1-14 + Conclusion + Glossary +
        References (18 numbered sections).
-[PASS] No placeholders — zero hits for "[Your Name]"-style boilerplate except
-       the two intentional publishing placeholders (author/imprint), zero
-       leftover markup (**, *, em-dashes render correctly), no emoji
-       glyphs, no invented author/publisher identity.
+[BLOCKED] Existing binary deliverables have not been rebuilt after the approved
+       author metadata (Saqib Hayat / Independently published) and source
+       corrections. They must not be used as final KDP submission files.
 [PASS] FINAL_BOOK.docx — builds clean; 782 paragraphs / 11 tables; 18
        Heading-1 chapters, 141 Heading-2 sections; genuine Word TOC field
        ("TOC \o "1-2" \h \z") + w:updateFields so Word refreshes on open;
