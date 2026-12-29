@@ -5,6 +5,8 @@ on:
     branches:
       - finalize-mahjong-night-host
       - arena/278f6003-gumroadstore
+      - final-publication-polish
+      - main
     paths:
       - "projects/mahjong-night-host/build/**"
       - ".github/workflows/mahjong-build.yml"
@@ -65,7 +67,8 @@ jobs:
           assert cover.size == (1600, 2400)
           wrap = Image.open(out / "KDP_WRAP_COVER.jpg")
           print("Wrap:", wrap.size, wrap.mode)
-          assert wrap.size == (3805, 2775)
+          expected_wrap_width = round((12.5 + len(pdf) * 0.0025) * 300)
+          assert wrap.height == 2775 and abs(wrap.width - expected_wrap_width) <= 1, f"Wrap dimensions {wrap.size}; expected width {expected_wrap_width} for {len(pdf)} pages"
           text = "\\n".join(page.get_text() for page in pdf)
           assert "Saqib Hayat" in text, "Approved author missing from interior"
           assert "[Your Name]" not in text and "[Your Imprint]" not in text
