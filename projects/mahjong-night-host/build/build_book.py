@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Build FINAL_BOOK.docx and FINAL_BOOK.pdf from manuscript.md.
 
-DOCX: professionally styled interior with a live Word TOC field (updates in Word).
+DOCX: professionally styled interior with a visible static Contents page of
+      clickable internal links (bookmarks _toc_01.._toc_18), no field codes,
+      no "Update Field" placeholder.
 PDF:  6x9 trade trim via reportlab, accurate Table of Contents, headers/footers.
 """
 import os, re
@@ -86,37 +88,62 @@ def docx_hr(par):
     pBdr.append(bottom)
     pPr.append(pBdr)
 
-def set_update_fields_on_open(doc):
-    """Tell Word to update fields (TOC) when the document opens."""
-    try:
-        settings = doc.settings.element
-    except Exception:
-        return
-    # remove any pre-existing updateFields to avoid duplicates
-    for el in settings.findall(qn('w:updateFields')):
-        settings.remove(el)
-    update = OxmlElement('w:updateFields')
-    update.set(qn('w:val'), 'true')
-    settings.append(update)
+def add_bookmark(paragraph, name, bid):
+    """Insert a named bookmark (unique id) into a paragraph."""
+    start = OxmlElement('w:bookmarkStart')
+    start.set(qn('w:id'), str(bid))
+    start.set(qn('w:name'), name)
+    end = OxmlElement('w:bookmarkEnd')
+    end.set(qn('w:id'), str(bid))
+    p = paragraph._p
+    first = None
+    for child in p.iterchildren():
+        if child.tag != qn('w:pPr'):
+            first = child
+            break
+    if first is not None:
+        first.addprevious(start)
+    else:
+        p.append(start)
+    p.append(end)
 
-def add_word_toc(doc):
-    """Insert a genuine Word TOC field with all headings."""
-    # Remove the default empty paragraph that precedes the TOC
-    from docx.oxml import OxmlElement as OE
-    para = doc.add_paragraph()
-    run = para.add_run()
-    fld_begin = OE('w:fldChar'); fld_begin.set(qn('w:fldCharType'), 'begin')
-    instr = OE('w:instrText'); instr.set(qn('xml:space'), 'preserve')
-    instr.text = ' TOC \\o "1" \\h \\z '
-    fld_sep = OE('w:fldChar'); fld_sep.set(qn('w:fldCharType'), 'separate')
-    fld_end = OE('w:fldChar'); fld_end.set(qn('w:fldCharType'), 'end')
-    run._r.append(fld_begin); run._r.append(instr); run._r.append(fld_sep)
-    r2 = para.add_run("Right-click and choose “Update Field” to populate the table of contents (Word will ask on first open).")
-    r2.font.color.rgb = MUTED_RGB
-    r2.font.size = Pt(9); r2.italic = True
-    r3 = para.add_run(); r3._r.append(fld_end)
-    # Add tab-leader style paragraphs so the TOC looks clean once updated.
-    # (Word handles the styling from its built-in TOC styles.)
+def add_hyperlink(paragraph, anchor, text, color, size, bold=False, underline=True, font_name='Georgia'):
+    """Insert a clickable internal hyperlink anchored to a bookmark."""
+    hyperlink = OxmlElement('w:hyperlink')
+    hyperlink.set(qn('w:anchor'), anchor)
+    run = OxmlElement('w:r')
+    rPr = OxmlElement('w:rPr')
+    rFonts = OxmlElement('w:rFonts')
+    rFonts.set(qn('w:ascii'), font_name)
+    rFonts.set(qn('w:hAnsi'), font_name)
+    rFonts.set(qn('w:eastAsia'), font_name)
+    rFonts.set(qn('w:cs'), font_name)
+    rPr.append(rFonts)
+    if bold:
+        rPr.append(OxmlElement('w:b'))
+    rColor = OxmlElement('w:color'); rColor.set(qn('w:val'), color)
+    rPr.append(rColor)
+    rSz = OxmlElement('w:sz'); rSz.set(qn('w:val'), str(int(size * 2)))
+    rPr.append(rSz)
+    if underline:
+        u = OxmlElement('w:u'); u.set(qn('w:val'), 'single')
+        rPr.append(u)
+    t = OxmlElement('w:t')
+    t.set(qn('xml:space'), 'preserve')
+    t.text = text
+    run.append(rPr)
+    run.append(t)
+    hyperlink.append(run)
+    paragraph._p.append(hyperlink)
+
+def add_clickable_toc(doc, names):
+    """Insert a static Contents page with clickable links to each heading bookmark."""
+    for i, title in enumerate(names):
+        para = doc.add_paragraph()
+        para.paragraph_format.space_after = Pt(7)
+        para.paragraph_format.line_spacing = 1.2
+        add_hyperlink(para, "_toc_%02d" % (i + 1), title, "1F3A2E", 12.5,
+                      bold=False, underline=True)
 
 def set_keep_with_next(paragraph):
     paragraph.paragraph_format.keep_with_next = True
@@ -246,11 +273,12 @@ def build_docx(path):
     ed.runs[0].italic = True
     doc.add_page_break()
 
-    # ---- Contents (live TOC field) ----
+    # ---- Contents (static, clickable, anchored to heading bookmarks) ----
     ch = doc.add_paragraph(); r = ch.add_run("Contents"); r.bold = True; r.font.name = 'Georgia'
     r.font.size = Pt(20); r.font.color.rgb = GREEN_RGB
     doc.add_paragraph()
-    add_word_toc(doc)
+    chapter_titles = [payload for typ, payload in BLOCKS if typ == 'chapter']
+    add_clickable_toc(doc, chapter_titles)
     doc.add_page_break()
 
     # ---- Body ----
@@ -260,6 +288,7 @@ def build_docx(path):
             if first_chapter_done:
                 doc.add_page_break()
             first_chapter_done = True
+            ch_index = chapter_titles.index(payload)
             p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.keep_with_next = True
             p.paragraph_format.space_after = Pt(6)
@@ -268,6 +297,7 @@ def build_docx(path):
             h = doc.add_paragraph(style='Heading 1'); h.alignment = WD_ALIGN_PARAGRAPH.CENTER
             h.paragraph_format.keep_with_next = True
             r = h.add_run(payload); r.font.name = 'Georgia'
+            add_bookmark(h, "_toc_%02d" % (ch_index + 1), ch_index + 1)
             hr = doc.add_paragraph(); docx_hr(hr); hr.alignment = WD_ALIGN_PARAGRAPH.CENTER
             hr.paragraph_format.space_after = Pt(18)
             doc.add_paragraph()
@@ -332,7 +362,6 @@ def build_docx(path):
     cp.comments = "Independent hosting guide; not affiliated with NMJL."
     cp.language = "en-US"
 
-    set_update_fields_on_open(doc)
     doc.save(path)
     print("DOCX written:", path)
 

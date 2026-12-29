@@ -1,16 +1,16 @@
 ================================================================================
 QUALITY ASSURANCE REPORT — The Mahjong Night Host
 ================================================================================
-Date: December 29, 2026
-Branch: arena/278f6003-gumroadstore (working branch for session finalization)
+Date: December 28, 2026
+Branch: arena/3dba9c48-gumroadstore (working branch for this fix pass)
 Publication status: DRAFT — not uploaded or published
 
 SCOPE
 ------
-Source-corrected manuscript (~13,175 words, 18 sections), and every final
+Source-corrected manuscript (~13,094 words, 18 sections), and every final
 deliverable rebuilt from that source in this pass:
-FINAL_BOOK.pdf / .docx, KDP_COVER.jpg, KDP_WRAP_COVER.jpg (new),
-COMPANION_WORKSHEETS.pdf, MARKET_RESEARCH_REPORT.pdf,
+FINAL_BOOK.pdf / .docx, KINDLE_EBOOK.epub (new), KDP_COVER.jpg,
+KDP_WRAP_COVER.jpg, COMPANION_WORKSHEETS.pdf, MARKET_RESEARCH_REPORT.pdf,
 SOURCES_AND_COMPETITOR_ANALYSIS.xlsx, AMAZON_LISTING.txt,
 KEYWORDS_AND_CATEGORIES.txt, plus README/CHANGELOG.
 
@@ -33,8 +33,16 @@ AUTOMATED CHECKS (all pass)
        (Introduction 5, Ch1 8, Ch2 11, Ch3 16, Ch4 20, Ch5 24, Ch6 28, Ch7 32,
        Ch8 37, Ch9 42, Ch10 48, Ch11 52, Ch12 56, Ch13 60, Ch14 64, Conclusion 67,
        Glossary 69, References 71). All 18 entries match.
-[PASS] FINAL_BOOK.docx — 782 paragraphs / 11 tables; 18 Heading-1 / 141 Heading-2;
-       live chapters-only TOC field + w:updateFields; core properties
+[PASS] KINDLE_EBOOK.epub — new EPUB 3 manuscript: title page, visible contents page
+       (18 clickable links), EPUB 3 nav TOC (18 entries), NCX mirror, per-section
+       XHTML (18 files, unique ids), front cover embedded, serif CSS;
+       validation passed (OPF/spine/manifest/nav alignment, mimetype stored first,
+       author/publisher metadata, no placeholders, no invented ISBN).
+[PASS] FINAL_BOOK.docx — 799 paragraphs / 11 tables; 18 Heading-1 / 141 Heading-2;
+       visible static Contents page with 18 clickable internal links (Introduction,
+       Ch1-14, Conclusion, Glossary, References); unique bookmarks _toc_01.._toc_18
+       at each H1 (unique ids + names); zero placeholder text; no live TOC field,
+       no w:updateFields; core properties
        (title, subject, author, lastModifiedBy, language, category, comments);
        running header + live page-number footer; 6x9 trim.
 [PASS] KDP_COVER.jpg — 1600x2400 px (exact 6:9), RGB, JPEG q95; verified visually:
@@ -83,9 +91,15 @@ KNOWN LIMITATIONS (honest)
 - Interior PDF is verified visually and by text extraction; it has NOT been
   printed. Paper/ink rendering and TrimBleed must be confirmed in the KDP
   live previewer.
-- The DOCX is verified structurally only (no Word/LibreOffice in this
-  environment); the live Word TOC populates on open ("Update Field") and should
-  be refreshed and eyeballed in Word/LibreOffice before print.
+- The DOCX is verified structurally (OOXML parsing, link/bookmark resolution);
+  it has NOT been opened in Word/LibreOffice/Pages (not available in this
+  environment). Links resolve to unique bookmarks and the contents page is a
+  visible static list; eyeball after opening.
+- KINDLE_EBOOK.epub is built by the new build_epub.py and is validated at the
+  package level (mimetype, container, OPF manifest/spine alignment, nav.xhtml
+  + NCX, 18 nav links, unique ids, cover manifest property, author/title
+  metadata, no placeholders, no invented ISBN). It has NOT been opened in
+  Kindle Previewer or KDP's live previewer.
 - Wrap-cover spine width is an industry estimate (0.0025 in x 73 pages = 0.1825 in).
   KDP recomputes it at submission time. The wrap must NOT be submitted without
   confirming (a) the final spine width and (b) previewer layout in the live
@@ -96,10 +110,10 @@ KNOWN LIMITATIONS (honest)
 - Competitor price/rating data are snapshots (2026); re-verify at publish.
 - Worksheets are letter-size PDFs; confirm print scale/margins in Acrobat/Word
   before physical copies are used.
-- CI (`.github/workflows/mahjong-build.yml`) rebuilds and verifies the six
-  publication binaries on pushes to finalize-mahjong-night-host and
-  arena/278f6003-gumroadstore; it does NOT validate the wrap cover — the spine
-  estimate must be checked in KDP.
+- CI (`.github/workflows/mahjong-build.yml`) rebuilds and verifies the publication
+  binaries on pushes to finalize-mahjong-night-host, arena/278f6003-gumroadstore,
+  and arena/3dba9c48-gumroadstore; it does NOT validate the wrap cover — the
+  spine estimate must be checked in KDP.
 
 PUBLICATION STATUS
 ------------------
@@ -111,6 +125,7 @@ RECOMMENDATION
 --------------
 Ready for owner review and KDP submission, subject to:
 (1) KDP live previewer sign-off (including spine width and previewer layout)
-(2) final DOCX pass in Word/LibreOffice (TOC refresh + page review)
+(2) final DOCX/EPUB pass in Word + Kindle Previewer (click-through of the TOC,
+    page review, cover check)
 (3) confirmation of KDP categories at upload
 (4) re-verification of competitor prices at publish time

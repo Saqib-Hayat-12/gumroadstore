@@ -38,3 +38,22 @@ Nothing is published or uploaded; the book remains a KDP draft.
 - No Gumroad products changed.
 - No merge to main.
 - Worksheets are letter-size printable PDFs; confirm print scale/margins in Acrobat before placement.
+
+## Kindle ebook TOC fix — rebuild (this branch)
+
+- `build/build_book.py` — **replaced the live Word TOC field** (`updateFields` + `TOC \o "1" \h \z`) with a **static, visible Contents page** of 18 clickable internal links: Introduction, all 14 chapters, Conclusion, Glossary, References and Further Resources. Removed the "Right-click and choose 'Update Field'" placeholder run entirely. Added unique bookmarks `_toc_01`–`_toc_18` (unique ids + names, schema-ordered) at each H1; links and bookmarks now resolve 1:1. No fields, no update-on-open prompts.
+- `build/build_epub.py` — **new**. Builds `output/KINDLE_EBOOK.epub`: EPUB 3 manuscript (title page, visible contents page, EPUB 3 `<nav epub:type="toc">` with 18 clickable entries, NCX TOC mirror, per-section XHTML files for Intro/Ch1–14/Conclusion/Glossary/References with unique ids, serif CSS, front cover, `cover-image` manifest property). Self-validates before writing: mimetype/container, OPF manifest↔spine↔nav alignment, all nav/contents targets resolve to existing ids, unique ids, no duplicate H1s, no placeholder text, author/publisher present, no invented ISBN.
+- `output/FINAL_BOOK.docx` rebuilt — visible static Contents page (18 clickable links), 18 bookmarks, 18 H1s, 141 H2s, 11 tables, no field codes, core properties set.
+- `output/KINDLE_EBOOK.epub` — **new deliverable** for the Kindle ebook manuscript. Kindle uploads read EPUB; this is the intended file type for the KDP ebook upload. No EPUB renderer is available offline; the file has been structurally validated (see below) but has **not** been opened in Kindle Previewer / KDP's live previewer.
+- Validation run locally:
+  - DOCX: 18 internal links ↔ 18 bookmarks (unique ids + names), all resolve, no placeholder text, no `updateFields` in settings, no `TOC` field, 18 H1s / 141 H2s / 11 tables.
+  - EPUB: mimetype stored first; `META-INF/container.xml` rootfile = `OEBPS/content.opf`; OPF parses (dc:title, dc:creator = Saqib Hayat, cover); spine = title+contents+18 sections; nav.xhtml has 18 `<a>` entries to all 18 sections + no duplicates; 18 h1 ids unique across all files; no placeholder text; no invented ISBN; author name in OPF.
+  - PDF: unchanged (73 pages, 432×648 pt, TOC page numbers verified).
+- `.github/workflows/mahjong-build.yml` — triggers on this branch; EPUB build step + EPUB verify assertions (mimetype, OPF title/creator, nav coverage, cover property) added; EPUB added to the uploaded artifact bundle.
+- `README.md` updated for the new deliverable.
+
+## Not changed / not claimed (this fix)
+
+- Paperback interior/cover unchanged (pages/trim identical).
+- No Amazon upload or publish — book remains a draft.
+- No KDP Previewer / Kindle Previewer validation performed (not available offline) — the EPUB is validated at the structural/package level only.

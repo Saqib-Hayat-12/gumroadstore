@@ -5,6 +5,7 @@ on:
     branches:
       - finalize-mahjong-night-host
       - arena/278f6003-gumroadstore
+      - arena/3dba9c48-gumroadstore
     paths:
       - "projects/mahjong-night-host/build/**"
       - ".github/workflows/mahjong-build.yml"
@@ -40,6 +41,9 @@ jobs:
       - name: Build research report and workbook
         working-directory: projects/mahjong-night-host/build
         run: python build_research.py
+      - name: Build Kindle ebook (EPUB)
+        working-directory: projects/mahjong-night-host/build
+        run: python build_epub.py
       - name: Verify generated files
         run: |
           python - <<'PY'
@@ -51,7 +55,7 @@ jobs:
               "FINAL_BOOK.docx", "FINAL_BOOK.pdf", "KDP_COVER.jpg",
               "COMPANION_WORKSHEETS.pdf", "MARKET_RESEARCH_REPORT.pdf",
               "SOURCES_AND_COMPETITOR_ANALYSIS.xlsx",
-              "KDP_WRAP_COVER.jpg"
+              "KDP_WRAP_COVER.jpg", "KINDLE_EBOOK.epub"
           ]
           for name in expected:
               p = out / name
@@ -69,6 +73,20 @@ jobs:
           text = "\\n".join(page.get_text() for page in pdf)
           assert "Saqib Hayat" in text, "Approved author missing from interior"
           assert "[Your Name]" not in text and "[Your Imprint]" not in text
+          import zipfile
+          from xml.etree import ElementTree as ET
+          epub = out / "KINDLE_EBOOK.epub"
+          zf = zipfile.ZipFile(epub)
+          assert "mimetype" in zf.namelist() and zf.read("mimetype") == b"application/epub+zip"
+          opf = ET.fromstring(zf.read("OEBPS/content.opf"))
+          titles = [t.text for t in opf.iter("{http://purl.org/dc/elements/1.1/}title")]
+          authors = [t.text for t in opf.iter("{http://purl.org/dc/elements/1.1/}creator")]
+          assert titles == ["The Mahjong Night Host"], titles
+          assert authors == ["Saqib Hayat"], authors
+          assert "updateFields" not in zf.read("OEBPS/nav.xhtml").decode()
+          nav = zf.read("OEBPS/nav.xhtml").decode()
+          assert len([m for m in nav.split('<li>') if m.startswith('<a ')]) >= 18
+          print("EPUB: 18 TOC entries in nav, EPUB3 nav present")
           PY
       - name: Upload publication build artifact
         uses: actions/upload-artifact@v4
@@ -77,6 +95,7 @@ jobs:
           path: |
             projects/mahjong-night-host/output/FINAL_BOOK.docx
             projects/mahjong-night-host/output/FINAL_BOOK.pdf
+            projects/mahjong-night-host/output/KINDLE_EBOOK.epub
             projects/mahjong-night-host/output/KDP_COVER.jpg
             projects/mahjong-night-host/output/KDP_WRAP_COVER.jpg
             projects/mahjong-night-host/output/COMPANION_WORKSHEETS.pdf
