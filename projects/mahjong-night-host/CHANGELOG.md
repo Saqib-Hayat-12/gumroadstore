@@ -57,3 +57,13 @@ Nothing is published or uploaded; the book remains a KDP draft.
 - Paperback interior/cover unchanged (pages/trim identical).
 - No Amazon upload or publish — book remains a draft.
 - No KDP Previewer / Kindle Previewer validation performed (not available offline) — the EPUB is validated at the structural/package level only.
+
+## Kindle navigation fix — KDP warning resolution (this branch)
+
+- `build/build_epub.py` (source fix):
+  - Manifest now declares nav.xhtml with `properties="nav"` — the EPUB 3 marker that tells Kindle/KDP which file is the navigation document. This was the missing ingredient behind the "Missing Table of Contents" warning.
+  - NCX mirror is now strict: `dtb:uid` matches the OPF identifier; `playOrder` present on every navPoint; `<content src>` is a plain file path (the file itself opens on the chapter `<h1>`; fragments are unnecessary and were removed from the NCX path).
+  - Validator extended to check these properties directly (nav manifest item `properties="nav"`, NCX `navMap`/`<content src>` resolution, OPF/NCX identifier symmetry, nav `epub:type="toc"` + fragment resolution).
+- `output/KINDLE_EBOOK.epub` rebuilt and self-validated; all 18 nav links and 18 NCX navPoints resolve to the chapter ids.
+- CI verify step extended with the same gates (nav `properties="nav"`, NCX ≥18 navPoints with playOrder and content src, `epub:type="toc"` declared); workflow now also triggers on `arena/d2fcd89a-gumroadstore`.
+- Not run: official EPUBCheck (no Java runtime in this sandbox) and Kindle Previewer / KDP live previewer (owner-side).
