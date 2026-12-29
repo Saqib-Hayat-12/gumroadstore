@@ -3,10 +3,7 @@
 An Amazon KDP book + companion assets: a practical guide to planning, setting
 up, and hosting a fun, beautiful, beginner-friendly American mahjong night.
 
-> **Publishing status: draft, NOT published.** Author and imprint are
-> placeholders (`[Your Name]` / `[Your Imprint]`) pending owner approval. Do
-> not publish until the owner approves both. Market research figures are
-> reported figures from named sources, dated as published.
+> **Publishing status: draft, NOT published.** Approved author: Saqib Hayat. Publisher field: Independently published. Generated binary deliverables must be rebuilt from the updated source and verified before KDP submission. Market figures are reported indicators of event interest, not proof of book demand.
 
 ## Contents
 
