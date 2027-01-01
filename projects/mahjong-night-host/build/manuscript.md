@@ -323,11 +323,13 @@ Your invitation — whether a text, an email, or the printable template — shou
 
 **For a mixed/work crowd (email):**
 > Subject: You're invited — Mahjong Night
+>
 > Hi everyone, I'm hosting a relaxed mahjong night on Saturday, March 14, from 6:30 to 9:30 p.m. We'll play American mahjong using the current NMJL card; all experience levels are welcome and we'll pair newcomers with a helper at each table. Light snacks and drinks provided. Please RSVP by March 9 so I can plan tables. Hope you can make it!
 
 **For a themed night:**
 > • Emerald & Ivory Mahjong Night •
 > Saturday, March 14 · 6:30–9:30 p.m. · My place
+>
 > American mahjong, beginners welcome, greens-and-ivories dress-optional. I'll provide a signature mocktail. RSVP by the 9th.
 
 Notice what each does: names the variant, welcomes beginners without apologizing, sets an end time, and signals the tone. That single message prevents most guest confusion.
@@ -464,14 +466,12 @@ A little styling makes the night feel special without getting in the way:
 
 Picture a rectangular table, players on the four long/end sides:
 
-```
-   [North player]
-[West]     TABLE     [East]
-   [South player]
-Drinks + snacks: sideboard behind host, or a separate small table.
-Lighting: bright overhead, centered on the table.
-Center: low decor only.
-```
+       [North player]
+    [West]     TABLE     [East]
+       [South player]
+    Drinks + snacks: sideboard behind host, or a separate small table.
+    Lighting: bright overhead, centered on the table.
+    Center: low decor only.
 
 ### Room setup walkthrough
 
@@ -924,7 +924,7 @@ Two opposite problems, same fix: **set the next date.** If it fizzles, you likel
 
 ### "Something gets spilled on the mat or the tiles."
 
-**Fix:** Stay calm — a minor spill is a minor event, not a catastrophe. Note the spill at the next ten-minute reset, swap in a clean practice rack for the affected player, and talk to the guest kindly: "No stress — we do a quick wipe and keep playing." A mat makes spills less common; a mat makes clean-up easier. A pin cushion-style "clean-up cloth" at the sideboard keeps the response one step from your hand.
+**Fix:** Stay calm — a minor spill is a minor event, not a catastrophe. Note the spill at the next ten-minute reset, swap in a clean practice rack for the affected player, and talk to the guest kindly: "No stress — we do a quick wipe and keep playing." A mat makes spills less common; a mat makes clean-up easier. A small, dedicated microfiber "clean-up cloth" at the sideboard keeps the response one step from your hand.
 
 ### "The table turns into a phone-scrolling room."
 
@@ -1115,6 +1115,329 @@ If you do nothing else this week, do these three things:
 That is a complete, low-stress start. Everything else in this book is how you make the second and twentieth nights even better.
 
 See you at the table.
+
+---
+
+## Appendix. 11 Helpful Companion Worksheets
+
+### How to Use & Print These Worksheets
+
+These worksheets are designed to make planning and hosting easier. Paperback readers may photocopy these pages for personal use and fill in the copies by hand. eBook readers can download and print the companion PDF using the printable-worksheets link provided with this edition: **[INSERT PRINTABLE PDF LINK]**. Print at 100% scale for the best results. Use one copy per event, table, or planning cycle as needed. These worksheets are practical planning aids, not official National Mah Jongg League (NMJL) rules or score documents.
+
+### Worksheet 1. Six-Week Hosting Countdown & Master Checklist
+
+**Event:** ______________________________  **Date:** __________________  **Host:** __________________
+
+| When | Planning task | Done |
+| :--- | :--- | :---: |
+| Six weeks before | Choose date, start/end time, location, and American mahjong format. | ☐ |
+| Six weeks before | Estimate guest count and number of four-player tables. | ☐ |
+| Five weeks before | Draft guest list; identify experienced helpers and beginners. | ☐ |
+| Five weeks before | Check sets, racks, mats, current NMJL cards, dice, and wind indicators. | ☐ |
+| Four weeks before | Send invitations with RSVP deadline and clear beginner/stakes information. | ☐ |
+| Four weeks before | Confirm food approach, dietary needs, and any accessibility requests. | ☐ |
+| Three weeks before | Confirm RSVPs; arrange tables and seating plan. | ☐ |
+| Three weeks before | Borrow or purchase missing equipment; test lighting and table space. | ☐ |
+| Two weeks before | Finalize menu, drinks, shopping list, and serving plan. | ☐ |
+| One week before | Send reminder with address, parking, arrival time, and what to bring. | ☐ |
+| Two days before | Shop; prepare make-ahead food; print welcome sheets and trackers. | ☐ |
+| One day before | Clean play area, check supplies, and confirm helpers. | ☐ |
+| Event day | Set tables, place equipment, prepare refreshments, and welcome guests. | ☐ |
+| After the event | Reset equipment, thank guests, and suggest the next date. | ☐ |
+
+**Master shopping / preparation list**
+
+| Item or task | Quantity / details | Done |
+| :--- | :--- | :---: |
+| Mahjong sets and racks | ______________________________ | ☐ |
+| Current NMJL cards | ______________________________ | ☐ |
+| Mats, table covers, and lighting | ______________________________ | ☐ |
+| Snacks and food | ______________________________ | ☐ |
+| Drinks, ice, cups, and coasters | ______________________________ | ☐ |
+| Napkins, plates, and serving items | ______________________________ | ☐ |
+| Printed worksheets and pens | ______________________________ | ☐ |
+| Other: __________________ | ______________________________ | ☐ |
+
+**My three priorities for this event:** 1. __________________  2. __________________  3. __________________
+
+### Worksheet 2. Guest List & Skill-Level Planner
+
+**Event date:** __________________  **Host:** __________________  **RSVP deadline:** __________________
+
+| # | Guest name | Skill level* | RSVP | Dietary / access notes | Helper or table |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | __________________ | __________ | ______ | __________________ | __________ |
+| 2 | __________________ | __________ | ______ | __________________ | __________ |
+| 3 | __________________ | __________ | ______ | __________________ | __________ |
+| 4 | __________________ | __________ | ______ | __________________ | __________ |
+| 5 | __________________ | __________ | ______ | __________________ | __________ |
+| 6 | __________________ | __________ | ______ | __________________ | __________ |
+| 7 | __________________ | __________ | ______ | __________________ | __________ |
+| 8 | __________________ | __________ | ______ | __________________ | __________ |
+| 9 | __________________ | __________ | ______ | __________________ | __________ |
+| 10 | __________________ | __________ | ______ | __________________ | __________ |
+| 11 | __________________ | __________ | ______ | __________________ | __________ |
+| 12 | __________________ | __________ | ______ | __________________ | __________ |
+| 13 | __________________ | __________ | ______ | __________________ | __________ |
+| 14 | __________________ | __________ | ______ | __________________ | __________ |
+| 15 | __________________ | __________ | ______ | __________________ | __________ |
+| 16 | __________________ | __________ | ______ | __________________ | __________ |
+
+*Suggested skill labels: New / Beginner / Learning / Experienced. Ask kindly rather than assuming a guest's skill level.*
+
+**Planning totals:** Invited ______  Confirmed ______  Beginners ______  Experienced helpers ______  Tables needed ______
+
+**Seating / pairing notes:** __________________________________________________________________
+
+________________________________________________________________________________
+
+### Worksheet 3. Printable Invitation Template (Fill-in-the-Blank)
+
+**You're invited to Mahjong Night!**
+
+Hello __________________,
+
+Please join us for a relaxed evening of **American mahjong**.
+
+**Date:** ______________________________
+
+**Arrival time:** __________________  **Play begins:** __________________  **Wrap-up:** __________________
+
+**Location:** __________________________________________________________________
+
+**Parking / entry instructions:** __________________________________________________
+
+**Experience level:** ☐ Beginners welcome  ☐ Players with experience preferred
+
+**What to bring:** ☐ Nothing — everything is provided  ☐ ______________________________
+
+**Food and drinks:** ______________________________________________________________
+
+**RSVP by:** __________________  **Reply to:** _____________________________________
+
+I hope you can join us for good company, a welcoming table, and a fun evening.
+
+Warmly,
+
+__________________________________ (Host)
+
+**Optional reminder:** We will use the current NMJL card for the season. Please let me know about dietary needs or accessibility requests when you RSVP.
+
+### Worksheet 4. Event-Night Run-of-Show & Timeline Worksheet
+
+**Date:** __________________  **Guest arrival:** __________________  **Firm end time:** __________________
+
+| Time | Activity | Person responsible | Notes / completed |
+| :--- | :--- | :--- | :--- |
+| ________ | Final room and bathroom check | __________ | __________________ |
+| ________ | Set out welcome drinks and arrival snacks | __________ | __________________ |
+| ________ | Welcome guests and confirm seating | __________ | __________________ |
+| ________ | Introductions and quick orientation | __________ | __________________ |
+| ________ | Review table format and current card | __________ | __________________ |
+| ________ | Begin setup / Charleston with helper guidance | __________ | __________________ |
+| ________ | First hand | __________ | __________________ |
+| ________ | Short refreshment / stretch break | __________ | __________________ |
+| ________ | Second hand or continued play | __________ | __________________ |
+| ________ | Final hand and announce next date | __________ | __________________ |
+| ________ | Goodbyes and quick reset | __________ | __________________ |
+
+**Opening words / reminders:** ____________________________________________________
+
+**Mid-event check:** ☐ Everyone has a helper if needed  ☐ Drinks are away from tiles  ☐ Pace feels comfortable
+
+**Closing reminder / next date:** __________________________________________________
+
+### Worksheet 5. Table-Setup & Equipment Checklist
+
+**Number of tables:** ______  **Players expected:** ______  **Room:** ______________________________
+
+| Equipment / setup | Table 1 | Table 2 | Table 3 | Table 4 |
+| :--- | :---: | :---: | :---: | :---: |
+| Complete American mahjong set | ☐ | ☐ | ☐ | ☐ |
+| Four racks and pushers, if used | ☐ | ☐ | ☐ | ☐ |
+| Current NMJL cards for players | ☐ | ☐ | ☐ | ☐ |
+| Mat / suitable play surface | ☐ | ☐ | ☐ | ☐ |
+| Dice and wind indicator, if used | ☐ | ☐ | ☐ | ☐ |
+| Score tracker and pens | ☐ | ☐ | ☐ | ☐ |
+| Beginner welcome sheets | ☐ | ☐ | ☐ | ☐ |
+| Comfortable chairs and clear space | ☐ | ☐ | ☐ | ☐ |
+| Bright, even lighting | ☐ | ☐ | ☐ | ☐ |
+| Coasters / drinks station nearby | ☐ | ☐ | ☐ | ☐ |
+
+**Room-wide check:** ☐ Clear walkways  ☐ Accessible seating  ☐ Snacks on sideboard  ☐ Water available  ☐ First-aid basics available
+
+**Missing items / action owner:** __________________________________________________
+
+### Worksheet 6. Printable Table Cards (East / South / West / North & Table Numbers)
+
+Cut out the cards below and place one at each seat. These are seating labels only; follow your group's agreed procedure for determining winds and dealer position.
+
+|  |  |  |
+| :---: | :---: | :---: |
+| **EAST** | **SOUTH** | **WEST** |
+|  | **NORTH** |  |
+
+| Table card | Table card | Table card | Table card |
+| :---: | :---: | :---: | :---: |
+| **TABLE 1** | **TABLE 2** | **TABLE 3** | **TABLE 4** |
+| **TABLE 5** | **TABLE 6** | **TABLE 7** | **TABLE 8** |
+
+**Print / cut notes:** Print on heavier paper if available. Cut along the table-cell borders, fold or stand each card so it is visible, and keep the directional cards with the appropriate table.
+
+### Worksheet 7. Beginner Welcome Sheet (Quick Turn Order, Basic Rules & Etiquette)
+
+**Welcome! We're glad you're here.** You do not need to memorize everything tonight. Ask questions, use the current card, and enjoy learning with the table.
+
+**Before play**
+- ☐ Find your seat, rack, and current NMJL card.
+- ☐ Keep your tiles facing you so other players cannot see your concealed hand.
+- ☐ Ask your helper to explain the table's agreed setup and Charleston procedure.
+
+**A simplified turn overview**
+1. Follow the table's agreed deal and Charleston procedure before regular play.
+2. On your turn, draw as directed by the group's rules.
+3. Check your tiles against the current NMJL card and decide what you are working toward.
+4. Discard according to the rules being used at your table.
+5. If another player discards a tile you may legally claim, follow the group's calling and exposure procedure.
+6. When you believe your hand matches a legal hand on the current card, declare “Mah Jongg!” and let the table verify it.
+
+**Helpful words**
+
+| Term | Simple explanation |
+| :--- | :--- |
+| Tile | One playing piece in the set. |
+| Rack | The holder used to arrange and conceal your tiles. |
+| Wall | The arranged tiles from which players draw. |
+| Suit | A tile family such as Dots, Bams, or Craks. |
+| Pung / Kong | Common terms for groups of three / four matching tiles; exact use follows the current rules. |
+| Charleston | The structured tile-passing exchange before regular play in American mahjong. |
+| Joker | A special tile whose permitted use depends on the current rules and hand. |
+
+**Friendly table etiquette**
+- ☐ Ask before touching another player's tiles or rack.
+- ☐ Give everyone time to read the card.
+- ☐ Correct mistakes quietly and kindly.
+- ☐ Keep drinks and food away from the tiles.
+- ☐ Let the helper explain claims, exposures, and scoring when they arise.
+- ☐ Remember: the current NMJL card and your group's agreed rules govern play.
+
+**My helper tonight:** ______________________________
+
+### Worksheet 8. Seating & Scorekeeping Tracker
+
+**Date:** __________________  **Table:** ______  **Card year / edition:** __________________
+
+| Wind / seat | Player name | Starting notes |
+| :--- | :--- | :--- |
+| East | ______________________________ | ______________________________ |
+| South | ______________________________ | ______________________________ |
+| West | ______________________________ | ______________________________ |
+| North | ______________________________ | ______________________________ |
+
+**Hand tracker — record only what your group has agreed to track. This is not an official NMJL scorecard.**
+
+| Hand | Winner / result | Card value (if applicable) | Notes |
+| :---: | :--- | :---: | :--- |
+| 1 | __________________ | ______ | __________________ |
+| 2 | __________________ | ______ | __________________ |
+| 3 | __________________ | ______ | __________________ |
+| 4 | __________________ | ______ | __________________ |
+| 5 | __________________ | ______ | __________________ |
+| 6 | __________________ | ______ | __________________ |
+
+**Rotation / seating notes:** ______________________________________________________
+
+**Scoring questions to confirm with the table:** ______________________________________
+
+### Worksheet 9. Post-Event Reset & Follow-Up Checklist
+
+**Event date:** __________________  **Next proposed date:** __________________
+
+**Reset**
+- ☐ Count tiles and check for missing or damaged pieces.
+- ☐ Wipe tiles, racks, mats, and tables using suitable care instructions.
+- ☐ Return cards, dice, wind indicators, and accessories to storage.
+- ☐ Store sets safely and keep borrowed items separate.
+- ☐ Refrigerate or discard perishable food promptly.
+- ☐ Clear serving areas, wash dishes, and take out rubbish.
+- ☐ Restock napkins, cups, pens, and other supplies.
+
+**Follow-up**
+- ☐ Thank guests and share an appropriate group photo, if everyone agrees.
+- ☐ Return borrowed equipment.
+- ☐ Confirm the next date or ask guests about availability.
+- ☐ Record what worked and what should change.
+- ☐ Note any guest requests or accessibility improvements.
+
+**What worked especially well?** __________________________________________________
+
+________________________________________________________________________________
+
+**What should I change next time?** ________________________________________________
+
+________________________________________________________________________________
+
+**Supplies to replace:** ___________________________________________________________
+
+### Worksheet 10. Recurring Mahjong Night Planner (Monthly Rotation & Snack/Host Tracker)
+
+| Month | Date / time | Host | Theme | Snack / drink lead | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| January | __________ | __________ | __________ | __________ | __________ |
+| February | __________ | __________ | __________ | __________ | __________ |
+| March | __________ | __________ | __________ | __________ | __________ |
+| April | __________ | __________ | __________ | __________ | __________ |
+| May | __________ | __________ | __________ | __________ | __________ |
+| June | __________ | __________ | __________ | __________ | __________ |
+| July | __________ | __________ | __________ | __________ | __________ |
+| August | __________ | __________ | __________ | __________ | __________ |
+| September | __________ | __________ | __________ | __________ | __________ |
+| October | __________ | __________ | __________ | __________ | __________ |
+| November | __________ | __________ | __________ | __________ | __________ |
+| December | __________ | __________ | __________ | __________ | __________ |
+
+**Regular meeting slot:** ______________________________  **Group chat / contact:** ______________________________
+
+**Host rotation notes:** ___________________________________________________________
+
+**Shared supplies / contribution plan (if any):** ______________________________________
+
+### Worksheet 11. Build-Your-Own Mahjong Theme Worksheet (Colors, Decor, Menu & Lighting)
+
+**Theme name:** ______________________________  **Date / season:** ______________________________
+
+| Design element | My plan |
+| :--- | :--- |
+| Main color | ______________________________ |
+| Accent color | ______________________________ |
+| Warm neutral / table linen | ______________________________ |
+| Centerpiece (low and out of the play area) | ______________________________ |
+| Table decor / place cards | ______________________________ |
+| Signature snack | ______________________________ |
+| Additional menu items | ______________________________ |
+| Signature drink | ______________________________ |
+| Lighting plan (bright at tables) | ______________________________ |
+| Playlist / atmosphere | ______________________________ |
+| Guest dress suggestion (optional) | ______________________________ |
+
+**Shopping / preparation list**
+
+| Item | Quantity | Buy / make / borrow | Done |
+| :--- | :---: | :--- | :---: |
+| __________________ | ______ | __________________ | ☐ |
+| __________________ | ______ | __________________ | ☐ |
+| __________________ | ______ | __________________ | ☐ |
+| __________________ | ______ | __________________ | ☐ |
+| __________________ | ______ | __________________ | ☐ |
+
+**Final theme check:** ☐ Table remains bright enough to read cards  ☐ Decor does not block tiles  ☐ Menu is easy to eat  ☐ Theme is welcoming and respectful
+
+**One simple signature touch guests will remember:** __________________________________
+
+---
+
+*Host's reminder: the goal is a welcoming, well-organized evening. Use these pages as often as you need, adapt them to your group, and always follow the current NMJL card and your table's agreed rules.*
+
 ## Glossary
 
 **American mahjong** — The U.S. variant played with a 152-tile set, jokers, the annual NMJL card, and the Charleston.
