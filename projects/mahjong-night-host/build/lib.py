@@ -98,8 +98,11 @@ def parse_markdown(text):
             i += 1
             continue
         if re.match(r'^\d+\.\s', stripped):
-            blocks.append(('number', re.sub(r'^\d+\.\s', '', stripped).strip()))
-            i += 1
+            items = []
+            while i < n and re.match(r'^\d+\.\s', lines[i].strip()):
+                items.append(re.sub(r'^\d+\.\s', '', lines[i].strip()).strip())
+                i += 1
+            blocks.append(('number_list', items))
             continue
         blocks.append(('para', stripped))
         i += 1
@@ -112,6 +115,8 @@ def count_words(blocks):
             header, rows = payload
             for cell in header + [c for r in rows for c in r]:
                 words += len(cell.split())
+        elif typ == 'number_list':
+            words += sum(len(item.split()) for item in payload)
         else:
             words += len(str(payload).split())
     return words
