@@ -24,7 +24,7 @@ up, and hosting a fun, beautiful, beginner-friendly American mahjong night.
 - `output/` — the final deliverables:
   1. `FINAL_BOOK.pdf` — interior PDF (71 pages, 6×9 trim, verified TOC)
   2. `FINAL_BOOK.docx` — DOCX interior (Word, static contents page of clickable internal links + unique bookmarks, core properties)
-  3. `KINDLE_EBOOK.epub` — Kindle ebook manuscript (EPUB 3: title page, visible contents page, EPUB3 nav TOC — declared with `properties="nav"`, matching OPF/NCX metadata, cover, 18 sections, validated) — **the file type KDP reads for ebooks**; use this for the Kindle upload, with the cover image
+  3. `KINDLE_EBOOK.epub` — Kindle ebook manuscript (EPUB 3: title page, visible contents page, EPUB3 nav TOC — declared with `properties="nav"`, matching OPF/NCX metadata, cover, 19 sections, validated) — **the file type KDP reads for ebooks**; use this for the Kindle upload, with the cover image
   4. `KDP_COVER.jpg` — front cover (1600×2400)
   5. `KDP_WRAP_COVER.jpg` + `KDP_WRAP_COVER_SPECS.txt` — paperback wrap (3803×2775 px, 300 DPI, estimated spine — VERIFY in KDP)
   6. `COMPANION_WORKSHEETS.pdf` — 11 printable worksheets (letter size, 12 pages)
@@ -56,6 +56,6 @@ binaries on pushes to `finalize-mahjong-night-host`, `arena/278f6003-gumroadstor
 `arena/3dba9c48-gumroadstore`, and `arena/d2fcd89a-gumroadstore` (path-filtered to `build/**`). The verify step
 asserts the 71-page interior, 1600×2400 front cover, approved author present in
 the interior, no `[Your Name]`/`[Your Imprint]` placeholders, and the EPUB's
-14-chapter + Introduction/Conclusion/Glossary/References nav coverage, cover,
-title/creator metadata, nav declared with `properties="nav"`, and NCX with 18 navPoints. The wrap cover estimate must still be verified in
+14-chapter + Introduction/Conclusion/Appendix/Glossary/References nav coverage, cover,
+title/creator metadata, nav declared with `properties="nav"`, and NCX with 19 navPoints. The wrap cover estimate must still be verified in
 KDP's live previewer — CI is not a KDP validation tool.
