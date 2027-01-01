@@ -1126,7 +1126,7 @@ See you at the table.
 
 ### How to Use & Print These Worksheets
 
-These worksheets are designed to make planning and hosting easier. Paperback readers may photocopy these pages for personal use and fill in the copies by hand. eBook readers can download and print the companion PDF using the printable-worksheets link provided with this edition: **[INSERT PRINTABLE PDF LINK]**. Print at 100% scale for the best results. Use one copy per event, table, or planning cycle as needed. These worksheets are practical planning aids, not official National Mah Jongg League (NMJL) rules or score documents.
+These worksheets are designed to make planning and hosting easier. Paperback readers may photocopy these pages for personal use and fill in the copies by hand. eBook readers can download and print the companion PDF using the printable-worksheets link provided with this edition: **[download the printable companion worksheets](https://drive.google.com/file/d/1WrZkcSW5OngGmpWWsSEhOV6EDQ-2QHGp/view?usp=sharing)**. Print at 100% scale for the best results. Use one copy per event, table, or planning cycle as needed. These worksheets are practical planning aids, not official National Mah Jongg League (NMJL) rules or score documents.
 
 ### Worksheet 1. Six-Week Hosting Countdown & Master Checklist
 
