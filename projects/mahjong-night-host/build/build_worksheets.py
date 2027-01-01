@@ -24,10 +24,11 @@ def main():
         page_text = page.get_text("text")
         # The table of contents also contains the Appendix title. Start only
         # on the real Appendix opening page, which includes its usage note.
+        normalized = " ".join(page_text.split())
         if (start_page is None
-                and "11 Helpful Companion Worksheets" in page_text
-                and "How to Use" in page_text
-                and "Worksheets" in page_text):
+                and "Appendix." in normalized
+                and "11 Helpful Companion" in normalized
+                and "How to Use & Print These Worksheets" in normalized):
             start_page = page_no
             continue
         # Stop at the actual Glossary divider after the Appendix, not a
