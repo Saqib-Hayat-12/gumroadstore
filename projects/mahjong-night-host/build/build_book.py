@@ -269,7 +269,7 @@ def build_docx(path):
     doc.add_paragraph("Editorial and permissions inquiries may be directed to the publisher.")
     doc.add_paragraph()
     ed = doc.add_paragraph()
-    add_runs(ed, "Version %s. Prepared for publication as a Kindle ebook on Amazon.com." % META['version'])
+    add_runs(ed, "Version %s. Available on Amazon.com." % META['version'])
     ed.runs[0].italic = True
     doc.add_page_break()
 
@@ -317,8 +317,13 @@ def build_docx(path):
             for r in p.runs: r.italic = True; r.font.color.rgb = MUTED_RGB; r.font.name = 'Georgia'
         elif typ == 'bullet':
             p = doc.add_paragraph(style='List Bullet'); add_runs(p, payload)
-        elif typ == 'number':
-            p = doc.add_paragraph(style='List Number'); add_runs(p, payload)
+        elif typ == 'number_list':
+            for item_no, item_text in enumerate(payload, 1):
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Inches(0.22)
+                p.paragraph_format.first_line_indent = Inches(-0.22)
+                add_runs(p, str(item_no) + ". ")
+                add_runs(p, item_text)
         elif typ == 'check':
             p = doc.add_paragraph(style='List Bullet')
             r = p.add_run("[   ]  "); r.font.name = 'Courier New'; r.font.color.rgb = RED_RGB; r.bold = True
@@ -500,7 +505,7 @@ def build_pdf(path):
     s.append(Paragraph("Editorial and permissions inquiries may be directed to the publisher.",
                  styles['body']))
     s.append(Spacer(1, 6))
-    s.append(Paragraph("Version %s. Available as a Kindle ebook on Amazon.com." % META['version'],
+    s.append(Paragraph("Version %s. Available on Amazon.com." % META['version'],
                  ParagraphStyle('ed', parent=styles['body'], fontName='Times-Italic', spaceBefore=6)))
     s.append(PageBreak())
 
@@ -540,9 +545,10 @@ def build_pdf(path):
             s.append(ListFlowable([ListItem(Paragraph(pdf_markup(payload), styles['bullet']),
                       leftIndent=14)], bulletType='bullet', bulletColor=C['green'],
                       start='circle', leftIndent=16))
-        elif typ == 'number':
-            s.append(ListFlowable([ListItem(Paragraph(pdf_markup(payload), styles['number']),
-                      leftIndent=14)], bulletType='1', leftIndent=18))
+        elif typ == 'number_list':
+            items = [ListItem(Paragraph(pdf_markup(item_text), styles['number']), leftIndent=14)
+                     for item_text in payload]
+            s.append(ListFlowable(items, bulletType='1', leftIndent=18))
         elif typ == 'check':
             s.append(Paragraph("<b>[   ]</b>&nbsp;&nbsp;" + pdf_markup(payload), styles['check']))
         elif typ == 'rule':
