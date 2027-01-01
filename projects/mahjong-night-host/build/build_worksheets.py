@@ -22,12 +22,20 @@ def main():
 
     for page_no, page in enumerate(source):
         page_text = page.get_text("text")
-        if start_page is None and "11 Helpful Companion Worksheets" in page_text:
+        # The table of contents also contains the Appendix title. Start only
+        # on the real Appendix opening page, which includes its usage note.
+        if (start_page is None
+                and "11 Helpful Companion Worksheets" in page_text
+                and "How to Use" in page_text
+                and "Worksheets" in page_text):
             start_page = page_no
             continue
-        if start_page is not None and page_no > start_page and "Glossary" in page_text:
-            end_page = page_no
-            break
+        # Stop at the actual Glossary divider after the Appendix, not a
+        # contents-page reference.
+        if start_page is not None and page_no > start_page:
+            if "Glossary" in page_text and "References and Further Resources" not in page_text:
+                end_page = page_no
+                break
 
     if start_page is None:
         raise RuntimeError("Could not locate the Appendix in FINAL_BOOK.pdf.")
