@@ -18,7 +18,7 @@ considered final (see validate_epub()):
   - every spine idref resolves to a manifest item
   - every nav link resolves to an existing file AND a unique id in it
   - no duplicate ids anywhere
-  - 14 chapters + Intro/Conclusion/Glossary/References all present
+  - 14 chapters + Intro/Conclusion/Appendix/Glossary/References all present
   - no placeholder text, author/copyright year present
 """
 import os
@@ -43,7 +43,7 @@ BLOCKS = parse_markdown(TEXT)
 # ---------------------------------------------------------------------------
 SECTIONS = []  # list of {"title", "slug", "blocks"}
 _order = ["intro", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8", "ch9",
-          "ch10", "ch11", "ch12", "ch13", "ch14", "conclusion", "glossary", "references"]
+          "ch10", "ch11", "ch12", "ch13", "ch14", "conclusion", "appendix", "glossary", "references"]
 _current = None
 for typ, payload in BLOCKS:
     if typ == "chapter":
@@ -56,7 +56,7 @@ for typ, payload in BLOCKS:
             _current["blocks"].append((typ, payload))
 
 CHAPTER_TITLES = [s["title"] for s in SECTIONS]
-assert len(SECTIONS) == 18, f"Expected 18 sections, got {len(SECTIONS)}"
+assert len(SECTIONS) == 19, f"Expected 19 sections, got {len(SECTIONS)}"
 assert all(len(s["blocks"]) > 0 for s in SECTIONS), "at least one section is empty"
 
 # ---------------------------------------------------------------------------
@@ -104,12 +104,10 @@ def blocks_html(blocks):
                 items.append(f'<li>{inline_html(blocks[i][1])}</li>')
                 i += 1
             parts.append('<ul>' + ''.join(items) + '</ul>')
-        elif typ == "number":
-            items = []
-            while i < n and blocks[i][0] == "number":
-                items.append(f'<li>{inline_html(blocks[i][1])}</li>')
-                i += 1
+        elif typ == "number_list":
+            items = [f'<li>{inline_html(item_text)}</li>' for item_text in payload]
             parts.append('<ol>' + ''.join(items) + '</ol>')
+            i += 1
         elif typ == "check":
             items = []
             while i < n and blocks[i][0] == "check":
@@ -414,8 +412,8 @@ def validate_epub(path):
             if 'id="toc"' not in nav and "id='toc'" not in nav:
                 errors.append("nav.xhtml <nav> missing id")
             nav_links = re.findall(r'<a\s+href="([^"]+)"', nav)
-            if len(nav_links) != 18:
-                errors.append(f"nav has {len(nav_links)} links (expected 18)")
+            if len(nav_links) != 19:
+                errors.append(f"nav has {len(nav_links)} links (expected 19)")
             for href in nav_links:
                 if "#" not in href:
                     errors.append(f"nav link without fragment: {href}")
@@ -478,8 +476,8 @@ def validate_epub(path):
         # contents page links
         contents = zf.read("OEBPS/contents.xhtml").decode("utf-8")
         contents_links = re.findall(r'<a href="([^"]+)"', contents)
-        if len(contents_links) != 18:
-            errors.append(f"contents page has {len(contents_links)} links (expected 18)")
+        if len(contents_links) != 19:
+            errors.append(f"contents page has {len(contents_links)} links (expected 19)")
         for href in contents_links:
             if "#" not in href:
                 errors.append(f"contents link without fragment: {href}")
@@ -501,13 +499,13 @@ def validate_epub(path):
         expected_spine = ["title", "contents"] + [s["slug"] for s in SECTIONS]
         if list(spine) != expected_spine:
             errors.append(f"spine order mismatch:\n got {list(spine)}\n exp {expected_spine}")
-        # count H1s across files == 18
+        # count H1s across files == 19
         h1_total = 0
         for s in SECTIONS:
             content = zf.read(f'OEBPS/{s["slug"]}.xhtml').decode("utf-8")
             h1_total += content.count("<h1")
-        if h1_total != 18:
-            errors.append(f"h1 total {h1_total} != 18")
+        if h1_total != 19:
+            errors.append(f"h1 total {h1_total} != 19")
         # 14 chapters present
         chapter_titles = [s["title"] for s in SECTIONS]
         titles_joined = " | ".join(chapter_titles)
@@ -534,7 +532,7 @@ def main():
         for e in errs:
             print("VALIDATION ERROR:", e)
         raise SystemExit(1)
-    print("EPUB validation: PASSED —", len(SECTIONS), "sections, 18 TOC links, all anchors resolve")
+    print("EPUB validation: PASSED —", len(SECTIONS), "sections, 19 TOC links, all anchors resolve")
 
 if __name__ == "__main__":
     main()
