@@ -466,12 +466,16 @@ A little styling makes the night feel special without getting in the way:
 
 Picture a rectangular table, players on the four long/end sides:
 
-       [North player]
-    [West]     TABLE     [East]
-       [South player]
-    Drinks + snacks: sideboard behind host, or a separate small table.
-    Lighting: bright overhead, centered on the table.
-    Center: low decor only.
+|  | **NORTH PLAYER** |  |
+| :---: | :---: | :---: |
+| **WEST PLAYER** | **TABLE** | **EAST PLAYER** |
+|  | **SOUTH PLAYER** |  |
+
+**Drinks and snacks:** Sideboard behind the host or a separate small table.
+
+**Lighting:** Bright overhead light centered on the table.
+
+**Center:** Low decor only.
 
 ### Room setup walkthrough
 
